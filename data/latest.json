@@ -1,12 +1,40 @@
 {
-  "generated_at": "2026-12-11T03:43+00:00",
+  "generated_at": "2026-12-11T03:50+00:00",
   "session": "Asia",
-  "symbol": "XAUUSD (proxy: COMEX GC=F)",
-  "price": 3676.0,
-  "score": -26.3,
+  "symbol": "XAUUSD",
+  "price_source": "COMEX GC=F (futures, belum disesuaikan)",
+  "price": 3674.7,
+  "score": -26.0,
   "bias": "BEARISH",
   "confidence": "Sedang",
   "coverage": "5/6 faktor",
+  "prev_close": 3745.8,
+  "change_pct": -1.9,
+  "strength": "Bearish lemah",
+  "bias_since": "2026-12-11T03:18+00:00",
+  "summary": "Sebagian besar tanda menekan emas turun (Teknikal dan Dolar (DXY)). Yang menahan: Real yield.",
+  "zones": {
+    "support": {
+      "type": "Support",
+      "low": 3651.83,
+      "high": 3665.37,
+      "source": "Low sesi Asia (berjalan)",
+      "strength": "Kuat (11 candle H1 menyentuh)",
+      "flipped": false,
+      "pips": 93,
+      "touches": 11
+    },
+    "resistance": {
+      "type": "Resisten",
+      "low": 3702.53,
+      "high": 3714.37,
+      "source": "High sesi Asia (berjalan)",
+      "strength": "Kuat (bekas support)",
+      "flipped": true,
+      "pips": 278,
+      "touches": 11
+    }
+  },
   "weights": {
     "technical": 35,
     "real_yield": 20,
@@ -18,12 +46,12 @@
   "factors": {
     "technical": {
       "score": -0.7,
-      "reason": "RSI 28. D1 trend (EMA50 vs EMA200): -; Harga vs EMA50 D1: -; H1 EMA20 vs EMA50: -; RSI14 H1: -; MACD hist H1: -; Struktur H1 (HH/HL vs LH/LL): +",
+      "reason": "RSI 27. D1 trend (EMA50 vs EMA200): -; Harga vs EMA50 D1: -; H1 EMA20 vs EMA50: -; RSI14 H1: -; MACD hist H1: -; Struktur H1 (HH/HL vs LH/LL): +",
       "detail": {
-        "price": 3676.0,
-        "ema50_d1": 3911.4,
-        "ema200_d1": 4171.22,
-        "rsi_h1": 27.7
+        "price": 3674.7,
+        "ema50_d1": 3911.35,
+        "ema200_d1": 4171.2,
+        "rsi_h1": 27.2
       }
     },
     "real_yield": {
@@ -32,13 +60,13 @@
       "value": 2.81
     },
     "news": {
-      "score": -0.21,
-      "reason": "116 headline; rata2 sentimen {'hari_ini': 0.0, 'kemarin': -0.24, 'minggu_ini': -0.17}"
+      "score": -0.19,
+      "reason": "116 headline; rata2 sentimen {'hari_ini': 0.0, 'kemarin': -0.22, 'minggu_ini': -0.16}"
     },
     "usd": {
-      "score": -0.71,
-      "reason": "DXY 105.65 (+0.71% / 5 hari)",
-      "value": 105.64700317382812
+      "score": -0.72,
+      "reason": "DXY 105.65 (+0.72% / 5 hari)",
+      "value": 105.65299987792969
     },
     "etf": {
       "score": null,
@@ -127,10 +155,10 @@
         "ts": "2026-12-10T21:04:39+00:00"
       },
       {
-        "title": "Your Gold ETF Has a Tax Surprise Most Retirees Don\u2019t See Coming",
-        "link": "https://247wallst.com/personal-finance/2026/12/10/your-gold-etf-has-a-tax-surprise-most-retirees-dont-see-coming/?.tsrc=rss",
-        "sent": 1,
-        "ts": "2026-12-10T20:26:00+00:00"
+        "title": "Central Banks Continue to Buy Gold in 2026. Should Your Retirement Account Follow?",
+        "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAtSjVIeFY4MU96bE1mRndWN0hzam5RZkJZWVNrRzMzMmFsVEd0R3ZOYlNkZHhBM1FZV094UHJ6TXdqaFVvdWw2WG5iX1M5Szl2ZlBGNHhNUVVFM0g0SGdoNkxpckhHclZpbzRqM0piWkV5U2pYQ0NZ?oc=5",
+        "sent": 0,
+        "ts": "2026-12-10T20:29:00+00:00"
       }
     ],
     "minggu_ini": [
@@ -190,7 +218,7 @@
     "s1": 3676.77,
     "r2": 3936.13,
     "s2": 3607.73,
-    "atr_d1": 113.53
+    "atr_d1": 113.52
   },
   "ladder": [
     {
@@ -243,7 +271,7 @@
     }
   ],
   "accuracy": {
-    "n": 6,
+    "n": 7,
     "hit_rate": 0.0,
     "recent": [
       {
@@ -297,14 +325,23 @@
         "price": "3674.3",
         "score": "-26.0",
         "bias": "BEARISH",
-        "next_price": 3676.0,
-        "hit": 0
+        "next_price": "3676.0",
+        "hit": "0"
       },
       {
         "ts": "2026-12-11T03:43+00:00",
         "session": "Asia",
-        "price": 3676.0,
-        "score": -26.3,
+        "price": "3676.0",
+        "score": "-26.3",
+        "bias": "BEARISH",
+        "next_price": 3674.7,
+        "hit": 0
+      },
+      {
+        "ts": "2026-12-11T03:50+00:00",
+        "session": "Asia",
+        "price": 3674.7,
+        "score": -26.0,
         "bias": "BEARISH",
         "next_price": "",
         "hit": ""
