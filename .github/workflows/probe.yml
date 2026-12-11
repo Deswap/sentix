@@ -1,0 +1,17 @@
+name: probe-etf
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"
+          curl -sL -A "$UA" https://www.spdrgoldshares.com/usa/gld/ -o gld.html; wc -c gld.html
+          grep -oiE '[^"'"'"' ]*(xlsx|archive|\.json|/api/)[^"'"'"' ]*' gld.html | sort -u | head -40
+          for js in $(grep -oE 'src="[^"]+\.js[^"]*"' gld.html | cut -d'"' -f2 | head -15); do
+            case $js in http*) u=$js;; *) u="https://www.spdrgoldshares.com$js";; esac
+            curl -sL -A "$UA" "$u" | grep -oiE '[^"'"'"' ]*(xlsx|archive|tonnes|/api/|\.json)[^"'"'"' ]*' | sort -u | head -10 | sed "s#^#[$js] #"
+          done
+          echo ---pdf; curl -sL -A "$UA" https://www.spdrgoldshares.com/assets/dynamic/GLD/GLD_US_archive_EN.csv -o a.pdf; file a.pdf; pip -q install pypdf; python -c "
+          from pypdf import PdfReader; r=PdfReader('a.pdf'); print(len(r.pages)); print(r.pages[0].extract_text()[:600])"
+          echo ---ishares; curl -sL -A "$UA" "https://www.ishares.com/us/products/239561/ishares-gold-trust-fund" -o iau.html; wc -c iau.html; grep -oiE '[^"]*(ajax\?fileType|shares outstanding|sharesOutstanding)[^"]*' iau.html | sort -u | head
