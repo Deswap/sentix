@@ -524,11 +524,42 @@ def headline_score(t: str, cat: str = "emas") -> int:
     return (b > s) - (s > b)
 
 
+_FINBERT = None
+
+
+def finbert_scores(titles: list[str]) -> list[float] | None:
+    """Skor -1..+1 per judul (prob positif - prob negatif) dari ProsusAI/finbert. None kalau tidak tersedia."""
+    global _FINBERT
+    if not titles or os.environ.get("NO_FINBERT"):
+        return None
+    try:
+        if _FINBERT is None:
+            from transformers import pipeline  # noqa: PLC0415
+            _FINBERT = pipeline("text-classification", model="ProsusAI/finbert", top_k=None, truncation=True)
+        out = []
+        for res in _FINBERT(titles, batch_size=32):
+            p = {r["label"].lower(): r["score"] for r in res}
+            out.append(p.get("positive", 0) - p.get("negative", 0))
+        return out
+    except Exception as e:  # noqa: BLE001
+        print("[finbert] gagal, pakai kata kunci:", type(e).__name__, str(e)[:120], file=sys.stderr)
+        return None
+
+
 def f_news(items: list[dict], now: datetime) -> dict:
     buckets = {"hari_ini": [], "kemarin": [], "minggu_ini": []}
+    items = [i for i in items if now - i["ts"] <= timedelta(days=7)]
+    gold = [i for i in items if i.get("cat") == "emas"]
+    fb = finbert_scores([i["title"] for i in gold])
+    for i, v in zip(gold, fb or []):
+        i["fb"] = round(v, 2)
     for it in items:
         age = now - it["ts"]
-        it["sent"] = headline_score(it["title"], it.get("cat", "emas"))
+        it["sent_kw"] = headline_score(it["title"], it.get("cat", "emas"))
+        if "fb" in it:  # emas: FinBERT (yakin > 0,3), makro: kamus khusus
+            it["sent"] = 1 if it["fb"] > 0.3 else -1 if it["fb"] < -0.3 else 0
+        else:
+            it["sent"] = it["sent_kw"]
         if it["ts"].date() == now.date():
             buckets["hari_ini"].append(it)
         elif it["ts"].date() == (now - timedelta(days=1)).date():
@@ -536,29 +567,35 @@ def f_news(items: list[dict], now: datetime) -> dict:
         elif age <= timedelta(days=7):
             buckets["minggu_ini"].append(it)
     w = {"hari_ini": 0.5, "kemarin": 0.3, "minggu_ini": 0.2}
-    score, used, avg = 0.0, 0.0, {}
-    for k, lst in buckets.items():
-        if lst:
-            ww = [1.0 if i.get("cat") == "emas" else 0.5 for i in lst]  # makro dibobot setengah
-            a = sum(i["sent"] * x for i, x in zip(lst, ww)) / sum(ww)
-            avg[k] = round(a, 2)
-            score += a * w[k]
-            used += w[k]
-    if not used:
-        raise ValueError("tidak ada headline")
-    score /= used
+
+    def agg(key):
+        score, used, avg = 0.0, 0.0, {}
+        for k, lst in buckets.items():
+            if lst:
+                ww = [1.0 if i.get("cat") == "emas" else 0.5 for i in lst]  # makro dibobot setengah
+                a = sum(i[key] * x for i, x in zip(lst, ww)) / sum(ww)
+                avg[k] = round(a, 2)
+                score += a * w[k]
+                used += w[k]
+        if not used:
+            raise ValueError("tidak ada headline")
+        return score / used, avg
+
+    score, avg = agg("sent")
+    score_kw, _ = agg("sent_kw")
+    method = "FinBERT (emas) + kamus makro" if fb is not None else "kata kunci"
     def pick(v):  # utamakan headline yang punya sentimen, campur emas & makro
         v = sorted(v, key=lambda x: x["ts"], reverse=True)
         g = [i for i in v if i.get("cat") == "emas"][:10]
         m = [i for i in v if i.get("cat") != "emas"][:8]
         return sorted(g + m, key=lambda x: x["ts"], reverse=True)
     out = {k: [{"title": i["title"], "link": i["link"], "sent": i["sent"], "ts": i["ts"].isoformat(),
-                "src": i.get("src", ""), "cat": i.get("cat", "emas")} for i in pick(v)] for k, v in buckets.items()}
+                "src": i.get("src", ""), "cat": i.get("cat", "emas"), "fb": i.get("fb")} for i in pick(v)] for k, v in buckets.items()}
     n = sum(len(v) for v in buckets.values())
     ng = sum(1 for v in buckets.values() for i in v if i.get("cat") == "emas")
     srcs = sorted({i.get("src") for v in buckets.values() for i in v if i.get("src") in ("Bloomberg", "Reuters", "CNBC")})
-    return {"score": clip(score * 2),
-            "reason": f"{n} headline ({ng} emas, {n - ng} makro{', termasuk ' + '/'.join(srcs) if srcs else ''}); "
+    return {"score": clip(score * 2), "score_kw": round(clip(score_kw * 2), 2), "method": method,
+            "reason": f"[{method}] {n} headline ({ng} emas, {n - ng} makro{', termasuk ' + '/'.join(srcs) if srcs else ''}); "
                       f"sentimen hari ini {avg.get('hari_ini', '–')}, kemarin {avg.get('kemarin', '–')}, minggu ini {avg.get('minggu_ini', '–')}",
             "headlines": out}
 
@@ -585,7 +622,8 @@ def safe(name, fn, *a):
 
 
 # ---------------------------------------------------------------- history / accuracy
-HIST_COLS = ["ts", "session", "price", "score", "bias", "next_price", "hit"]
+HIST_COLS = ["ts", "session", "price", "score", "bias", "next_price", "hit", "realized", "news_fb", "news_kw"]
+MANUAL = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"  # run manual = uji, jangan masuk statistik
 
 
 def update_history(row: dict) -> dict:
@@ -594,20 +632,32 @@ def update_history(row: dict) -> dict:
     if os.path.exists(path):
         with open(path) as f:
             rows = list(csv.DictReader(f))
-    if rows and not rows[-1].get("next_price"):
+    if MANUAL:  # baca saja
+        pass
+    elif rows and not rows[-1].get("next_price"):
         prev = rows[-1]
         move = (row["price"] - float(prev["price"])) / float(prev["price"]) * 100
         realized = "BULLISH" if move > 0.15 else "BEARISH" if move < -0.15 else "SIDEWAYS"
         prev["next_price"] = row["price"]
         prev["hit"] = int(realized == prev["bias"])
-    rows.append({k: row.get(k, "") for k in HIST_COLS})
-    with open(path, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=HIST_COLS)
-        w.writeheader()
-        w.writerows(rows)
+        prev["realized"] = realized
+    if not MANUAL:
+        rows.append({k: row.get(k, "") for k in HIST_COLS})
+        with open(path, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=HIST_COLS, restval="")
+            w.writeheader()
+            w.writerows(rows)
     done = [r for r in rows if r.get("hit") not in ("", None)][-60:]
     hits = sum(int(r["hit"]) for r in done)
+    # bandingkan arah skor berita (FinBERT vs kata kunci) dengan arah harga sesudahnya
+    def news_hit(col):
+        xs = [(float(r[col]), r["realized"]) for r in done if r.get(col) not in ("", None) and r.get("realized") in ("BULLISH", "BEARISH")]
+        xs = [(v, re) for v, re in xs if abs(v) >= 0.1]
+        if not xs:
+            return None
+        return {"n": len(xs), "hit_rate": round(sum((v > 0) == (re == "BULLISH") for v, re in xs) / len(xs) * 100, 1)}
     return {"n": len(done), "hit_rate": round(hits / len(done) * 100, 1) if done else None,
+            "news_finbert": news_hit("news_fb"), "news_keyword": news_hit("news_kw"),
             "recent": rows[-12:]}
 
 
@@ -648,6 +698,9 @@ def telegram_text(out: dict, prev_bias: str | None) -> str:
 
 
 def send_telegram(text: str) -> None:
+    if MANUAL and not os.environ.get("FORCE_TELEGRAM"):
+        print("Run manual: Telegram tidak dikirim.", file=sys.stderr)
+        return
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not token or not chat:
         print("Telegram tidak diset, lewati.", file=sys.stderr)
@@ -729,7 +782,10 @@ def main():
             prev = list(csv.DictReader(f))
         prev_bias = prev[-1]["bias"] if prev else None
     acc = update_history({"ts": now.isoformat(timespec="minutes"), "session": session, "price": round(price, 2),
-                          "score": result["score"], "bias": result["bias"]})
+                          "score": result["score"], "bias": result["bias"],
+                          "news_fb": (round(news["score"], 2) if news.get("score") is not None
+                                      and news.get("method", "").startswith("FinBERT") else ""),
+                          "news_kw": news.get("score_kw", "")})
 
     out = {
         "generated_at": now.isoformat(timespec="minutes"),

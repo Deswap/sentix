@@ -124,7 +124,7 @@ footer{border-top:1px solid var(--line)}
 
 <section class="band" style="background:var(--card)"><div class="wrap">
   <h2>Cara kerja</h2>
-  <p class="note">Skor ≥ +15 = Bullish (≥ +50 kuat), ≤ −15 = Bearish (≤ −50 kuat), di antaranya Netral/Sideways (ambang dilebarkan 1,5× saat volatilitas menyempit). Keyakinan naik bila faktor-faktor searah. Real yield naik, dolar menguat, outflow ETF dan RRP naik dihitung bearish untuk emas. Sentimen berita memakai kata kunci, jadi kasar. Headline makro (Fed, CPI, yield, dolar) dinilai dari sudut emas dan dibobot setengah: headline sering menggambarkan harga yang sudah bergerak.</p>
+  <p class="note">Skor ≥ +15 = Bullish (≥ +50 kuat), ≤ −15 = Bearish (≤ −50 kuat), di antaranya Netral/Sideways (ambang dilebarkan 1,5× saat volatilitas menyempit). Keyakinan naik bila faktor-faktor searah. Real yield naik, dolar menguat, outflow ETF dan RRP naik dihitung bearish untuk emas. Sentimen headline emas dinilai FinBERT (model AI berita keuangan), dengan cadangan kata kunci. Headline makro (Fed, CPI, yield, dolar) dinilai dari sudut emas dan dibobot setengah: headline sering menggambarkan harga yang sudah bergerak.</p>
 </div></section>
 </main>
 
@@ -192,6 +192,8 @@ function render(d){
   const A=d.accuracy||{};
   $('hit').textContent=A.hit_rate==null?'Belum ada data':A.hit_rate.toLocaleString('id-ID')+'%';
   $('hitnote').textContent=A.n?`Dari ${A.n} sesi terakhir yang sudah selesai. Bias dianggap benar bila harga sampai update berikutnya bergerak searah (> 0,15%), atau tetap dalam ±0,15% untuk Sideways.`:'Akurasi mulai terisi setelah beberapa sesi berjalan. Jangan percaya skor ini sebelum ada minimal ~60 sesi.';
+  const nf=A.news_finbert,nk=A.news_keyword;
+  $('hitnote').textContent+=` Uji penilai berita: FinBERT ${nf?nf.hit_rate.toLocaleString('id-ID')+'% ('+nf.n+' sesi)':'belum ada data'} vs kata kunci ${nk?nk.hit_rate.toLocaleString('id-ID')+'% ('+nk.n+' sesi)':'belum ada data'}.`;
   const R=(A.recent||[]).slice().reverse();
   $('hist').innerHTML=R.length?'<tr><th>Waktu</th><th>Sesi</th><th>Bias</th><th class="n">Skor</th><th class="n">Hasil</th></tr>'+R.map(r=>`<tr><td>${esc(wib(r.ts))}</td><td>${esc(r.session)}</td><td style="color:${COL[r.bias]||'inherit'}">${esc(ID[r.bias]||r.bias)}</td><td class="n">${esc(r.score)}</td><td class="n">${r.hit===''||r.hit==null?'…':r.hit==1?'Benar':'Salah'}</td></tr>`).join(''):'<tr><td class="muted">Riwayat kosong.</td></tr>';
 }
