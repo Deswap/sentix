@@ -82,19 +82,60 @@ def fred(series: str) -> pd.Series:
     return pd.Series(df["value"].values, index=pd.to_datetime(df["date"]))
 
 
+def _tonnes_from_table(df: pd.DataFrame) -> pd.Series:
+    # cari baris header yang memuat "date" dan "tonnes"
+    if not any("tonnes" in str(c).lower() for c in df.columns):
+        for i in range(min(40, len(df))):
+            row = [str(x).lower() for x in df.iloc[i].values]
+            if any("tonnes" in x for x in row) and any("date" in x for x in row):
+                df.columns = df.iloc[i].astype(str)
+                df = df.iloc[i + 1:]
+                break
+    df = df.loc[:, [c for c in df.columns if str(c).lower() not in ("nan", "none")]]
+    tcol = next(c for c in df.columns if "tonnes" in str(c).lower())
+    dcol = next(c for c in df.columns if "date" in str(c).lower())
+    d = pd.to_datetime(df[dcol], errors="coerce", dayfirst=True)
+    t = pd.to_numeric(df[tcol].astype(str).str.replace(",", ""), errors="coerce")
+    out = pd.Series(t.values, index=d).dropna()
+    out = out[out.index.notna()].sort_index()
+    if len(out) < 6:
+        raise ValueError("data tonnes terlalu sedikit")
+    return out
+
+
 def gld_tonnes() -> pd.Series:
-    url = "https://www.spdrgoldshares.com/assets/dynamic/GLD/GLD_US_archive_EN.csv"
-    r = _get(url)
-    lines = r.text.splitlines()
-    start = next((i for i, l in enumerate(lines) if l.lower().lstrip('\ufeff" ').startswith("date")), None)
-    if start is None:
-        raise ValueError(f"format CSV GLD tak dikenal: {r.headers.get('content-type')} {r.text[:120]!r}")
-    df = pd.read_csv(io.StringIO("\n".join(lines[start:])), skipinitialspace=True)
-    tcol = next(c for c in df.columns if "tonnes" in c.lower())
-    df["d"] = pd.to_datetime(df[df.columns[0]], errors="coerce", dayfirst=True)
-    df["t"] = pd.to_numeric(df[tcol].astype(str).str.replace(",", ""), errors="coerce")
-    df = df.dropna(subset=["d", "t"])
-    return pd.Series(df["t"].values, index=df["d"]).sort_index()
+    cands = ["https://www.spdrgoldshares.com/assets/dynamic/GLD/GLD_US_archive_EN.csv"]
+    for page in ("https://www.spdrgoldshares.com/usa/historical-data/", "https://www.spdrgoldshares.com/usa/gld/"):
+        try:
+            html = _get(page).text
+            links = re.findall(r'href=["\']([^"\']+\.(?:csv|xlsx?)(?:\?[^"\']*)?)["\']', html, re.I)
+            for l in links:
+                full = requests.compat.urljoin(page, l)
+                if "gld" in full.lower() and "gldm" not in full.lower() and full not in cands:
+                    cands.append(full)
+        except Exception as e:  # noqa: BLE001
+            print("halaman GLD gagal:", page, type(e).__name__, file=sys.stderr)
+    print("kandidat file GLD:", cands, file=sys.stderr)
+    errs = []
+    for url in cands:
+        try:
+            r = _get(url)
+            ct = (r.headers.get("content-type") or "").lower()
+            if r.content[:4] == b"PK\x03\x04" or "sheet" in ct or "excel" in ct:
+                xl = pd.read_excel(io.BytesIO(r.content), sheet_name=None, header=None)
+                for df in xl.values():
+                    try:
+                        return _tonnes_from_table(df)
+                    except Exception:  # noqa: BLE001
+                        continue
+                raise ValueError("tidak ada sheet tonnes")
+            if r.content[:5] == b"%PDF-" or "<html" in r.text[:500].lower():
+                raise ValueError(f"bukan data ({ct})")
+            return _tonnes_from_table(pd.read_csv(io.StringIO(r.text), header=None, names=range(40),
+                                                  skipinitialspace=True, engine="python"))
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"{url.rsplit('/', 1)[-1]}: {e}")
+    raise ValueError("; ".join(errs)[:300])
 
 
 NEWS_FEEDS = [
