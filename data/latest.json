@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-11T03:24+00:00",
+  "generated_at": "2026-12-11T03:31+00:00",
   "session": "Asia",
   "symbol": "XAUUSD (proxy: COMEX GC=F)",
-  "price": 3666.0,
-  "score": -26.1,
+  "price": 3670.0,
+  "score": -26.4,
   "bias": "BEARISH",
   "confidence": "Sedang",
   "coverage": "5/6 faktor",
@@ -18,12 +18,12 @@
   "factors": {
     "technical": {
       "score": -0.7,
-      "reason": "RSI 24. D1 trend (EMA50 vs EMA200): -; Harga vs EMA50 D1: -; H1 EMA20 vs EMA50: -; RSI14 H1: -; MACD hist H1: -; Struktur H1 (HH/HL vs LH/LL): +",
+      "reason": "RSI 25. D1 trend (EMA50 vs EMA200): -; Harga vs EMA50 D1: -; H1 EMA20 vs EMA50: -; RSI14 H1: -; MACD hist H1: -; Struktur H1 (HH/HL vs LH/LL): +",
       "detail": {
-        "price": 3666.0,
-        "ema50_d1": 3911.01,
-        "ema200_d1": 4171.12,
-        "rsi_h1": 23.7
+        "price": 3670.0,
+        "ema50_d1": 3911.16,
+        "ema200_d1": 4171.16,
+        "rsi_h1": 25.1
       }
     },
     "real_yield": {
@@ -32,13 +32,13 @@
       "value": 2.81
     },
     "news": {
-      "score": -0.21,
-      "reason": "117 headline; rata2 sentimen {'hari_ini': 0.0, 'kemarin': -0.25, 'minggu_ini': -0.16}"
+      "score": -0.22,
+      "reason": "122 headline; rata2 sentimen {'hari_ini': 0.0, 'kemarin': -0.27, 'minggu_ini': -0.15}"
     },
     "usd": {
-      "score": -0.7,
-      "reason": "DXY 105.63 (+0.70% / 5 hari)",
-      "value": 105.62999725341797
+      "score": -0.71,
+      "reason": "DXY 105.65 (+0.71% / 5 hari)",
+      "value": 105.64700317382812
     },
     "etf": {
       "score": null,
@@ -52,6 +52,12 @@
   },
   "headlines": {
     "hari_ini": [
+      {
+        "title": "Gold (XAUUSD), Silver, Platinum Forecasts \u2013 Gold Dives 2.5% As Dollar Tests Yearly Highs",
+        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOM2NKell1Zm5uZTRHUzZIMHJwRW9jbC0tQWp1WjNST3Nnd3pjMnZSNllSN0o3MU1ORFNQeEkyQ2Rkc19NSzJhVkdLMVZlcDMwcGNWOTVueWVMQ1pMengtMFY5TUdwcDdaWXVKQTFFd19qeUxuWUJfdjkwNW1sWElwY0RldWYtdVhwV3V4UVhaTmNOLUluTzZQbV9Tby1ZV3p1LTlzeE1qeTRYbll0ZTczSmJMdlRFVGI2a1Vvcl82QnhCUVF6OEpfV291NW4?oc=5",
+        "sent": 0,
+        "ts": "2026-12-11T01:46:00+00:00"
+      },
       {
         "title": "Gold prices extend losses as sticky U.S. inflation strengthens Fed hike bets",
         "link": "https://finance.yahoo.com/markets/commodities/articles/gold-prices-extend-losses-sticky-012628429.html?.tsrc=rss",
@@ -178,10 +184,10 @@
     "s1": 3676.77,
     "r2": 3936.13,
     "s2": 3607.73,
-    "atr_d1": 113.52
+    "atr_d1": 113.53
   },
   "accuracy": {
-    "n": 3,
+    "n": 4,
     "hit_rate": 0.0,
     "recent": [
       {
@@ -208,14 +214,23 @@
         "price": "3669.6",
         "score": "-25.9",
         "bias": "BEARISH",
-        "next_price": 3666.0,
-        "hit": 0
+        "next_price": "3666.0",
+        "hit": "0"
       },
       {
         "ts": "2026-12-11T03:24+00:00",
         "session": "Asia",
-        "price": 3666.0,
-        "score": -26.1,
+        "price": "3666.0",
+        "score": "-26.1",
+        "bias": "BEARISH",
+        "next_price": 3670.0,
+        "hit": 0
+      },
+      {
+        "ts": "2026-12-11T03:31+00:00",
+        "session": "Asia",
+        "price": 3670.0,
+        "score": -26.4,
         "bias": "BEARISH",
         "next_price": "",
         "hit": ""
