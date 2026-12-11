@@ -92,6 +92,17 @@ def spot_price() -> tuple[float, str]:
         return float(j["items"][0]["xauPrice"]), "goldprice.org"
     except Exception as e:  # noqa: BLE001
         errs.append(f"goldprice {type(e).__name__}")
+    try:
+        j = _get("https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/XAU/USD").json()
+        q = j[0]["spreadProfilePrices"][0]
+        return (float(q["bid"]) + float(q["ask"])) / 2, "Swissquote"
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"swissquote {type(e).__name__} {str(e)[:60]}")
+    try:
+        j = _get("https://api.gold-api.com/price/XAU").json()
+        return float(j["price"]), "gold-api.com"
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"gold-api {type(e).__name__} {str(e)[:60]}")
     raise ValueError("; ".join(errs))
 
 
