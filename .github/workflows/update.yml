@@ -4,7 +4,12 @@ on:
     - cron: "5 0 * * 1-5"    # Asia     07:05 WIB
     - cron: "5 7 * * 1-5"    # London   14:05 WIB
     - cron: "5 13 * * 1-5"   # New York 20:05 WIB
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      kirim_telegram:
+        description: "Kirim pesan Telegram walau run manual"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: update
@@ -28,6 +33,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SITE_URL: ${{ vars.SITE_URL || 'https://deswap.github.io/sentix/' }}
+          FORCE_TELEGRAM: ${{ inputs.kirim_telegram && '1' || '' }}
       - name: Commit data
         run: |
           git config user.name "sentix-bot"

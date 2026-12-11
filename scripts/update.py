@@ -703,40 +703,74 @@ LABEL = {"BULLISH": "Bullish", "BEARISH": "Bearish", "SIDEWAYS": "Sideways"}
 FNAME = {"technical": "Teknikal", "real_yield": "Real yield", "news": "Berita", "usd": "Dolar (DXY)", "etf": "ETF emas", "rrp": "RRP"}
 
 
+def _id(x: float, d: int = 2) -> str:
+    """Format angka gaya Indonesia: 3.682,56"""
+    return f"{x:,.{d}f}".replace(",", "_").replace(".", ",").replace("_", ".")
+
+
+def _h(t) -> str:
+    return str(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
 def telegram_text(out: dict, prev_bias: str | None) -> str:
-    contrib = sorted(((k, f["score"] * WEIGHTS[k], f["reason"]) for k, f in out["factors"].items()
-                      if f.get("score") is not None), key=lambda x: -abs(x[1]))[:2]
-    arrow = {"BULLISH": "🟢", "BEARISH": "🔴", "SIDEWAYS": "⚪"}[out["bias"]]
-    lines = []
+    """Pesan Telegram (HTML) yang ringkas dan mudah dipindai."""
+    icon = {"BULLISH": "🟢", "BEARISH": "🔴", "SIDEWAYS": "⚪"}[out["bias"]]
+    L = []
     if prev_bias and prev_bias != out["bias"]:
-        lines.append(f"🔄 BIAS BERUBAH: {LABEL.get(prev_bias, prev_bias)} → {LABEL[out['bias']]}")
-    lines.append(f"{arrow} XAUUSD sesi {out['session']}: {LABEL[out['bias']].upper()} ({out['score']:+.0f})")
+        L += [f"🔄 <b>BIAS BERUBAH: {LABEL.get(prev_bias, prev_bias)} → {LABEL[out['bias']]}</b>", ""]
+    L.append(f"{icon} <b>XAUUSD · Sesi {_h(out['session'])}</b>")
+    L.append(f"<b>{_h(out.get('strength', LABEL[out['bias']]).upper())}</b> · skor {out['score']:+.0f}/100 · keyakinan {_h(out['confidence'])}")
     try:
         since = datetime.fromisoformat(out["bias_since"]).astimezone(timezone(timedelta(hours=7)))
-        since_s = f" · sejak {since:%d/%m %H:%M} WIB"
+        L.append(f"<i>Bias ini sejak {since:%d/%m %H:%M} WIB</i>")
     except Exception:  # noqa: BLE001
-        since_s = ""
-    lines.append(f"{out.get('strength', '')} · keyakinan {out['confidence']}{since_s}")
-    lines.append(f"Harga ${out['price']:,.2f} ({out.get('change_pct', 0):+.2f}% vs close kemarin)")
+        pass
+    L.append("")
+    chg = out.get("change_pct")
+    L.append(f"💰 Harga <b>{_id(out['price'])}</b>" + (f" ({'+' if chg > 0 else ''}{_id(chg)}% vs close kemarin)" if chg is not None else ""))
     if out.get("summary"):
-        lines.append(out["summary"])
-    for z in (out.get("zones") or {}).values():
-        lines.append(f"{z['type']} terdekat {z['low']:,.2f}–{z['high']:,.2f} · {z['strength']} · {z['pips']} pip")
-    tr = [t for t in out.get("trends") or [] if t.get("dir") != "n/a"]
+        L += ["", f"📝 {_h(out['summary'])}"]
+
+    tr = [t for t in out.get("trends") or [] if t.get("dir") not in (None, "n/a")]
     if tr:
-        arrow = {"Naik": "↑", "Turun": "↓", "Datar": "→"}
-        lines.append("Tren: " + " · ".join(f"{t['tf']} {arrow.get(t['dir'], '?')}" for t in tr))
-    lv = out.get("levels") or {}
-    if lv:
-        lines.append(f"D1: S1 {lv.get('s1')} · Pivot {lv.get('pivot')} · R1 {lv.get('r1')}")
+        ar = {"Naik": "↑", "Turun": "↓", "Datar": "→"}
+        L += ["", "📊 <b>Tren</b>  " + "   ".join(f"{t['tf']} {ar.get(t['dir'], '?')}" for t in tr)]
+
+    z = out.get("zones") or {}
+    if z:
+        L += ["", "🎯 <b>Level terdekat</b>"]
+        if "resistance" in z:
+            r = z["resistance"]
+            L.append(f"<code>R  {_id(r['low'], 1)} – {_id(r['high'], 1)}</code>  {_h(r['strength'].split(' (')[0])} · "
+                     + ("harga sudah di zona" if r["pips"] <= 5 else f"{r['pips']} pip"))
+        L.append(f"<code>▶  {_id(out['price'], 1)}</code>  harga sekarang")
+        if "support" in z:
+            sp = z["support"]
+            L.append(f"<code>S  {_id(sp['low'], 1)} – {_id(sp['high'], 1)}</code>  {_h(sp['strength'].split(' (')[0])} · "
+                     + ("harga sudah di zona" if sp["pips"] <= 5 else f"{sp['pips']} pip"))
+        flips = [("support" if v["type"] == "Support" else "resisten") for v in z.values() if v.get("flipped")]
+        if flips:
+            L.append(f"<i>Zona {' & '.join(flips)} adalah level yang berbalik fungsi, cenderung kuat.</i>")
+
+    rows = sorted(((k, f["score"] * WEIGHTS[k]) for k, f in out["factors"].items()
+                   if f.get("score") is not None and abs(f["score"] * WEIGHTS[k]) >= 0.5),
+                  key=lambda x: -abs(x[1]))
+    if rows:
+        L += ["", "⚖️ <b>Faktor</b> (+ dorong naik, − tekan turun)"]
+        for k, pts in rows:
+            n = min(5, round(abs(pts) / 7))
+            bar = ("▓" * n).ljust(5, "░")
+            L.append(f"<code>{FNAME.get(k, k)[:11]:<11} {pts:+4.0f} {bar}</code>")
+        na = [FNAME[k] for k, f in out["factors"].items() if f.get("score") is None]
+        if na:
+            L.append(f"<i>Tidak tersedia: {', '.join(na)}</i>")
+
     acc = out.get("accuracy", {})
     if acc.get("hit_rate") is not None:
-        lines.append(f"Akurasi {acc['n']} sesi terakhir: {acc['hit_rate']}%")
+        L += ["", f"🎯 Akurasi {acc['n']} sesi terakhir: <b>{_id(acc['hit_rate'], 0)}%</b>"]
     url = os.environ.get("SITE_URL")
-    if url:
-        lines.append(f"Detail: {url}")
-    lines.append("Bukan saran keuangan.")
-    return "\n".join(lines)
+    L += [""] + ([f"🔗 <a href=\"{_h(url)}\">Lihat detail di web</a>"] if url else []) + ["<i>Bukan saran keuangan.</i>"]
+    return "\n".join(L)
 
 
 def send_telegram(text: str) -> None:
@@ -749,7 +783,7 @@ def send_telegram(text: str) -> None:
         return
     try:
         r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
-                          json={"chat_id": chat, "text": text, "disable_web_page_preview": True}, timeout=30)
+                          json={"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=30)
         r.raise_for_status()
     except Exception as e:  # noqa: BLE001
         print("Telegram gagal:", type(e).__name__, file=sys.stderr)
