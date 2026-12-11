@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-11T03:20+00:00",
+  "generated_at": "2026-12-11T03:22+00:00",
   "session": "Asia",
   "symbol": "XAUUSD (proxy: COMEX GC=F)",
-  "price": 3670.6,
-  "score": -25.6,
+  "price": 3669.6,
+  "score": -25.9,
   "bias": "BEARISH",
   "confidence": "Sedang",
   "coverage": "5/6 faktor",
@@ -20,9 +20,9 @@
       "score": -0.7,
       "reason": "RSI 25. D1 trend (EMA50 vs EMA200): -; Harga vs EMA50 D1: -; H1 EMA20 vs EMA50: -; RSI14 H1: -; MACD hist H1: -; Struktur H1 (HH/HL vs LH/LL): +",
       "detail": {
-        "price": 3670.6,
-        "ema50_d1": 3911.19,
-        "ema200_d1": 4171.16,
+        "price": 3669.6,
+        "ema50_d1": 3911.13,
+        "ema200_d1": 4171.15,
         "rsi_h1": 25.3
       }
     },
@@ -32,13 +32,13 @@
       "value": 2.81
     },
     "news": {
-      "score": -0.2,
-      "reason": "112 headline; rata2 sentimen {'hari_ini': 0.0, 'kemarin': -0.23, 'minggu_ini': -0.16}"
+      "score": -0.21,
+      "reason": "120 headline; rata2 sentimen {'hari_ini': 0.0, 'kemarin': -0.25, 'minggu_ini': -0.15}"
     },
     "usd": {
-      "score": -0.68,
-      "reason": "DXY 105.61 (+0.68% / 5 hari)",
-      "value": 105.61100006103516
+      "score": -0.69,
+      "reason": "DXY 105.62 (+0.69% / 5 hari)",
+      "value": 105.62100219726562
     },
     "etf": {
       "score": null,
@@ -187,7 +187,7 @@
     "atr_d1": 113.53
   },
   "accuracy": {
-    "n": 1,
+    "n": 2,
     "hit_rate": 0.0,
     "recent": [
       {
@@ -196,14 +196,23 @@
         "price": "3672.2",
         "score": "-26.8",
         "bias": "BEARISH",
-        "next_price": 3670.6,
-        "hit": 0
+        "next_price": "3670.6",
+        "hit": "0"
       },
       {
         "ts": "2026-12-11T03:20+00:00",
         "session": "Asia",
-        "price": 3670.6,
-        "score": -25.6,
+        "price": "3670.6",
+        "score": "-25.6",
+        "bias": "BEARISH",
+        "next_price": 3669.6,
+        "hit": 0
+      },
+      {
+        "ts": "2026-12-11T03:22+00:00",
+        "session": "Asia",
+        "price": 3669.6,
+        "score": -25.9,
         "bias": "BEARISH",
         "next_price": "",
         "hit": ""
