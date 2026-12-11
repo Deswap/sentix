@@ -84,10 +84,11 @@ def fred(series: str) -> pd.Series:
 
 def gld_tonnes() -> pd.Series:
     url = "https://www.spdrgoldshares.com/assets/dynamic/GLD/GLD_US_archive_EN.csv"
-    r = requests.get(url, headers=UA, timeout=30)
-    r.raise_for_status()
+    r = _get(url)
     lines = r.text.splitlines()
-    start = next(i for i, l in enumerate(lines) if l.lower().startswith("date"))
+    start = next((i for i, l in enumerate(lines) if l.lower().lstrip('\ufeff" ').startswith("date")), None)
+    if start is None:
+        raise ValueError(f"format CSV GLD tak dikenal: {r.headers.get('content-type')} {r.text[:120]!r}")
     df = pd.read_csv(io.StringIO("\n".join(lines[start:])), skipinitialspace=True)
     tcol = next(c for c in df.columns if "tonnes" in c.lower())
     df["d"] = pd.to_datetime(df[df.columns[0]], errors="coerce", dayfirst=True)
@@ -98,33 +99,69 @@ def gld_tonnes() -> pd.Series:
 
 NEWS_FEEDS = [
     "https://news.google.com/rss/search?q=gold+price+OR+XAUUSD+when:7d&hl=en-US&gl=US&ceid=US:en",
+    "https://www.bing.com/news/search?q=gold+price&format=rss",
+    "https://feeds.finance.yahoo.com/rss/2.0/headline?s=GC=F,GLD&region=US&lang=en-US",
+    "https://www.investing.com/rss/news_11.rss",
     "https://www.fxstreet.com/rss/news",
 ]
+GDELT = ("https://api.gdeltproject.org/api/v2/doc/doc?query=%22gold%20price%22%20sourcelang:english"
+         "&mode=artlist&format=json&maxrecords=75&timespan=7d&sort=datedesc")
+RELEVANT = ("gold", "xau", "bullion")
+BROWSER_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                            "Chrome/126.0 Safari/537.36", "Accept": "application/rss+xml,application/xml,text/xml,*/*"}
+
+
+def _get(url: str) -> requests.Response:
+    last = None
+    for attempt in range(2):
+        try:
+            r = requests.get(url, headers=BROWSER_UA, timeout=30)
+            if r.status_code == 429 and attempt == 0:
+                import time
+                time.sleep(4)
+                continue
+            r.raise_for_status()
+            return r
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise last or RuntimeError("gagal")
 
 
 def fetch_news() -> list[dict]:
     items, seen = [], set()
+
+    def add(title, link, ts):
+        low = title.lower()
+        key = re.sub(r"\W+", " ", low).strip()[:80]
+        if not title or key in seen or not any(k in low for k in RELEVANT):
+            return
+        seen.add(key)
+        items.append({"title": title, "link": link, "ts": ts.astimezone(timezone.utc)})
+
     for url in NEWS_FEEDS:
         try:
-            r = requests.get(url, headers=UA, timeout=30)
-            r.raise_for_status()
-            root = ET.fromstring(r.content)
+            root = ET.fromstring(_get(url).content)
         except Exception as e:  # noqa: BLE001
-            print("news feed gagal:", url, e, file=sys.stderr)
+            print("news feed gagal:", url.split("/")[2], type(e).__name__, str(e)[:80], file=sys.stderr)
             continue
+        n0 = len(items)
         for it in root.iter("item"):
-            title = (it.findtext("title") or "").strip()
-            if not title or title.lower() in seen:
-                continue
-            low = title.lower()
-            if "fxstreet" in url and not any(k in low for k in ("gold", "xau", "fed", "dollar", "yield", "inflation")):
-                continue
             try:
                 ts = parsedate_to_datetime(it.findtext("pubDate"))
             except Exception:  # noqa: BLE001
                 continue
-            seen.add(low)
-            items.append({"title": title, "link": it.findtext("link"), "ts": ts.astimezone(timezone.utc)})
+            title = re.sub(r"\s+-\s+[^-]{2,40}$", "", (it.findtext("title") or "").strip())  # buang " - Sumber"
+            add(title, it.findtext("link"), ts)
+        print("news feed ok:", url.split("/")[2], len(items) - n0, file=sys.stderr)
+    try:
+        arts = _get(GDELT).json().get("articles", [])
+        n0 = len(items)
+        for a in arts:
+            ts = datetime.strptime(a["seendate"], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+            add(a.get("title", "").strip(), a.get("url"), ts)
+        print("news gdelt ok:", len(items) - n0, file=sys.stderr)
+    except Exception as e:  # noqa: BLE001
+        print("news gdelt gagal:", type(e).__name__, str(e)[:80], file=sys.stderr)
     return items
 
 
@@ -291,7 +328,7 @@ def safe(name, fn, *a):
     try:
         return fn(*a)
     except Exception as e:  # noqa: BLE001
-        print(f"[{name}] gagal: {e}", file=sys.stderr)
+        print(f"[{name}] gagal: {type(e).__name__}: {e}", file=sys.stderr)
         return {"score": None, "reason": f"data tidak tersedia ({type(e).__name__})"}
 
 
