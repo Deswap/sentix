@@ -662,7 +662,12 @@ def main():
     }
     result = combine(factors, tech.get("range_compressed", False))
     price = float(h1["close"].iloc[-1])
-    prev_close = float(d1["close"].iloc[-2]) if d1.index[-1].date() == now.date() else float(d1["close"].iloc[-1])
+    # "close kemarin" ala broker MT5: candle harian berganti jam 22:00 UTC (00:00 waktu server GMT+2)
+    boundary = now.replace(hour=22, minute=0, second=0, microsecond=0)
+    if boundary > now:
+        boundary -= timedelta(days=1)
+    before = h1[h1.index < boundary]
+    prev_close = float(before["close"].iloc[-1]) if len(before) else float(d1["close"].iloc[-2])
     since = bias_since(result["bias"], now.isoformat(timespec="minutes"))
     atr_d1 = float(tech.get("levels", {}).get("atr_d1") or 20)
     zones = {}
