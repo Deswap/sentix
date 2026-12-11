@@ -322,6 +322,48 @@ def update_history(row: dict) -> dict:
             "recent": rows[-12:]}
 
 
+LABEL = {"BULLISH": "Bullish", "BEARISH": "Bearish", "SIDEWAYS": "Sideways"}
+FNAME = {"technical": "Teknikal", "real_yield": "Real yield", "news": "Berita", "usd": "Dolar (DXY)", "etf": "ETF emas", "rrp": "RRP"}
+
+
+def telegram_text(out: dict, prev_bias: str | None) -> str:
+    contrib = sorted(((k, f["score"] * WEIGHTS[k], f["reason"]) for k, f in out["factors"].items()
+                      if f.get("score") is not None), key=lambda x: -abs(x[1]))[:2]
+    arrow = {"BULLISH": "🟢", "BEARISH": "🔴", "SIDEWAYS": "⚪"}[out["bias"]]
+    lines = []
+    if prev_bias and prev_bias != out["bias"]:
+        lines.append(f"🔄 BIAS BERUBAH: {LABEL.get(prev_bias, prev_bias)} → {LABEL[out['bias']]}")
+    lines.append(f"{arrow} XAUUSD sesi {out['session']}: {LABEL[out['bias']].upper()} ({out['score']:+.0f})")
+    lines.append(f"Harga ${out['price']:,.2f} · keyakinan {out['confidence']}")
+    lines.append("Alasan utama:")
+    for k, pts, why in contrib:
+        lines.append(f"• {FNAME.get(k, k)} ({pts:+.0f}): {why}")
+    lv = out.get("levels") or {}
+    if lv:
+        lines.append(f"Level: S1 {lv.get('s1')} · Pivot {lv.get('pivot')} · R1 {lv.get('r1')}")
+    acc = out.get("accuracy", {})
+    if acc.get("hit_rate") is not None:
+        lines.append(f"Akurasi {acc['n']} sesi terakhir: {acc['hit_rate']}%")
+    url = os.environ.get("SITE_URL")
+    if url:
+        lines.append(f"Detail: {url}")
+    lines.append("Bukan saran keuangan.")
+    return "\n".join(lines)
+
+
+def send_telegram(text: str) -> None:
+    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not token or not chat:
+        print("Telegram tidak diset, lewati.", file=sys.stderr)
+        return
+    try:
+        r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
+                          json={"chat_id": chat, "text": text, "disable_web_page_preview": True}, timeout=30)
+        r.raise_for_status()
+    except Exception as e:  # noqa: BLE001
+        print("Telegram gagal:", type(e).__name__, file=sys.stderr)
+
+
 def main():
     now = datetime.now(timezone.utc)
     session = os.environ.get("SESSION") or current_session(now)
@@ -344,6 +386,12 @@ def main():
     }
     result = combine(factors, tech.get("range_compressed", False))
     price = float(h1["close"].iloc[-1])
+    prev_bias = None
+    hp = os.path.join(DATA, "history.csv")
+    if os.path.exists(hp):
+        with open(hp) as f:
+            prev = list(csv.DictReader(f))
+        prev_bias = prev[-1]["bias"] if prev else None
     acc = update_history({"ts": now.isoformat(timespec="minutes"), "session": session, "price": round(price, 2),
                           "score": result["score"], "bias": result["bias"]})
 
@@ -364,6 +412,7 @@ def main():
     with open(os.path.join(DATA, "latest.json"), "w") as f:
         json.dump(out, f, indent=2, default=str)
     print(json.dumps({k: out[k] for k in ("session", "price", "score", "bias", "confidence", "coverage")}))
+    send_telegram(telegram_text(out, prev_bias))
 
 
 if __name__ == "__main__":

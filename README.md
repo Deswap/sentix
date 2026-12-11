@@ -20,4 +20,11 @@ Skor −100..+100. |skor| < 15 = Sideways. Akurasi dicatat di `data/history.csv`
 1. Settings → Pages → Deploy from branch `main` / root.
 2. Actions → "Update bias XAUUSD" → Run workflow (sekali untuk data live pertama).
 
+## Telegram
+Repo → Settings → Secrets and variables → Actions:
+- Secret `TELEGRAM_BOT_TOKEN` (dari @BotFather), Secret `TELEGRAM_CHAT_ID`
+- Variable `SITE_URL` (link GitHub Pages, opsional)
+
+Tiap sesi bot kirim ringkasan; kalau bias berubah arah, pesan diawali "BIAS BERUBAH".
+
 Bukan saran keuangan.
