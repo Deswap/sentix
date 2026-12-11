@@ -4,6 +4,8 @@ on:
     - cron: "5 0 * * 1-5"    # Asia     07:05 WIB
     - cron: "5 7 * * 1-5"    # London   14:05 WIB
     - cron: "5 13 * * 1-5"   # New York 20:05 WIB
+  repository_dispatch:
+    types: [jadwal]          # dipicu dari luar (cron-job.org), lebih tepat waktu
   workflow_dispatch:
     inputs:
       kirim_telegram:

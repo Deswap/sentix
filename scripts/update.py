@@ -792,6 +792,14 @@ def send_telegram(text: str) -> None:
 def main():
     now = datetime.now(timezone.utc)
     session = os.environ.get("SESSION") or current_session(now)
+    # Jadwal bisa datang dari 2 pemicu (GitHub cron + cron-job.org). Jalankan sekali saja per sesi.
+    hp0 = os.path.join(DATA, "history.csv")
+    if not MANUAL and os.path.exists(hp0):
+        with open(hp0) as f:
+            last = (list(csv.DictReader(f)) or [{}])[-1]
+        if last.get("session") == session and str(last.get("ts", ""))[:10] == now.date().isoformat():
+            print(f"Sesi {session} hari ini sudah diproses, lewati.", file=sys.stderr)
+            return
 
     d1 = safe("d1", yahoo, "GC=F", "1d", "2y")
     h1 = safe("h1", yahoo, "GC=F", "1h", "1mo")
