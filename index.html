@@ -66,12 +66,21 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 6px;b
 .sess div{border:2px solid var(--goldink);border-radius:10px;padding:8px 12px;font-size:14px}.sess div.on{background:var(--goldink);color:var(--gold)}
 .sess b{display:block;font-size:16px}
 footer{border-top:1px solid var(--line)}
+.stbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px max(5vw,16px);font-size:14px;background:var(--card);border-bottom:1px solid var(--line)}
+.sdot{width:10px;height:10px;border-radius:50%;background:var(--side);flex:none}.sdot.ok{background:var(--bull)}.sdot.warn{background:#d9a12f}.sdot.bad{background:var(--bear)}
+.stbar.bad{background:var(--bear);color:#fff}.stbar.bad .sdot{background:#fff}
+.tm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tc{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+.tc .tt{font-weight:700;color:var(--mut);font-size:14px}.tc .ta{font-family:Archivo,sans-serif;font-size:40px;font-weight:800;line-height:1.1}
+.tc .td{font-weight:700}.tc small{color:var(--mut);display:block}
+@media(max-width:600px){.tm{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .scroll{overflow-x:auto}
 @media(max-width:760px){.grid,.cols{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:7.5em minmax(0,1fr) 3.8em}}
 @media(prefers-reduced-motion:reduce){.needle{transition:none}}
 </style>
 </head>
 <body>
+<div class="stbar" id="stbar"><span class="sdot" id="sdot"></span><span id="stxt">Memuat status…</span></div>
 <div class="demo" id="demo" hidden>Data contoh (bukan live). Versi live diperbarui otomatis tiap awal sesi.</div>
 <header class="band hero">
   <div class="wrap grid">
@@ -96,6 +105,13 @@ footer{border-top:1px solid var(--line)}
   <h2>Apa yang mendorong skor</h2>
   <p class="note">Tiap faktor dinilai −1 (bearish emas) sampai +1 (bullish), dikali bobotnya. Batang ke kanan = menambah bullish, ke kiri = menambah bearish.</p>
   <div id="factors"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Tren per timeframe</h2>
+  <p class="note" id="tmsum"></p>
+  <div class="tm" id="tm"></div>
+  <p class="note">Naik = EMA20 di atas EMA50 dan harga di atas EMA20, Turun = kebalikannya, selain itu Datar. Struktur dari 2 swing terakhir: HH-HL (naik), LH-LL (turun).</p>
 </div></section>
 
 <section class="band" style="background:var(--card)"><div class="wrap cols">
@@ -159,6 +175,24 @@ function render(d){
   const n=$('needle');n.dataset.v=ID[d.bias];requestAnimationFrame(()=>n.style.left=((sc+100)/2)+'%');
   $('sess').innerHTML=[['Asia','07:00'],['London','14:00'],['New York','20:00']].map(([s,t])=>`<div class="${s===d.session?'on':''}"><b>${s}</b>update ${t} WIB</div>`).join('');
 
+  // status data
+  const S=d.status||{},age=(Date.now()-new Date(d.generated_at))/36e5,dow=new Date().getUTCDay(),wkend=dow===6||dow===0;
+  const failed=(S.failed||[]),parts=[`Update ${wib(d.generated_at)}`];
+  if(S.next_update)parts.push(`berikutnya ${wib(S.next_update)}`);
+  parts.push(failed.length?`gagal: ${failed.join(', ')}`:'semua faktor terisi');
+  let cls='ok',lead='Data live';
+  if(d.demo){cls='warn';lead='Data contoh'}
+  else if(age>8&&!wkend){cls='bad';lead=`Data basi (${Math.floor(age)} jam)`}
+  else if(wkend){cls='';lead='Pasar tutup akhir pekan'}
+  else if(failed.length)cls='warn';
+  $('stbar').className='stbar'+(cls==='bad'?' bad':'');$('sdot').className='sdot '+cls;
+  $('stxt').textContent=lead+' · '+parts.join(' · ');
+  // matriks tren
+  const T=(d.trends||[]).filter(t=>t.dir&&t.dir!=='n/a'),AR={Naik:'↑',Turun:'↓',Datar:'→'},TC={Naik:'var(--bull)',Turun:'var(--bear)',Datar:'var(--side)'};
+  $('tm').innerHTML=T.map(t=>`<div class="tc"><div class="tt">${esc(t.tf)}</div><div class="ta" style="color:${TC[t.dir]}">${AR[t.dir]||'?'}</div><div class="td">${esc(t.dir)}</div><small>Struktur ${esc(t.structure)} · RSI ${esc(t.rsi)}</small></div>`).join('')||'<p class="muted">Belum ada data tren.</p>';
+  if(T.length){const up=T.filter(t=>t.dir==='Naik').length,dn=T.filter(t=>t.dir==='Turun').length,n=T.length;
+    const want=d.bias==='BULLISH'?'Naik':d.bias==='BEARISH'?'Turun':null,same=want?T.filter(t=>t.dir===want).length:0;
+    $('tmsum').textContent=`${up} naik, ${dn} turun, ${n-up-dn} datar dari ${n} timeframe. `+(want?(same>=3?`Mayoritas searah dengan bias ${ID[d.bias]}.`:same<=1?`Kebanyakan timeframe belum searah dengan bias ${ID[d.bias]}, hati-hati.`:`Sebagian searah dengan bias ${ID[d.bias]}.`):'Bias Sideways, tren antar timeframe bisa saling bertabrakan.')}
   const fs=Object.entries(d.factors);
   $('factors').innerHTML=fs.map(([k,f])=>{
     const w=d.weights[k]||0,na=f.score==null,pts=na?0:f.score*w,wd=Math.abs(pts)/35*50;

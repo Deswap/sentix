@@ -384,6 +384,41 @@ def zone_info(level: dict, price: float, h1: pd.DataFrame, ladder: list[dict], a
             "pips": int(round(dist / 0.1)), "touches": touches}
 
 
+def trend_matrix(frames: dict) -> list[dict]:
+    """Arah & struktur per timeframe. frames: {"M30": df, "H1": df, ...}"""
+    out = []
+    for tf, df in frames.items():
+        if df is None or len(df) < 60:
+            out.append({"tf": tf, "dir": "n/a"})
+            continue
+        c = df["close"]
+        e20, e50 = float(ema(c, 20).iloc[-1]), float(ema(c, 50).iloc[-1])
+        last = float(c.iloc[-1])
+        d = "Naik" if e20 > e50 and last > e20 else "Turun" if e20 < e50 and last < e20 else "Datar"
+        sw = swings_ts(df.tail(150))
+        hs = [p for p, _, k in sw if k == "H"][-2:]
+        ls = [p for p, _, k in sw if k == "L"][-2:]
+        if len(hs) == 2 and len(ls) == 2:
+            st = "HH-HL" if hs[1] > hs[0] and ls[1] > ls[0] else "LH-LL" if hs[1] < hs[0] and ls[1] < ls[0] else "Campuran"
+        else:
+            st = "–"
+        out.append({"tf": tf, "dir": d, "structure": st, "rsi": round(float(rsi(c).iloc[-1]), 0),
+                    "ema20": round(e20, 2), "ema50": round(e50, 2)})
+    return out
+
+
+def next_update(now: datetime) -> str:
+    for add in range(0, 8):
+        day = now + timedelta(days=add)
+        if day.weekday() >= 5:
+            continue
+        for h in (0, 7, 13):
+            t = day.replace(hour=h, minute=5, second=0, microsecond=0)
+            if t > now:
+                return t.isoformat(timespec="minutes")
+    return ""
+
+
 def strength_label(score: float) -> str:
     if score >= 50:
         return "Bullish kuat"
@@ -687,6 +722,10 @@ def telegram_text(out: dict, prev_bias: str | None) -> str:
         lines.append(out["summary"])
     for z in (out.get("zones") or {}).values():
         lines.append(f"{z['type']} terdekat {z['low']:,.2f}–{z['high']:,.2f} · {z['strength']} · {z['pips']} pip")
+    tr = [t for t in out.get("trends") or [] if t.get("dir") != "n/a"]
+    if tr:
+        arrow = {"Naik": "↑", "Turun": "↓", "Datar": "→"}
+        lines.append("Tren: " + " · ".join(f"{t['tf']} {arrow.get(t['dir'], '?')}" for t in tr))
     lv = out.get("levels") or {}
     if lv:
         lines.append(f"D1: S1 {lv.get('s1')} · Pivot {lv.get('pivot')} · R1 {lv.get('r1')}")
@@ -778,6 +817,19 @@ def main():
                 zones[side] = zone_info(pick[0], price, h1, ladder, atr_d1)
             except Exception as e:  # noqa: BLE001
                 print("[zone] gagal:", e, file=sys.stderr)
+    h4 = h1.resample("4h", origin="epoch").agg({"open": "first", "high": "max", "low": "min", "close": "last"}).dropna()
+    try:
+        trends = trend_matrix({"M30": m30, "H1": h1, "H4": h4, "D1": d1})
+    except Exception as e:  # noqa: BLE001
+        print("[trend] gagal:", e, file=sys.stderr)
+        trends = []
+    status = {
+        "next_update": next_update(now),
+        "price_source": price_src,
+        "failed": [FNAME[k] for k, f in factors.items() if f.get("score") is None],
+        "news_method": news.get("method", ""),
+        "manual_run": MANUAL,
+    }
     prev_bias = None
     hp = os.path.join(DATA, "history.csv")
     if os.path.exists(hp):
@@ -803,6 +855,8 @@ def main():
         "bias_since": since,
         "summary": summary_text(result["bias"], factors),
         "zones": zones,
+        "trends": trends,
+        "status": status,
         "weights": WEIGHTS,
         "factors": {k: {kk: (round(vv, 2) if kk == "score" and vv is not None else vv) for kk, vv in v.items()
                         if kk not in ("headlines", "levels", "range_compressed")} for k, v in factors.items()},
