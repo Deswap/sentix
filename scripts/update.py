@@ -221,7 +221,8 @@ def fetch_news() -> list[dict]:
         is_gold = any(k in low for k in RELEVANT)
         is_macro = any(re.search(r"\b" + k, low) for k in MACRO_KW)
         # buang berita saham tambang / perusahaan (bukan soal harga emas)
-        if re.search(r"\((tsx|tsxv|nyse|nasdaq|asx|lse|cse|otc)[:)\s]|drill|stock a bargain|claims|mine\b|mining|royalt", low):
+        if re.search(r"\((tsx|tsxv|nyse|nasdaq|asx|lse|cse|otc)[:)\s]|drill|stock a bargain|claims|mine\b|mining|royalt|sell rating|buy rating", low) \
+                or re.search(r"\((?!GLD\)|IAU\)|XAU\)|CPI\)|PCE\)|FOMC\)|ETF\))[A-Z]{1,5}\)", title):  # ticker saham, mis. "(NEM)"
             return
         if not title or key in seen or not (is_gold or (mode == "macro" and is_macro)):
             return
@@ -557,7 +558,8 @@ def f_news(items: list[dict], now: datetime) -> dict:
         age = now - it["ts"]
         it["sent_kw"] = headline_score(it["title"], it.get("cat", "emas"))
         if "fb" in it:  # emas: FinBERT (yakin > 0,3), makro: kamus khusus
-            it["sent"] = 1 if it["fb"] > 0.3 else -1 if it["fb"] < -0.3 else 0
+            # FinBERT ragu (|skor| <= 0,3) -> pakai kata kunci sebagai cadangan
+            it["sent"] = 1 if it["fb"] > 0.3 else -1 if it["fb"] < -0.3 else it["sent_kw"]
         else:
             it["sent"] = it["sent_kw"]
         if it["ts"].date() == now.date():
