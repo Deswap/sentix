@@ -31,7 +31,12 @@ h2{font-size:24px;margin:0 0 14px}
 .score{font-size:clamp(56px,9vw,96px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .gauge{position:relative;height:64px;border-radius:12px;overflow:hidden;display:flex;border:2px solid var(--goldink)}
 .gauge div{display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.gz1{background:#b3261e;color:#fff}.gz2{background:#f4ead0;color:#15130f}.gz3{background:#0d7a52;color:#fff}
+.gz1{background:#b3261e;color:#fff}.gz1b{background:#d9776f;color:#fff}.gz2{background:#f4ead0;color:#15130f}.gz3b{background:#5aa886;color:#fff}.gz3{background:#0d7a52;color:#fff}
+.sum{font-size:18px;font-weight:500;max-width:36ch;margin:6px 0 14px}.chg{font-weight:700}
+.zones{display:grid;gap:12px;margin-bottom:22px}.zone{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.zone .zt{font-family:Archivo,sans-serif;font-weight:800;font-size:22px}.zone .zr{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin:6px 0}
+@media(max-width:600px){.gauge div{font-size:11px}}
 .needle{position:absolute;top:-6px;bottom:-6px;width:6px;background:var(--goldink);border-radius:3px;transform:translateX(-50%);transition:left .8s}
 .needle::after{content:attr(data-v);position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-weight:700;font-size:14px;white-space:nowrap}
 .ticks{display:flex;justify-content:space-between;font-size:13px;margin-top:6px}
@@ -73,14 +78,15 @@ footer{border-top:1px solid var(--line)}
     <div>
       <div class="meta"><span>XAUUSD</span><span id="sessName">Memuat…</span><span id="upd"></span></div>
       <h1 id="verdict">Memuat bias…</h1>
-      <div class="meta"><span>Harga <b id="price">–</b></span><span>Keyakinan <b id="conf">–</b></span><span>Cakupan <b id="cov">–</b></span></div>
+      <p class="sum" id="sum"></p>
+      <div class="meta"><span>Harga <b id="price">–</b> <span class="chg" id="chg"></span></span><span>Kekuatan <b id="str">–</b></span><span id="since"></span><span>Keyakinan <b id="conf">–</b></span><span>Cakupan <b id="cov">–</b></span></div>
       <div class="sess" id="sess"></div>
     </div>
     <div class="gwrap">
       <div class="score" id="score">–</div>
       <div class="muted" style="color:inherit;opacity:.8;margin-bottom:34px">skor gabungan, −100 s/d +100</div>
-      <div class="gauge" id="gauge"><div class="gz1" style="width:42.5%">Bearish</div><div class="gz2" style="width:15%">Sideways</div><div class="gz3" style="width:42.5%">Bullish</div><span class="needle" id="needle" style="left:50%"></span></div>
-      <div class="ticks"><span>−100</span><span>−15</span><span>0</span><span>+15</span><span>+100</span></div>
+      <div class="gauge" id="gauge"><div class="gz1" style="width:25%">Bearish kuat</div><div class="gz1b" style="width:17.5%">lemah</div><div class="gz2" style="width:15%">Netral</div><div class="gz3b" style="width:17.5%">lemah</div><div class="gz3" style="width:25%">Bullish kuat</div><span class="needle" id="needle" style="left:50%"></span></div>
+      <div class="ticks"><span>−100</span><span>−50</span><span>−15</span><span>+15</span><span>+50</span><span>+100</span></div>
     </div>
   </div>
 </header>
@@ -94,7 +100,9 @@ footer{border-top:1px solid var(--line)}
 
 <section class="band" style="background:var(--card)"><div class="wrap cols">
   <div>
-    <h2>Level kunci sesi ini</h2>
+    <h2>Level terdekat</h2>
+    <div class="zones" id="zones"></div>
+    <h2>Tangga level sesi ini</h2>
     <div id="levels"></div>
     <p class="note">Sesi = high/low sesi berjalan dan 2 sesi sebelumnya. H1 dan M30 = swing high/low terdekat (fractal 3 bar). Harian = pivot klasik dari candle D1 kemarin. Merah di atas harga = resisten, hijau di bawah = support. Level dihitung ulang tiap update sesi.</p>
   </div>
@@ -116,12 +124,12 @@ footer{border-top:1px solid var(--line)}
 
 <section class="band" style="background:var(--card)"><div class="wrap">
   <h2>Cara kerja</h2>
-  <p class="note">Skor ≥ +15 = Bullish, ≤ −15 = Bearish, di antaranya Sideways (ambang dilebarkan 1,5× saat volatilitas menyempit). Keyakinan naik bila faktor-faktor searah. Real yield naik, dolar menguat, outflow ETF dan RRP naik dihitung bearish untuk emas. Sentimen berita memakai kata kunci, jadi kasar: headline sering menggambarkan harga yang sudah bergerak.</p>
+  <p class="note">Skor ≥ +15 = Bullish (≥ +50 kuat), ≤ −15 = Bearish (≤ −50 kuat), di antaranya Netral/Sideways (ambang dilebarkan 1,5× saat volatilitas menyempit). Keyakinan naik bila faktor-faktor searah. Real yield naik, dolar menguat, outflow ETF dan RRP naik dihitung bearish untuk emas. Sentimen berita memakai kata kunci, jadi kasar: headline sering menggambarkan harga yang sudah bergerak.</p>
 </div></section>
 </main>
 
 <footer class="band"><div class="wrap note">
-  Bukan saran keuangan. SentiX adalah alat bantu baca konteks pasar, bukan sinyal entry. Data: Yahoo Finance (GC=F, DXY), FRED (DFII10, RRPONTSYD), SPDR Gold Shares (GLD), Google News & FXStreet RSS. Data bisa telat atau hilang; faktor yang gagal ditandai “n/a”.
+  Bukan saran keuangan. SentiX adalah alat bantu baca konteks pasar, bukan sinyal entry. Harga: spot XAUUSD (futures GC=F disesuaikan ke spot bila sumber spot tersedia). Data: Yahoo Finance (GC=F, DXY), FRED (DFII10, RRPONTSYD), SPDR Gold Shares (GLD), Google News & FXStreet RSS. Data bisa telat atau hilang; faktor yang gagal ditandai “n/a”.
 </div></footer>
 
 <script>
@@ -141,6 +149,12 @@ function render(d){
   $('verdict').textContent='Condong '+ID[d.bias]+' untuk sesi '+d.session;
   $('price').textContent='$'+num(d.price);
   $('conf').textContent=d.confidence;$('cov').textContent=d.coverage;
+  $('sum').textContent=d.summary||'';
+  if(d.change_pct!=null){const c=Number(d.change_pct);$('chg').textContent=(c>0?'+':'')+c.toLocaleString('id-ID',{minimumFractionDigits:2})+'% vs close kemarin'}
+  $('str').textContent=d.strength?`${d.strength} (${Math.round(Math.abs(Number(d.score)))} dari 100)`:'–';
+  if(d.bias_since)$('since').textContent='Bias ini sejak '+wib(d.bias_since);
+  const Z=d.zones||{};
+  $('zones').innerHTML=['resistance','support'].filter(k=>Z[k]).map(k=>{const z=Z[k];return `<div class="zone"><div class="zt" style="color:${k==='support'?'var(--bull)':'var(--bear)'}">${esc(z.type)}</div><div class="zr">${num(z.low)} – ${num(z.high)}</div><span class="chip">${esc(z.strength)}</span><div class="note">${esc(z.source)} · harga ${Number(z.pips).toLocaleString('id-ID')} pip ${k==='support'?'di atas':'di bawah'} zona ini${z.flipped?(k==='support'?'. Dulu resisten, sudah ditembus lalu bertahan, jadi bisa menahan kalau harga turun ke sini.':'. Dulu support, sudah jebol, jadi bisa menahan kalau harga naik ke sini.'):''}</div></div>`}).join('')||'<p class="muted">Belum ada zona.</p>';
   const sc=Number(d.score);$('score').textContent=(sc>0?'+':'')+sc.toFixed(1);
   const n=$('needle');n.dataset.v=ID[d.bias];requestAnimationFrame(()=>n.style.left=((sc+100)/2)+'%');
   $('sess').innerHTML=[['Asia','07:00'],['London','14:00'],['New York','20:00']].map(([s,t])=>`<div class="${s===d.session?'on':''}"><b>${s}</b>update ${t} WIB</div>`).join('');

@@ -71,6 +71,30 @@ def yahoo(symbol: str, interval: str, rng: str) -> pd.DataFrame:
     return df
 
 
+def spot_price() -> tuple[float, str]:
+    """Harga spot XAUUSD (yang dipakai broker/MT5). Coba beberapa sumber gratis."""
+    errs = []
+    try:
+        df = yahoo("XAUUSD=X", "1h", "5d")
+        return float(df["close"].iloc[-1]), "Yahoo XAUUSD=X"
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"yahoo {type(e).__name__}")
+    try:
+        r = _get("https://stooq.com/q/l/?s=xauusd&f=sd2t2ohlc&h&e=csv")
+        row = list(csv.DictReader(io.StringIO(r.text)))[0]
+        v = float(row["Close"])
+        if v > 0:
+            return v, "Stooq XAUUSD"
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"stooq {type(e).__name__}")
+    try:
+        j = _get("https://data-asg.goldprice.org/dbXRates/USD").json()
+        return float(j["items"][0]["xauPrice"]), "goldprice.org"
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"goldprice {type(e).__name__}")
+    raise ValueError("; ".join(errs))
+
+
 def fred(series: str) -> pd.Series:
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}"
     r = requests.get(url, headers=UA, timeout=30)
@@ -298,6 +322,76 @@ def intraday_levels(price: float, h1: pd.DataFrame, m30: pd.DataFrame | None, no
     return sorted(kept, key=lambda x: -x["price"])
 
 
+def zone_info(level: dict, price: float, h1: pd.DataFrame, ladder: list[dict], atr_d1: float) -> dict:
+    """Ubah level terdekat jadi zona + kekuatan + jarak pip (1 pip emas = 0,10)."""
+    L, tol = level["price"], max(atr_d1 * 0.06, 1.0)
+    # gabungkan level lain di ladder yang berdekatan jadi satu zona
+    near = [x["price"] for x in ladder if abs(x["price"] - L) <= tol * 1.5] or [L]
+    lo, hi = min(near) - tol / 3, max(near) + tol / 3
+    df = h1.tail(150)
+    touches = int(((df["low"] <= hi) & (df["high"] >= lo)).sum())
+    c = df["close"].values
+    is_sup = L < price
+    flipped = False
+    if is_sup:  # dulu di bawah zona (zona = resisten), sekarang di atas
+        below = [i for i, v in enumerate(c) if v < lo]
+        flipped = bool(below) and all(v > lo for v in c[below[-1] + 1 :]) and below[-1] < len(c) - 2
+    else:
+        above = [i for i, v in enumerate(c) if v > hi]
+        flipped = bool(above) and all(v < hi for v in c[above[-1] + 1 :]) and above[-1] < len(c) - 2
+    if flipped:
+        strength = "Kuat (bekas resisten)" if is_sup else "Kuat (bekas support)"
+    elif touches >= 6:
+        strength = f"Kuat ({touches} candle H1 menyentuh)"
+    elif touches >= 3:
+        strength = f"Sedang ({touches} candle H1 menyentuh)"
+    else:
+        strength = "Lemah (jarang diuji)"
+    dist = (price - hi) if is_sup else (lo - price)
+    return {"type": "Support" if is_sup else "Resisten", "low": round(lo, 2), "high": round(hi, 2),
+            "source": level["label"], "strength": strength, "flipped": flipped,
+            "pips": int(round(dist / 0.1)), "touches": touches}
+
+
+def strength_label(score: float) -> str:
+    if score >= 50:
+        return "Bullish kuat"
+    if score >= SIDEWAYS_BAND:
+        return "Bullish lemah"
+    if score <= -50:
+        return "Bearish kuat"
+    if score <= -SIDEWAYS_BAND:
+        return "Bearish lemah"
+    return "Netral"
+
+
+def summary_text(bias: str, factors: dict) -> str:
+    pos = [FNAME[k] for k, f in factors.items() if f.get("score") is not None and f["score"] * WEIGHTS[k] >= 3]
+    neg = [FNAME[k] for k, f in factors.items() if f.get("score") is not None and f["score"] * WEIGHTS[k] <= -3]
+    j = lambda xs: ", ".join(xs[:-1]) + " dan " + xs[-1] if len(xs) > 1 else (xs[0] if xs else "")
+    if bias == "BEARISH":
+        t = f"Sebagian besar tanda menekan emas turun ({j(neg)})."
+        return t + (f" Yang menahan: {j(pos)}." if pos else "")
+    if bias == "BULLISH":
+        t = f"Sebagian besar tanda mendorong emas naik ({j(pos)})."
+        return t + (f" Yang menahan: {j(neg)}." if neg else "")
+    return "Tanda-tanda saling bertabrakan, belum ada arah dominan" + (
+        f": {j(pos)} mendorong naik, {j(neg)} menekan turun." if pos and neg else ".")
+
+
+def bias_since(bias: str, now_iso: str) -> str:
+    path = os.path.join(DATA, "history.csv")
+    since = now_iso
+    if os.path.exists(path):
+        with open(path) as f:
+            rows = list(csv.DictReader(f))
+        for r in reversed(rows):
+            if r["bias"] != bias:
+                break
+            since = r["ts"]
+    return since
+
+
 # ---------------------------------------------------------------- factors
 def f_technical(d1: pd.DataFrame, h1: pd.DataFrame) -> dict:
     c = d1["close"]
@@ -474,18 +568,17 @@ def telegram_text(out: dict, prev_bias: str | None) -> str:
     if prev_bias and prev_bias != out["bias"]:
         lines.append(f"🔄 BIAS BERUBAH: {LABEL.get(prev_bias, prev_bias)} → {LABEL[out['bias']]}")
     lines.append(f"{arrow} XAUUSD sesi {out['session']}: {LABEL[out['bias']].upper()} ({out['score']:+.0f})")
-    lines.append(f"Harga ${out['price']:,.2f} · keyakinan {out['confidence']}")
-    lines.append("Alasan utama:")
-    for k, pts, why in contrib:
-        lines.append(f"• {FNAME.get(k, k)} ({pts:+.0f}): {why}")
-    lad = out.get("ladder") or []
-    res = [x for x in lad if x["price"] > out["price"]][-2:][::-1]  # terdekat dulu
-    sup = [x for x in lad if x["price"] < out["price"]][:2]
-    if res or sup:
-        lines.append("Level terdekat:")
-        lines += [f"  R {x['price']:,.2f} ({x['label']})" for x in res[::-1]]
-        lines.append(f"  ▶ harga {out['price']:,.2f}")
-        lines += [f"  S {x['price']:,.2f} ({x['label']})" for x in sup]
+    try:
+        since = datetime.fromisoformat(out["bias_since"]).astimezone(timezone(timedelta(hours=7)))
+        since_s = f" · sejak {since:%d/%m %H:%M} WIB"
+    except Exception:  # noqa: BLE001
+        since_s = ""
+    lines.append(f"{out.get('strength', '')} · keyakinan {out['confidence']}{since_s}")
+    lines.append(f"Harga ${out['price']:,.2f} ({out.get('change_pct', 0):+.2f}% vs close kemarin)")
+    if out.get("summary"):
+        lines.append(out["summary"])
+    for z in (out.get("zones") or {}).values():
+        lines.append(f"{z['type']} terdekat {z['low']:,.2f}–{z['high']:,.2f} · {z['strength']} · {z['pips']} pip")
     lv = out.get("levels") or {}
     if lv:
         lines.append(f"D1: S1 {lv.get('s1')} · Pivot {lv.get('pivot')} · R1 {lv.get('r1')}")
@@ -522,9 +615,25 @@ def main():
         print("Data harga gagal, batal update.", file=sys.stderr)
         sys.exit(1)
 
-    tech = safe("technical", f_technical, d1, h1)
     m30 = safe("m30", yahoo, "GC=F", "30m", "10d")
     m30 = None if isinstance(m30, dict) else m30
+    # Futures GC=F biasanya lebih mahal dari spot (contango). Geser semua OHLC ke harga spot.
+    basis, price_src = 0.0, "COMEX GC=F (futures, belum disesuaikan)"
+    try:
+        sp, src = spot_price()
+        b = float(h1["close"].iloc[-1]) - sp
+        if abs(b) < 150:
+            basis, price_src = b, f"spot via {src} (futures GC=F digeser {b:+.2f})"
+        else:
+            print(f"basis aneh {b:.2f}, abaikan", file=sys.stderr)
+    except Exception as e:  # noqa: BLE001
+        print("[spot] gagal:", e, file=sys.stderr)
+    print("sumber harga:", price_src, file=sys.stderr)
+    cols = ["open", "high", "low", "close"]
+    for df in (d1, h1, m30):
+        if df is not None:
+            df[cols] = df[cols] - basis
+    tech = safe("technical", f_technical, d1, h1)
     try:
         ladder = intraday_levels(float(h1["close"].iloc[-1]), h1, m30, now,
                                  float(tech.get("levels", {}).get("atr_d1") or 20))
@@ -542,6 +651,17 @@ def main():
     }
     result = combine(factors, tech.get("range_compressed", False))
     price = float(h1["close"].iloc[-1])
+    prev_close = float(d1["close"].iloc[-2]) if d1.index[-1].date() == now.date() else float(d1["close"].iloc[-1])
+    since = bias_since(result["bias"], now.isoformat(timespec="minutes"))
+    atr_d1 = float(tech.get("levels", {}).get("atr_d1") or 20)
+    zones = {}
+    for side, pick in (("support", [x for x in ladder if x["price"] < price][:1]),
+                       ("resistance", [x for x in ladder if x["price"] > price][-1:])):
+        if pick:
+            try:
+                zones[side] = zone_info(pick[0], price, h1, ladder, atr_d1)
+            except Exception as e:  # noqa: BLE001
+                print("[zone] gagal:", e, file=sys.stderr)
     prev_bias = None
     hp = os.path.join(DATA, "history.csv")
     if os.path.exists(hp):
@@ -554,9 +674,16 @@ def main():
     out = {
         "generated_at": now.isoformat(timespec="minutes"),
         "session": session,
-        "symbol": "XAUUSD (proxy: COMEX GC=F)",
+        "symbol": "XAUUSD",
+        "price_source": price_src,
         "price": round(price, 2),
         **result,
+        "prev_close": round(prev_close, 2),
+        "change_pct": round((price / prev_close - 1) * 100, 2),
+        "strength": strength_label(result["score"]),
+        "bias_since": since,
+        "summary": summary_text(result["bias"], factors),
+        "zones": zones,
         "weights": WEIGHTS,
         "factors": {k: {kk: (round(vv, 2) if kk == "score" and vv is not None else vv) for kk, vv in v.items()
                         if kk not in ("headlines", "levels", "range_compressed")} for k, v in factors.items()},
