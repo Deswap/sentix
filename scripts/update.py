@@ -252,20 +252,21 @@ def swings_ts(df, k=3):
 SESSION_WIN = [("Asia", 0, 7), ("London", 7, 13), ("New York", 13, 21)]  # jam UTC
 
 
-def session_ranges(m30: pd.DataFrame, now: datetime, n: int = 2) -> list[dict]:
-    """High/low dari n sesi terakhir yang sudah selesai."""
+def session_ranges(m30: pd.DataFrame, now: datetime, n: int = 3) -> list[dict]:
+    """High/low sesi berjalan + sesi-sesi terakhir yang sudah selesai (total n)."""
     out = []
     for back in range(0, 4):
         day = (now - timedelta(days=back)).date()
         for name, a, b in reversed(SESSION_WIN):
             start = datetime(day.year, day.month, day.day, a, tzinfo=timezone.utc)
             end = datetime(day.year, day.month, day.day, b, tzinfo=timezone.utc)
-            if end > now:
+            running = start <= now < end
+            if end > now and not running:
                 continue
             seg = m30[(m30.index >= start) & (m30.index < end)]
-            if len(seg) < 4:
+            if len(seg) < (2 if running else 4):
                 continue
-            out.append({"name": name, "date": str(day), "high": float(seg["high"].max()), "low": float(seg["low"].min())})
+            out.append({"name": name + (" (berjalan)" if running else ""), "date": str(day), "high": float(seg["high"].max()), "low": float(seg["low"].min())})
             if len(out) >= n:
                 return out
     return out
