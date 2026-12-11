@@ -104,7 +104,8 @@ def _tonnes_from_table(df: pd.DataFrame) -> pd.Series:
 
 
 def gld_tonnes() -> pd.Series:
-    cands = ["https://www.spdrgoldshares.com/assets/dynamic/GLD/GLD_US_archive_EN.csv"]
+    cands = ["https://www.spdrgoldshares.com/assets/dynamic/GLD/GLD_US_archive_EN.csv",
+             "https://www.spdrgoldshares.com/assets/dynamic/GLD/GLD_US_archive_EN.xlsx"]
     for page in ("https://www.spdrgoldshares.com/usa/historical-data/", "https://www.spdrgoldshares.com/usa/gld/"):
         try:
             html = _get(page).text
