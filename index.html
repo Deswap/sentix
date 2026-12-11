@@ -44,8 +44,9 @@ h2{font-size:24px;margin:0 0 14px}
 .why{grid-column:2/4;font-size:14px;color:var(--mut);margin-top:-6px}
 .pts{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-.lv{display:grid;grid-template-columns:5em minmax(0,1fr);padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.lv span:last-child{text-align:right;font-weight:600}.lv.now{background:var(--card);font-weight:700;padding-inline:8px;border-radius:6px}
+.lv{display:grid;grid-template-columns:3.6em minmax(0,1fr) 6.5em;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.lv span:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.tf{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:4px;text-align:center;padding:1px 0;color:var(--mut)}.tf-Sesi{background:var(--gold);color:#15130f;border-color:transparent}.tf-D1{background:var(--ink);color:var(--bg);border-color:transparent}.lv.now{background:var(--card);font-weight:700;padding-inline:8px;border-radius:6px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .tabs button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
@@ -93,9 +94,9 @@ footer{border-top:1px solid var(--line)}
 
 <section class="band" style="background:var(--card)"><div class="wrap cols">
   <div>
-    <h2>Level kunci hari ini</h2>
+    <h2>Level kunci sesi ini</h2>
     <div id="levels"></div>
-    <p class="note">Pivot klasik dari candle D1 kemarin. ATR D1 = kisaran gerak harian rata-rata.</p>
+    <p class="note">Sesi = high/low 2 sesi terakhir. H1 dan M30 = swing high/low terdekat (fractal 3 bar). Harian = pivot klasik dari candle D1 kemarin. Merah di atas harga = resisten, hijau di bawah = support. Level dihitung ulang tiap update sesi.</p>
   </div>
   <div>
     <h2>Headline</h2>
@@ -151,11 +152,16 @@ function render(d){
     return `<div class="row"><div class="nm">${esc(NAMES[k]?.[0]||k)}<small>bobot ${w} · ${esc(NAMES[k]?.[1]||'')}</small></div><div class="track">${bar}</div><div class="pts">${na?'n/a':(pts>0?'+':'')+pts.toFixed(1)}</div><div class="why">${esc(f.reason)}</div></div>`}).join('');
 
   const L=d.levels||{},p=Number(d.price);
-  const lv=[['R2',L.r2],['R1',L.r1],['Pivot',L.pivot],['S1',L.s1],['S2',L.s2]].filter(x=>x[1]!=null);
+  const lad=(d.ladder||[]).map(x=>({v:Number(x.price),k:x.label,t:x.tf,s:x.kind}));
+  [['R2',L.r2],['R1',L.r1],['Pivot',L.pivot],['S1',L.s1],['S2',L.s2]].forEach(([k,v])=>{if(v!=null)lad.push({v:Number(v),k:k+' harian',t:'D1',s:v>p?'R':'S'})});
+  lad.sort((a,b)=>b.v-a.v);
+  const near=x=>Math.abs(x.v-p)<=(Number(L.atr_d1)||60)*1.5;
+  const show=lad.filter(near).length>=4?lad.filter(near):lad;
   let rows=[],ins=false;
-  for(const [k,v] of lv){if(!ins&&p>=v){rows.push(`<div class="lv now"><span>Harga</span><span>${num(p)}</span></div>`);ins=true}rows.push(`<div class="lv"><span>${k}</span><span>${num(v)}</span></div>`)}
-  if(!ins)rows.push(`<div class="lv now"><span>Harga</span><span>${num(p)}</span></div>`);
-  if(L.atr_d1)rows.push(`<div class="lv"><span>ATR D1</span><span>${num(L.atr_d1)}</span></div>`);
+  for(const x of show){if(!ins&&p>=x.v){rows.push(`<div class="lv now"><span>Harga</span><span></span><span>${num(p)}</span></div>`);ins=true}
+    rows.push(`<div class="lv"><span class="tf tf-${esc(x.t)}">${esc(x.t)}</span><span>${esc(x.k)}</span><span style="color:${x.v>p?'var(--bear)':'var(--bull)'}">${num(x.v)}</span></div>`)}
+  if(!ins)rows.push(`<div class="lv now"><span>Harga</span><span></span><span>${num(p)}</span></div>`);
+  if(L.atr_d1)rows.push(`<div class="lv"><span class="tf">ATR</span><span>Kisaran harian rata-rata</span><span>${num(L.atr_d1)}</span></div>`);
   $('levels').innerHTML=rows.join('');
 
   const H=d.headlines||{},TB=[['hari_ini','Hari ini'],['kemarin','Kemarin'],['minggu_ini','Minggu ini']];

@@ -237,6 +237,66 @@ def swings(df, k=3):
     return hs, ls
 
 
+def swings_ts(df, k=3):
+    """Swing (fractal) beserta waktunya: [(harga, ts, 'H'|'L')]."""
+    out = []
+    h, l = df["high"].values, df["low"].values
+    for i in range(k, len(df) - k):
+        if h[i] == max(h[i - k : i + k + 1]):
+            out.append((float(h[i]), df.index[i], "H"))
+        if l[i] == min(l[i - k : i + k + 1]):
+            out.append((float(l[i]), df.index[i], "L"))
+    return out
+
+
+SESSION_WIN = [("Asia", 0, 7), ("London", 7, 13), ("New York", 13, 21)]  # jam UTC
+
+
+def session_ranges(m30: pd.DataFrame, now: datetime, n: int = 2) -> list[dict]:
+    """High/low dari n sesi terakhir yang sudah selesai."""
+    out = []
+    for back in range(0, 4):
+        day = (now - timedelta(days=back)).date()
+        for name, a, b in reversed(SESSION_WIN):
+            start = datetime(day.year, day.month, day.day, a, tzinfo=timezone.utc)
+            end = datetime(day.year, day.month, day.day, b, tzinfo=timezone.utc)
+            if end > now:
+                continue
+            seg = m30[(m30.index >= start) & (m30.index < end)]
+            if len(seg) < 4:
+                continue
+            out.append({"name": name, "date": str(day), "high": float(seg["high"].max()), "low": float(seg["low"].min())})
+            if len(out) >= n:
+                return out
+    return out
+
+
+def intraday_levels(price: float, h1: pd.DataFrame, m30: pd.DataFrame | None, now: datetime, atr_d1: float) -> list[dict]:
+    """Tangga level: swing terdekat H1 & M30 (2 atas, 2 bawah) + high/low sesi sebelumnya."""
+    lv = []
+    for tf, df in (("H1", h1.tail(120)), ("M30", m30.tail(120) if m30 is not None else None)):
+        if df is None or len(df) < 10:
+            continue
+        sw = swings_ts(df)
+        above = sorted({round(p, 2) for p, _, k in sw if k == "H" and p > price})[:2]
+        below = sorted({round(p, 2) for p, _, k in sw if k == "L" and p < price}, reverse=True)[:2]
+        lv += [{"price": p, "label": f"Swing high {tf}", "tf": tf, "kind": "R"} for p in above]
+        lv += [{"price": p, "label": f"Swing low {tf}", "tf": tf, "kind": "S"} for p in below]
+    if m30 is not None:
+        for r in session_ranges(m30, now):
+            for side, key in (("High", "high"), ("Low", "low")):
+                p = round(r[key], 2)
+                lv.append({"price": p, "label": f"{side} sesi {r['name']}", "tf": "Sesi", "kind": "R" if p > price else "S"})
+    # buang level yang terlalu berdekatan (< 5% ATR harian), utamakan level sesi lalu H1
+    rank = {"Sesi": 0, "H1": 1, "M30": 2}
+    tol = max(atr_d1 * 0.05, 0.5)
+    kept = []
+    for x in sorted(lv, key=lambda x: rank.get(x["tf"], 3)):
+        if all(abs(x["price"] - k["price"]) >= tol for k in kept):
+            kept.append(x)
+    return sorted(kept, key=lambda x: -x["price"])
+
+
 # ---------------------------------------------------------------- factors
 def f_technical(d1: pd.DataFrame, h1: pd.DataFrame) -> dict:
     c = d1["close"]
@@ -417,9 +477,17 @@ def telegram_text(out: dict, prev_bias: str | None) -> str:
     lines.append("Alasan utama:")
     for k, pts, why in contrib:
         lines.append(f"• {FNAME.get(k, k)} ({pts:+.0f}): {why}")
+    lad = out.get("ladder") or []
+    res = [x for x in lad if x["price"] > out["price"]][-2:][::-1]  # terdekat dulu
+    sup = [x for x in lad if x["price"] < out["price"]][:2]
+    if res or sup:
+        lines.append("Level terdekat:")
+        lines += [f"  R {x['price']:,.2f} ({x['label']})" for x in res[::-1]]
+        lines.append(f"  ▶ harga {out['price']:,.2f}")
+        lines += [f"  S {x['price']:,.2f} ({x['label']})" for x in sup]
     lv = out.get("levels") or {}
     if lv:
-        lines.append(f"Level: S1 {lv.get('s1')} · Pivot {lv.get('pivot')} · R1 {lv.get('r1')}")
+        lines.append(f"D1: S1 {lv.get('s1')} · Pivot {lv.get('pivot')} · R1 {lv.get('r1')}")
     acc = out.get("accuracy", {})
     if acc.get("hit_rate") is not None:
         lines.append(f"Akurasi {acc['n']} sesi terakhir: {acc['hit_rate']}%")
@@ -454,6 +522,14 @@ def main():
         sys.exit(1)
 
     tech = safe("technical", f_technical, d1, h1)
+    m30 = safe("m30", yahoo, "GC=F", "30m", "10d")
+    m30 = None if isinstance(m30, dict) else m30
+    try:
+        ladder = intraday_levels(float(h1["close"].iloc[-1]), h1, m30, now,
+                                 float(tech.get("levels", {}).get("atr_d1") or 20))
+    except Exception as e:  # noqa: BLE001
+        print("[ladder] gagal:", type(e).__name__, e, file=sys.stderr)
+        ladder = []
     news = safe("news", lambda: f_news(fetch_news(), now))
     factors = {
         "technical": tech,
@@ -485,6 +561,7 @@ def main():
                         if kk not in ("headlines", "levels", "range_compressed")} for k, v in factors.items()},
         "headlines": news.get("headlines", {}),
         "levels": tech.get("levels", {}),
+        "ladder": ladder,
         "accuracy": acc,
         "demo": False,
     }
