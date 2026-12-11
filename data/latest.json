@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-11T00:05+00:00",
+  "generated_at": "2026-12-11T03:18+00:00",
   "session": "Asia",
   "symbol": "XAUUSD (proxy: COMEX GC=F)",
-  "price": 3730.0,
-  "score": -43.9,
+  "price": 3672.2,
+  "score": -26.8,
   "bias": "BEARISH",
-  "confidence": "Sedang",
-  "coverage": "6/6 faktor",
+  "confidence": "Rendah",
+  "coverage": "4/6 faktor",
   "weights": {
     "technical": 35,
     "real_yield": 20,
@@ -17,89 +17,62 @@
   },
   "factors": {
     "technical": {
-      "score": -0.35,
-      "reason": "Harga di bawah EMA50 D1 setelah turun dari $4.000; H1 mulai rebound (EMA20 > EMA50), RSI 46.",
+      "score": -0.7,
+      "reason": "RSI 26. D1 trend (EMA50 vs EMA200): -; Harga vs EMA50 D1: -; H1 EMA20 vs EMA50: -; RSI14 H1: -; MACD hist H1: -; Struktur H1 (HH/HL vs LH/LL): +",
       "detail": {
-        "price": 3730.0,
-        "rsi_h1": 46
+        "price": 3672.2,
+        "ema50_d1": 3911.25,
+        "ema200_d1": 4171.18,
+        "rsi_h1": 26.0
       }
     },
     "real_yield": {
-      "score": -0.8,
-      "reason": "10Y TIPS sekitar 2,90%, naik ~28 bp sejak 1 Nov (tertinggi ~18 tahun).",
-      "value": 2.9
+      "score": 0.67,
+      "reason": "10Y TIPS 2.81% (-10 bp / 5 hari)",
+      "value": 2.81
     },
     "news": {
-      "score": -0.4,
-      "reason": "Mayoritas headline minggu ini soal Fed hawkish & emas tertekan di bawah $3.800."
+      "score": null,
+      "reason": "data tidak tersedia (ValueError)"
     },
     "usd": {
-      "score": -0.2,
-      "reason": "Contoh: DXY menguat tipis pasca kenaikan suku bunga Fed 9 Des."
+      "score": -0.68,
+      "reason": "DXY 105.62 (+0.68% / 5 hari)",
+      "value": 105.61699676513672
     },
     "etf": {
-      "score": -0.6,
-      "reason": "ETF emas global outflow 21,5 ton di November, mengakhiri 4 bulan inflow."
+      "score": null,
+      "reason": "data tidak tersedia (StopIteration)"
     },
     "rrp": {
-      "score": 0.0,
-      "reason": "RRP sudah mendekati nol, efek ke emas kecil (bobot rendah)."
+      "score": -0.03,
+      "reason": "RRP $3 miliar (+2 miliar / 5 hari)",
+      "value": 2.645
     }
   },
-  "headlines": {
-    "hari_ini": [],
-    "kemarin": [],
-    "minggu_ini": [
-      {
-        "title": "Gold XAU/USD holds $3,782 into Fed hike; close above $3,823 opens $3,980",
-        "link": "https://www.tradingnews.com/news/gold-xau-usd-holds-3782-into-fed-hike-close-above-3823-opens-3980-usd-target",
-        "sent": -1,
-        "ts": "2026-12-09T10:00+00:00"
-      },
-      {
-        "title": "Gold falls 0.8% as traders await Fed's Dec 9 rate decision",
-        "link": "https://www.nationthailand.com/business/trading-investment/40074379",
-        "sent": -1,
-        "ts": "2026-12-08T12:00+00:00"
-      },
-      {
-        "title": "Gold price surrenders $3,800 as Fed decision, US CPI lurk",
-        "link": "https://www.mitrade.com/insights/news/live-news/article-2-2300844-20261208",
-        "sent": -1,
-        "ts": "2026-12-08T08:00+00:00"
-      },
-      {
-        "title": "Four-month gold ETF inflow streak ended in November with modest outflows",
-        "link": "https://www.moneymetals.com/news/2026/12/08/four-month-gold-etf-inflow-streak-ended-in-november-with-modest-outflows-005432",
-        "sent": -1,
-        "ts": "2026-12-08T20:00+00:00"
-      },
-      {
-        "title": "Gold defies a hawkish Fed as December's strongest window nears",
-        "link": "https://www.forex.com/en-au/news-and-analysis/gold-defies-a-hawkish-fed-as-december-s-strongest-window-nears/",
-        "sent": 1,
-        "ts": "2026-12-07T09:00+00:00"
-      },
-      {
-        "title": "Gold retreats from over two-week high; Fed rate decision in focus",
-        "link": "https://www.khaleejtimes.com/business/gold-retreats-from-over-two-week-high-fed-rate-decision-in-focus",
-        "sent": -1,
-        "ts": "2026-12-07T06:00+00:00"
-      }
-    ]
-  },
+  "headlines": {},
   "levels": {
-    "r2": 3823.0,
-    "r1": 3782.0,
-    "pivot": 3745.0,
-    "s1": 3705.0,
-    "s2": 3660.0,
-    "atr_d1": 58.0
+    "pivot": 3771.93,
+    "r1": 3840.97,
+    "s1": 3676.77,
+    "r2": 3936.13,
+    "s2": 3607.73,
+    "atr_d1": 113.53
   },
   "accuracy": {
     "n": 0,
     "hit_rate": null,
-    "recent": []
+    "recent": [
+      {
+        "ts": "2026-12-11T03:18+00:00",
+        "session": "Asia",
+        "price": 3672.2,
+        "score": -26.8,
+        "bias": "BEARISH",
+        "next_price": "",
+        "hit": ""
+      }
+    ]
   },
-  "demo": true
+  "demo": false
 }
