@@ -139,7 +139,8 @@ def _tonnes_from_table(df: pd.DataFrame) -> pd.Series:
 
 
 def gld_tonnes() -> pd.Series:
-    cands = ["https://www.spdrgoldshares.com/assets/dynamic/GLD/GLD_US_archive_EN.csv",
+    cands = ["https://api.spdrgoldshares.com/api/v1/historical-archive?product=gld&exchange=NYSE&lang=en",
+             "https://www.spdrgoldshares.com/assets/dynamic/GLD/GLD_US_archive_EN.csv",
              "https://www.spdrgoldshares.com/assets/dynamic/GLD/GLD_US_archive_EN.xlsx"]
     for page in ("https://www.spdrgoldshares.com/usa/historical-data/", "https://www.spdrgoldshares.com/usa/gld/"):
         try:
