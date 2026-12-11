@@ -1,77 +1,77 @@
 {
-  "generated_at": "2026-12-11T07:33+00:00",
+  "generated_at": "2026-12-11T07:51+00:00",
   "session": "London",
   "symbol": "XAUUSD",
-  "price_source": "spot via Swissquote (futures GC=F digeser +12.54)",
-  "price": 3682.56,
-  "score": -26.3,
+  "price_source": "spot via Swissquote (futures GC=F digeser +10.23)",
+  "price": 3695.77,
+  "score": -16.1,
   "bias": "BEARISH",
   "confidence": "Rendah",
   "coverage": "6/6 faktor",
-  "prev_close": 3692.86,
-  "change_pct": -0.28,
+  "prev_close": 3695.17,
+  "change_pct": 0.02,
   "strength": "Bearish lemah",
-  "bias_since": "2026-12-11T07:33+00:00",
+  "bias_since": "2026-12-11T07:51+00:00",
   "summary": "Sebagian besar tanda menekan emas turun (Teknikal, Berita dan Dolar (DXY)). Yang menahan: Real yield.",
   "zones": {
     "support": {
       "type": "Support",
-      "low": 3661.59,
-      "high": 3672.93,
+      "low": 3663.9,
+      "high": 3675.24,
       "source": "Low sesi London (berjalan)",
       "strength": "Kuat (bekas resisten)",
       "flipped": true,
-      "pips": 96,
+      "pips": 205,
       "touches": 26
     },
     "resistance": {
       "type": "Resisten",
-      "low": 3682.69,
-      "high": 3694.53,
+      "low": 3696.2,
+      "high": 3700.74,
       "source": "High sesi London (berjalan)",
       "strength": "Kuat (bekas support)",
       "flipped": true,
-      "pips": 1,
-      "touches": 14
+      "pips": 4,
+      "touches": 8
     }
   },
   "trends": [
     {
       "tf": "M30",
-      "dir": "Turun",
+      "dir": "Datar",
       "structure": "Campuran",
-      "rsi": 44.0,
-      "ema20": 3684.62,
-      "ema50": 3720.46
+      "rsi": 49.0,
+      "ema20": 3688.79,
+      "ema50": 3722.16
     },
     {
       "tf": "H1",
       "dir": "Turun",
       "structure": "Campuran",
-      "rsi": 37.0,
-      "ema20": 3705.65,
-      "ema50": 3741.86
+      "rsi": 41.0,
+      "ema20": 3709.79,
+      "ema50": 3744.94
     },
     {
       "tf": "H4",
       "dir": "Datar",
       "structure": "LH-LL",
-      "rsi": 39.0,
-      "ema20": 3746.09,
-      "ema50": 3736.06
+      "rsi": 41.0,
+      "ema20": 3749.43,
+      "ema50": 3738.8
     },
     {
       "tf": "D1",
       "dir": "Turun",
       "structure": "Campuran",
-      "rsi": 42.0,
-      "ema20": 3753.73,
-      "ema50": 3899.61
+      "rsi": 43.0,
+      "ema20": 3757.08,
+      "ema50": 3902.35
     }
   ],
   "status": {
     "next_update": "2026-12-11T13:05+00:00",
-    "price_source": "spot via Swissquote (futures GC=F digeser +12.54)",
+    "price_source": "spot via Swissquote (futures GC=F digeser +10.23)",
     "failed": [],
     "news_method": "FinBERT (emas) + kamus makro",
     "manual_run": true
@@ -86,13 +86,13 @@
   },
   "factors": {
     "technical": {
-      "score": -0.8,
-      "reason": "RSI 37. D1 trend (EMA50 vs EMA200): -; Harga vs EMA50 D1: -; H1 EMA20 vs EMA50: -; RSI14 H1: -; MACD hist H1: -; Struktur H1 (HH/HL vs LH/LL): 0",
+      "score": -0.57,
+      "reason": "RSI 41. D1 trend (EMA50 vs EMA200): -; Harga vs EMA50 D1: -; H1 EMA20 vs EMA50: -; RSI14 H1: -; MACD hist H1: +; Struktur H1 (HH/HL vs LH/LL): 0",
       "detail": {
-        "price": 3682.56,
-        "ema50_d1": 3899.61,
-        "ema200_d1": 4159.11,
-        "rsi_h1": 36.8
+        "price": 3695.77,
+        "ema50_d1": 3902.35,
+        "ema200_d1": 4161.53,
+        "rsi_h1": 40.8
       }
     },
     "real_yield": {
@@ -101,15 +101,15 @@
       "value": 2.81
     },
     "news": {
-      "score": -0.42,
-      "score_kw": -0.4,
+      "score": -0.39,
+      "score_kw": -0.36,
       "method": "FinBERT (emas) + kamus makro",
-      "reason": "[FinBERT (emas) + kamus makro] 266 headline (120 emas, 146 makro, termasuk Bloomberg/CNBC/Reuters); sentimen hari ini -0.25, kemarin -0.17, minggu ini -0.17"
+      "reason": "[FinBERT (emas) + kamus makro] 262 headline (116 emas, 146 makro, termasuk Bloomberg/CNBC/Reuters); sentimen hari ini -0.21, kemarin -0.17, minggu ini -0.19"
     },
     "usd": {
-      "score": -0.55,
-      "reason": "DXY 105.48 (+0.55% / 5 hari)",
-      "value": 105.47599792480469
+      "score": -0.41,
+      "reason": "DXY 105.33 (+0.41% / 5 hari)",
+      "value": 105.32599639892578
     },
     "etf": {
       "score": 0.11,
@@ -137,16 +137,16 @@
         "title": "Gold heads for weekly loss on firm dollar, Fed tightening outlook",
         "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOT3J5LWhXT01JekxvZlpHNC02VkpuS1pTTXBJbXR4Q0JnbDJyaVhiMk00X3Q3UGt4R3BpVmVaY3h6a2JrWUNnTG1MeFNkdzJSV0hucFVhM3Fhd1dHaEUydHRTajlRRVBfX0lGcTJUNWdCUkUxSkRiMUQzc0M3U0pqZU03QVV0ZUo2WHZzNEt3MnBFZnlGc1dNT2dNbnRsSXJoT3ZjaWdZQnI?oc=5",
         "sent": -1,
-        "ts": "2026-12-11T06:53:34+00:00",
+        "ts": "2026-12-11T06:54:29+00:00",
         "src": "Reuters",
         "cat": "emas",
         "fb": -0.9
       },
       {
-        "title": "Stocks dive on AI financing worries, lifting bonds and dollar",
+        "title": "Stocks dive on AI financing worries, boosting bonds and dollar",
         "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE15dE56NEt0ZENsY081YmJuaHhqdUlzQTFXaEg4Wmt6NWZOYzlSNklWWDM0NHVsblpsanp1aDNibDNUdnZDWFhDRmtyeDI0a21tdE9wc1lnZ3d3NTc5X25WckxmSnFxVUs4U1VwZ2dGblktWGZ2cFpyVktoTQ?oc=5",
-        "sent": -1,
-        "ts": "2026-12-11T05:58:01+00:00",
+        "sent": 0,
+        "ts": "2026-12-11T06:53:12+00:00",
         "src": "Reuters",
         "cat": "makro",
         "fb": null
@@ -581,70 +581,58 @@
     ]
   },
   "levels": {
-    "pivot": 3759.39,
-    "r1": 3828.43,
-    "s1": 3664.23,
-    "r2": 3923.59,
-    "s2": 3595.19,
+    "pivot": 3761.7,
+    "r1": 3830.74,
+    "s1": 3666.54,
+    "r2": 3925.9,
+    "s2": 3597.5,
     "atr_d1": 113.59
   },
   "ladder": [
     {
-      "price": 3845.46,
+      "price": 3847.77,
       "label": "High sesi New York",
       "tf": "Sesi",
       "kind": "R"
     },
     {
-      "price": 3796.76,
+      "price": 3799.07,
       "label": "Swing high H1",
       "tf": "H1",
       "kind": "R"
     },
     {
-      "price": 3783.56,
+      "price": 3785.87,
       "label": "Swing high M30",
       "tf": "M30",
       "kind": "R"
     },
     {
-      "price": 3699.56,
-      "label": "Low sesi New York",
-      "tf": "Sesi",
-      "kind": "R"
-    },
-    {
-      "price": 3692.26,
-      "label": "High sesi Asia",
-      "tf": "Sesi",
-      "kind": "R"
-    },
-    {
-      "price": 3684.96,
+      "price": 3698.47,
       "label": "High sesi London (berjalan)",
       "tf": "Sesi",
       "kind": "R"
     },
     {
-      "price": 3670.66,
+      "price": 3672.97,
       "label": "Low sesi London (berjalan)",
       "tf": "Sesi",
       "kind": "S"
     },
     {
-      "price": 3663.86,
+      "price": 3666.17,
       "label": "Swing low M30",
       "tf": "M30",
       "kind": "S"
     },
     {
-      "price": 3650.56,
+      "price": 3652.87,
       "label": "Low sesi Asia",
       "tf": "Sesi",
       "kind": "S"
     },
     {
-      "price": 3641.56,
+      "price": 3643.87,
       "label": "Swing low H1",
       "tf": "H1",
       "kind": "S"
