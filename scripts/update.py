@@ -174,16 +174,24 @@ def gld_tonnes() -> pd.Series:
     raise ValueError("; ".join(errs)[:300])
 
 
+MACRO_Q = "(gold+OR+Fed+OR+Powell+OR+inflation+OR+CPI+OR+payrolls+OR+Treasury+OR+yields+OR+dollar)"
+GN = "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q="
+# (url, mode, sumber default). mode "gold" = hanya headline emas; "macro" = emas + makro (Fed, CPI, yield, dolar)
 NEWS_FEEDS = [
-    "https://news.google.com/rss/search?q=gold+price+OR+XAUUSD+when:7d&hl=en-US&gl=US&ceid=US:en",
-    "https://www.bing.com/news/search?q=gold+price&format=rss",
-    "https://feeds.finance.yahoo.com/rss/2.0/headline?s=GC=F,GLD&region=US&lang=en-US",
-    "https://www.investing.com/rss/news_11.rss",
-    "https://www.fxstreet.com/rss/news",
+    (GN + "gold+price+OR+XAUUSD+when:7d", "gold", None),
+    (GN + "site:bloomberg.com+" + MACRO_Q + "+when:7d", "macro", "Bloomberg"),
+    (GN + "site:reuters.com+" + MACRO_Q + "+when:7d", "macro", "Reuters"),
+    ("https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258", "macro", "CNBC"),
+    ("https://www.bing.com/news/search?q=gold+price&format=rss", "gold", None),
+    ("https://feeds.finance.yahoo.com/rss/2.0/headline?s=GC=F,GLD&region=US&lang=en-US", "gold", "Yahoo Finance"),
+    ("https://www.investing.com/rss/news_11.rss", "gold", "Investing.com"),
+    ("https://www.fxstreet.com/rss/news", "macro", "FXStreet"),
 ]
 GDELT = ("https://api.gdeltproject.org/api/v2/doc/doc?query=%22gold%20price%22%20sourcelang:english"
          "&mode=artlist&format=json&maxrecords=75&timespan=7d&sort=datedesc")
 RELEVANT = ("gold", "xau", "bullion")
+MACRO_KW = ("fed", "powell", "fomc", "inflation", "cpi", "pce", "payroll", "jobs", "unemployment", "treasur", "yield",
+            "dollar", "rate", "central bank", "gdp", "recession", "tariff")
 BROWSER_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
                             "Chrome/126.0 Safari/537.36", "Accept": "application/rss+xml,application/xml,text/xml,*/*"}
 
@@ -207,19 +215,23 @@ def _get(url: str) -> requests.Response:
 def fetch_news() -> list[dict]:
     items, seen = [], set()
 
-    def add(title, link, ts):
+    def add(title, link, ts, src=None, mode="gold"):
         low = title.lower()
         key = re.sub(r"\W+", " ", low).strip()[:80]
-        if not title or key in seen or not any(k in low for k in RELEVANT):
+        is_gold = any(k in low for k in RELEVANT)
+        is_macro = any(re.search(r"\b" + k, low) for k in MACRO_KW)
+        if not title or key in seen or not (is_gold or (mode == "macro" and is_macro)):
             return
         seen.add(key)
-        items.append({"title": title, "link": link, "ts": ts.astimezone(timezone.utc)})
+        items.append({"title": title, "link": link, "ts": ts.astimezone(timezone.utc), "src": src or "",
+                      "cat": "emas" if is_gold else "makro"})
 
-    for url in NEWS_FEEDS:
+    for url, mode, src0 in NEWS_FEEDS:
+        host = url.split("/")[2] if not src0 else src0
         try:
             root = ET.fromstring(_get(url).content)
         except Exception as e:  # noqa: BLE001
-            print("news feed gagal:", url.split("/")[2], type(e).__name__, str(e)[:80], file=sys.stderr)
+            print("news feed gagal:", host, type(e).__name__, str(e)[:80], file=sys.stderr)
             continue
         n0 = len(items)
         for it in root.iter("item"):
@@ -227,15 +239,18 @@ def fetch_news() -> list[dict]:
                 ts = parsedate_to_datetime(it.findtext("pubDate"))
             except Exception:  # noqa: BLE001
                 continue
-            title = re.sub(r"\s+-\s+[^-]{2,40}$", "", (it.findtext("title") or "").strip())  # buang " - Sumber"
-            add(title, it.findtext("link"), ts)
-        print("news feed ok:", url.split("/")[2], len(items) - n0, file=sys.stderr)
+            raw = (it.findtext("title") or "").strip()
+            m = re.search(r"\s+-\s+([^-]{2,40})$", raw)  # Google News: "Judul - Sumber"
+            src = (it.findtext("source") or (m.group(1) if m else "") or src0 or "").strip()
+            title = raw[: m.start()] if m else raw
+            add(title, it.findtext("link"), ts, src0 if src0 in ("Bloomberg", "Reuters") else src, mode)
+        print("news feed ok:", host, len(items) - n0, file=sys.stderr)
     try:
         arts = _get(GDELT).json().get("articles", [])
         n0 = len(items)
         for a in arts:
             ts = datetime.strptime(a["seendate"], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
-            add(a.get("title", "").strip(), a.get("url"), ts)
+            add(a.get("title", "").strip(), a.get("url"), ts, a.get("domain", ""))
         print("news gdelt ok:", len(items) - n0, file=sys.stderr)
     except Exception as e:  # noqa: BLE001
         print("news gdelt gagal:", type(e).__name__, str(e)[:80], file=sys.stderr)
@@ -484,10 +499,22 @@ BEAR = ["hawkish", "rate hike", "raises rates", "hike", "strong dollar", "dollar
         "profit-taking", "profit taking", "tumble", "plunge", "lower", "pressure", "risk-on"]
 
 
-def headline_score(t: str) -> int:
+# Untuk headline makro, kata umum seperti "rise" ambigu ("yields rise" = bearish emas), jadi pakai kamus khusus.
+MACRO_BULL = ["dovish", "rate cut", "cut rates", "cuts rates", "easing", "pause", "weak jobs", "jobs miss", "unemployment rises",
+              "unemployment rate rises", "slowdown", "recession", "cools", "cooling inflation", "inflation eases", "inflation slows",
+              "yields fall", "yields drop", "yields slide", "yields ease", "dollar falls", "dollar slips", "dollar weakens",
+              "dollar drops", "weaker dollar", "tariff", "shutdown", "geopolitic", "war", "tension", "safe haven", "risk-off"]
+MACRO_BEAR = ["hawkish", "rate hike", "raises rates", "hikes", "higher for longer", "strong jobs", "jobs beat", "hot inflation",
+              "inflation hotter", "inflation accelerates", "inflation rises", "sticky inflation", "yields rise", "yields climb",
+              "yields jump", "yields surge", "dollar rises", "dollar gains", "dollar strengthens", "dollar jumps",
+              "stronger dollar", "risk-on", "robust growth"]
+
+
+def headline_score(t: str, cat: str = "emas") -> int:
     low = t.lower()
-    b = sum(1 for k in BULL if k in low)
-    s = sum(1 for k in BEAR if k in low)
+    bull, bear = (BULL, BEAR) if cat == "emas" else (MACRO_BULL, MACRO_BEAR)
+    b = sum(1 for k in bull if k in low)
+    s = sum(1 for k in bear if k in low)
     return (b > s) - (s > b)
 
 
@@ -495,7 +522,7 @@ def f_news(items: list[dict], now: datetime) -> dict:
     buckets = {"hari_ini": [], "kemarin": [], "minggu_ini": []}
     for it in items:
         age = now - it["ts"]
-        it["sent"] = headline_score(it["title"])
+        it["sent"] = headline_score(it["title"], it.get("cat", "emas"))
         if it["ts"].date() == now.date():
             buckets["hari_ini"].append(it)
         elif it["ts"].date() == (now - timedelta(days=1)).date():
@@ -506,17 +533,28 @@ def f_news(items: list[dict], now: datetime) -> dict:
     score, used, avg = 0.0, 0.0, {}
     for k, lst in buckets.items():
         if lst:
-            a = sum(i["sent"] for i in lst) / len(lst)
+            ww = [1.0 if i.get("cat") == "emas" else 0.5 for i in lst]  # makro dibobot setengah
+            a = sum(i["sent"] * x for i, x in zip(lst, ww)) / sum(ww)
             avg[k] = round(a, 2)
             score += a * w[k]
             used += w[k]
     if not used:
         raise ValueError("tidak ada headline")
     score /= used
-    out = {k: [{"title": i["title"], "link": i["link"], "sent": i["sent"], "ts": i["ts"].isoformat()}
-               for i in sorted(v, key=lambda x: x["ts"], reverse=True)[:8]] for k, v in buckets.items()}
+    def pick(v):  # utamakan headline yang punya sentimen, campur emas & makro
+        v = sorted(v, key=lambda x: x["ts"], reverse=True)
+        g = [i for i in v if i.get("cat") == "emas"][:10]
+        m = [i for i in v if i.get("cat") != "emas"][:8]
+        return sorted(g + m, key=lambda x: x["ts"], reverse=True)
+    out = {k: [{"title": i["title"], "link": i["link"], "sent": i["sent"], "ts": i["ts"].isoformat(),
+                "src": i.get("src", ""), "cat": i.get("cat", "emas")} for i in pick(v)] for k, v in buckets.items()}
     n = sum(len(v) for v in buckets.values())
-    return {"score": clip(score * 2), "reason": f"{n} headline; rata2 sentimen {avg}", "headlines": out}
+    ng = sum(1 for v in buckets.values() for i in v if i.get("cat") == "emas")
+    srcs = sorted({i.get("src") for v in buckets.values() for i in v if i.get("src") in ("Bloomberg", "Reuters", "CNBC")})
+    return {"score": clip(score * 2),
+            "reason": f"{n} headline ({ng} emas, {n - ng} makro{', termasuk ' + '/'.join(srcs) if srcs else ''}); "
+                      f"sentimen hari ini {avg.get('hari_ini', '–')}, kemarin {avg.get('kemarin', '–')}, minggu ini {avg.get('minggu_ini', '–')}",
+            "headlines": out}
 
 
 # ---------------------------------------------------------------- combine

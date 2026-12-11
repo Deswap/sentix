@@ -124,12 +124,12 @@ footer{border-top:1px solid var(--line)}
 
 <section class="band" style="background:var(--card)"><div class="wrap">
   <h2>Cara kerja</h2>
-  <p class="note">Skor ≥ +15 = Bullish (≥ +50 kuat), ≤ −15 = Bearish (≤ −50 kuat), di antaranya Netral/Sideways (ambang dilebarkan 1,5× saat volatilitas menyempit). Keyakinan naik bila faktor-faktor searah. Real yield naik, dolar menguat, outflow ETF dan RRP naik dihitung bearish untuk emas. Sentimen berita memakai kata kunci, jadi kasar: headline sering menggambarkan harga yang sudah bergerak.</p>
+  <p class="note">Skor ≥ +15 = Bullish (≥ +50 kuat), ≤ −15 = Bearish (≤ −50 kuat), di antaranya Netral/Sideways (ambang dilebarkan 1,5× saat volatilitas menyempit). Keyakinan naik bila faktor-faktor searah. Real yield naik, dolar menguat, outflow ETF dan RRP naik dihitung bearish untuk emas. Sentimen berita memakai kata kunci, jadi kasar. Headline makro (Fed, CPI, yield, dolar) dinilai dari sudut emas dan dibobot setengah: headline sering menggambarkan harga yang sudah bergerak.</p>
 </div></section>
 </main>
 
 <footer class="band"><div class="wrap note">
-  Bukan saran keuangan. SentiX adalah alat bantu baca konteks pasar, bukan sinyal entry. Harga: spot XAUUSD (futures GC=F disesuaikan ke spot bila sumber spot tersedia). Data: Yahoo Finance (GC=F, DXY), FRED (DFII10, RRPONTSYD), SPDR Gold Shares (GLD), Google News & FXStreet RSS. Data bisa telat atau hilang; faktor yang gagal ditandai “n/a”.
+  Bukan saran keuangan. SentiX adalah alat bantu baca konteks pasar, bukan sinyal entry. Harga: spot XAUUSD (futures GC=F disesuaikan ke spot bila sumber spot tersedia). Data: Yahoo Finance (GC=F, DXY), FRED (DFII10, RRPONTSYD), SPDR Gold Shares (GLD), Google News (termasuk headline Bloomberg & Reuters), CNBC, Yahoo Finance RSS. Data bisa telat atau hilang; faktor yang gagal ditandai “n/a”.
 </div></footer>
 
 <script>
@@ -184,7 +184,7 @@ function render(d){
   const draw=()=>{
     $('tabs').innerHTML=TB.map(([k,l])=>`<button role="tab" data-k="${k}" aria-selected="${k===cur}">${l} (${(H[k]||[]).length})</button>`).join('');
     const list=H[cur]||[];
-    $('news').innerHTML=list.length?list.map(h=>`<li><span class="dot" style="color:${h.sent>0?'var(--bull)':h.sent<0?'var(--bear)':'var(--side)'}">${h.sent>0?'▲':h.sent<0?'▼':'•'}</span><span><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.title)}</a><br><small>${esc(wib(h.ts))}</small></span></li>`).join(''):'<li><span></span><span class="muted">Belum ada headline untuk periode ini.</span></li>';
+    $('news').innerHTML=list.length?list.map(h=>`<li><span class="dot" style="color:${h.sent>0?'var(--bull)':h.sent<0?'var(--bear)':'var(--side)'}">${h.sent>0?'▲':h.sent<0?'▼':'•'}</span><span><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.title)}</a><br><small>${h.src?`<b>${esc(h.src)}</b> · `:''}${h.cat==='makro'?'makro · ':''}${esc(wib(h.ts))}</small></span></li>`).join(''):'<li><span></span><span class="muted">Belum ada headline untuk periode ini.</span></li>';
   };
   $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('sx_tab',cur)}catch(e){}draw()});
   draw();
