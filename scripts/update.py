@@ -220,6 +220,9 @@ def fetch_news() -> list[dict]:
         key = re.sub(r"\W+", " ", low).strip()[:80]
         is_gold = any(k in low for k in RELEVANT)
         is_macro = any(re.search(r"\b" + k, low) for k in MACRO_KW)
+        # buang berita saham tambang / perusahaan (bukan soal harga emas)
+        if re.search(r"\((tsx|tsxv|nyse|nasdaq|asx|lse|cse|otc)[:)\s]|drill|stock a bargain|claims|mine\b|mining|royalt", low):
+            return
         if not title or key in seen or not (is_gold or (mode == "macro" and is_macro)):
             return
         seen.add(key)
@@ -493,10 +496,12 @@ def f_rrp(s: pd.Series) -> dict:
 
 BULL = ["safe haven", "safe-haven", "rate cut", "cuts rates", "dovish", "geopolitic", "tension", "war", "conflict",
         "weaker dollar", "dollar falls", "dollar slips", "dollar weakens", "inflow", "record high", "rall", "jump",
-        "surge", "soar", "climb", "gain", "rise", "central bank buying", "central banks buy", "recession", "uncertainty"]
+        "surge", "soar", "climb", "gain", "rise", "central bank buying", "central banks buy", "recession", "uncertainty",
+        "buys", "buying", "support holds", "recover", "rebound", "weekly gain", "soft dollar", "rate-cut"]
 BEAR = ["hawkish", "rate hike", "raises rates", "hike", "strong dollar", "dollar rises", "dollar gains", "dollar strengthens",
         "yields rise", "yields climb", "outflow", "fall", "drop", "slide", "slump", "retreat", "sell-off", "selloff",
-        "profit-taking", "profit taking", "tumble", "plunge", "lower", "pressure", "risk-on"]
+        "profit-taking", "profit taking", "tumble", "plunge", "lower", "pressure", "risk-on",
+        "weekly loss", "firm dollar", "tightening", "dive", "rate-hike", "hike bets", "weigh", "decline", "loses", "sinks"]
 
 
 # Untuk headline makro, kata umum seperti "rise" ambigu ("yields rise" = bearish emas), jadi pakai kamus khusus.
@@ -507,7 +512,8 @@ MACRO_BULL = ["dovish", "rate cut", "cut rates", "cuts rates", "easing", "pause"
 MACRO_BEAR = ["hawkish", "rate hike", "raises rates", "hikes", "higher for longer", "strong jobs", "jobs beat", "hot inflation",
               "inflation hotter", "inflation accelerates", "inflation rises", "sticky inflation", "yields rise", "yields climb",
               "yields jump", "yields surge", "dollar rises", "dollar gains", "dollar strengthens", "dollar jumps",
-              "stronger dollar", "risk-on", "robust growth"]
+              "stronger dollar", "risk-on", "robust growth", "tightening", "rate-hike", "hike bets", "firm dollar",
+              "lifting bonds and dollar", "dollar tests"]
 
 
 def headline_score(t: str, cat: str = "emas") -> int:
