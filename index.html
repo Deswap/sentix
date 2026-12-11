@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SentiX XAUUSD</title>
+<meta name="claude:search" content="Halaman bias harian emas XAUUSD per sesi Asia, London dan New York. Menampilkan skor bullish, bearish atau sideways dari gabungan teknikal, real yield, berita, dolar, aliran ETF dan RRP, lengkap dengan kontribusi tiap faktor, level kunci, headline dan akurasi. Mirip catatan pagi meja trading.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: meja trading pagi — tegas, ringkas, tanpa hiasan
+   IDEA: slip catatan bias dari dealer bullion, dicap per sesi
+   PICTURE: gauge besar Bearish–Sideways–Bullish + batang kontribusi faktor
+   COLOUR and TYPE: pita emas penuh, tinta gelap, hijau/merah hanya untuk arah; Archivo + Inter
+   LAYOUT: pita vonis di atas, lalu faktor, level, berita, akurasi, cara kerja */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#18181c);--ink:light-dark(#15130f,#f1ede4);--mut:light-dark(#5f5a50,#a9a397);
+--gold:light-dark(#d9ab2f,#b8923a);--goldink:#15130f;--line:light-dark(#e6e1d6,#2d2c33);--card:light-dark(#faf8f3,#202026);
+--bull:light-dark(#0d7a52,#3fbf8a);--bear:light-dark(#b3261e,#f0675d);--side:light-dark(#6b6b6b,#9a9a9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Archivo,Inter,sans-serif;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:.2em 0 .25em;text-wrap:balance;font-weight:800}
+h2{font-size:24px;margin:0 0 14px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--gold);color:var(--goldink)}
+.demo{background:var(--ink);color:var(--bg);font-size:14px;padding:8px max(5vw,16px);text-align:center}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}.meta b{font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.tag{display:inline-block;padding:2px 12px;border-radius:999px;font-weight:700;color:#fff;font-family:Archivo,sans-serif}
+.score{font-size:clamp(56px,9vw,96px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.gauge{position:relative;height:64px;border-radius:12px;overflow:hidden;display:flex;border:2px solid var(--goldink)}
+.gauge div{display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.gz1{background:#b3261e;color:#fff}.gz2{background:#f4ead0;color:#15130f}.gz3{background:#0d7a52;color:#fff}
+.needle{position:absolute;top:-6px;bottom:-6px;width:6px;background:var(--goldink);border-radius:3px;transform:translateX(-50%);transition:left .8s}
+.needle::after{content:attr(data-v);position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-weight:700;font-size:14px;white-space:nowrap}
+.ticks{display:flex;justify-content:space-between;font-size:13px;margin-top:6px}
+.gwrap{padding-top:30px}
+.row{display:grid;grid-template-columns:10em minmax(0,1fr) 4.5em;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .nm{font-weight:600}.row .nm small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.track{position:relative;height:22px;background:var(--card);border-radius:4px}
+.track::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--mut)}
+.bar{position:absolute;top:0;bottom:0;border-radius:3px}
+.why{grid-column:2/4;font-size:14px;color:var(--mut);margin-top:-6px}
+.pts{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.lv{display:grid;grid-template-columns:5em minmax(0,1fr);padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.lv span:last-child{text-align:right;font-weight:600}.lv.now{background:var(--card);font-weight:700;padding-inline:8px;border-radius:6px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+ul.news{list-style:none;padding:0;margin:0}ul.news li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.news a{color:var(--ink)}ul.news small{color:var(--mut)}
+.dot{font-weight:800;text-align:center}
+.muted{color:var(--mut)}.note{font-size:14px;color:var(--mut);max-width:70ch}
+.stat{font-size:40px;font-weight:800;font-family:Archivo,sans-serif;line-height:1.1}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.sess div{border:2px solid var(--goldink);border-radius:10px;padding:8px 12px;font-size:14px}.sess div.on{background:var(--goldink);color:var(--gold)}
+.sess b{display:block;font-size:16px}
+footer{border-top:1px solid var(--line)}
+.scroll{overflow-x:auto}
+@media(max-width:760px){.grid,.cols{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:7.5em minmax(0,1fr) 3.8em}}
+@media(prefers-reduced-motion:reduce){.needle{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden>Data contoh (bukan live). Versi live diperbarui otomatis tiap awal sesi.</div>
+<header class="band hero">
+  <div class="wrap grid">
+    <div>
+      <div class="meta"><span>XAUUSD</span><span id="sessName">Memuat…</span><span id="upd"></span></div>
+      <h1 id="verdict">Memuat bias…</h1>
+      <div class="meta"><span>Harga <b id="price">–</b></span><span>Keyakinan <b id="conf">–</b></span><span>Cakupan <b id="cov">–</b></span></div>
+      <div class="sess" id="sess"></div>
+    </div>
+    <div class="gwrap">
+      <div class="score" id="score">–</div>
+      <div class="muted" style="color:inherit;opacity:.8;margin-bottom:34px">skor gabungan, −100 s/d +100</div>
+      <div class="gauge" id="gauge"><div class="gz1" style="width:42.5%">Bearish</div><div class="gz2" style="width:15%">Sideways</div><div class="gz3" style="width:42.5%">Bullish</div><span class="needle" id="needle" style="left:50%"></span></div>
+      <div class="ticks"><span>−100</span><span>−15</span><span>0</span><span>+15</span><span>+100</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band"><div class="wrap">
+  <h2>Apa yang mendorong skor</h2>
+  <p class="note">Tiap faktor dinilai −1 (bearish emas) sampai +1 (bullish), dikali bobotnya. Batang ke kanan = menambah bullish, ke kiri = menambah bearish.</p>
+  <div id="factors"></div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap cols">
+  <div>
+    <h2>Level kunci hari ini</h2>
+    <div id="levels"></div>
+    <p class="note">Pivot klasik dari candle D1 kemarin. ATR D1 = kisaran gerak harian rata-rata.</p>
+  </div>
+  <div>
+    <h2>Headline</h2>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <ul class="news" id="news"></ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+  <div>
+    <h2>Seberapa sering bias ini benar?</h2>
+    <div class="stat" id="hit">–</div>
+    <p class="note" id="hitnote"></p>
+  </div>
+  <div class="scroll"><table id="hist"></table></div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+  <h2>Cara kerja</h2>
+  <p class="note">Skor ≥ +15 = Bullish, ≤ −15 = Bearish, di antaranya Sideways (ambang dilebarkan 1,5× saat volatilitas menyempit). Keyakinan naik bila faktor-faktor searah. Real yield naik, dolar menguat, outflow ETF dan RRP naik dihitung bearish untuk emas. Sentimen berita memakai kata kunci, jadi kasar: headline sering menggambarkan harga yang sudah bergerak.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap note">
+  Bukan saran keuangan. SentiX adalah alat bantu baca konteks pasar, bukan sinyal entry. Data: Yahoo Finance (GC=F, DXY), FRED (DFII10, RRPONTSYD), SPDR Gold Shares (GLD), Google News & FXStreet RSS. Data bisa telat atau hilang; faktor yang gagal ditandai “n/a”.
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAMES={technical:['Teknikal','EMA, RSI, MACD, struktur'],real_yield:['Real yield','10Y TIPS'],news:['Berita','hari ini, kemarin, minggu ini'],usd:['Dolar AS','DXY'],etf:['ETF emas','GLD ton'],rrp:['RRP','likuiditas Fed']};
+const ID={BULLISH:'Bullish',BEARISH:'Bearish',SIDEWAYS:'Sideways'};
+const COL={BULLISH:'var(--bull)',BEARISH:'var(--bear)',SIDEWAYS:'var(--side)'};
+const wib=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('id-ID',{timeZone:'Asia/Jakarta',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' WIB'};
+const num=v=>v==null?'–':Number(v).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function render(d){
+  $('demo').hidden=!d.demo;
+  $('sessName').textContent='Sesi '+d.session;
+  $('upd').textContent='Update '+wib(d.generated_at);
+  $('verdict').textContent='Condong '+ID[d.bias]+' untuk sesi '+d.session;
+  $('price').textContent='$'+num(d.price);
+  $('conf').textContent=d.confidence;$('cov').textContent=d.coverage;
+  const sc=Number(d.score);$('score').textContent=(sc>0?'+':'')+sc.toFixed(1);
+  const n=$('needle');n.dataset.v=ID[d.bias];requestAnimationFrame(()=>n.style.left=((sc+100)/2)+'%');
+  $('sess').innerHTML=[['Asia','07:00'],['London','14:00'],['New York','20:00']].map(([s,t])=>`<div class="${s===d.session?'on':''}"><b>${s}</b>update ${t} WIB</div>`).join('');
+
+  const fs=Object.entries(d.factors);
+  $('factors').innerHTML=fs.map(([k,f])=>{
+    const w=d.weights[k]||0,na=f.score==null,pts=na?0:f.score*w,wd=Math.abs(pts)/35*50;
+    const bar=na?'':`<span class="bar" style="${pts>=0?'left:50%':'right:50%'};width:${wd}%;background:${pts>=0?'var(--bull)':'var(--bear)'}"></span>`;
+    return `<div class="row"><div class="nm">${esc(NAMES[k]?.[0]||k)}<small>bobot ${w} · ${esc(NAMES[k]?.[1]||'')}</small></div><div class="track">${bar}</div><div class="pts">${na?'n/a':(pts>0?'+':'')+pts.toFixed(1)}</div><div class="why">${esc(f.reason)}</div></div>`}).join('');
+
+  const L=d.levels||{},p=Number(d.price);
+  const lv=[['R2',L.r2],['R1',L.r1],['Pivot',L.pivot],['S1',L.s1],['S2',L.s2]].filter(x=>x[1]!=null);
+  let rows=[],ins=false;
+  for(const [k,v] of lv){if(!ins&&p>=v){rows.push(`<div class="lv now"><span>Harga</span><span>${num(p)}</span></div>`);ins=true}rows.push(`<div class="lv"><span>${k}</span><span>${num(v)}</span></div>`)}
+  if(!ins)rows.push(`<div class="lv now"><span>Harga</span><span>${num(p)}</span></div>`);
+  if(L.atr_d1)rows.push(`<div class="lv"><span>ATR D1</span><span>${num(L.atr_d1)}</span></div>`);
+  $('levels').innerHTML=rows.join('');
+
+  const H=d.headlines||{},TB=[['hari_ini','Hari ini'],['kemarin','Kemarin'],['minggu_ini','Minggu ini']];
+  let cur;try{cur=localStorage.getItem('sx_tab')}catch(e){}
+  if(!TB.some(t=>t[0]===cur))cur=(TB.find(t=>(H[t[0]]||[]).length)||TB[0])[0];
+  const draw=()=>{
+    $('tabs').innerHTML=TB.map(([k,l])=>`<button role="tab" data-k="${k}" aria-selected="${k===cur}">${l} (${(H[k]||[]).length})</button>`).join('');
+    const list=H[cur]||[];
+    $('news').innerHTML=list.length?list.map(h=>`<li><span class="dot" style="color:${h.sent>0?'var(--bull)':h.sent<0?'var(--bear)':'var(--side)'}">${h.sent>0?'▲':h.sent<0?'▼':'•'}</span><span><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.title)}</a><br><small>${esc(wib(h.ts))}</small></span></li>`).join(''):'<li><span></span><span class="muted">Belum ada headline untuk periode ini.</span></li>';
+  };
+  $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('sx_tab',cur)}catch(e){}draw()});
+  draw();
+
+  const A=d.accuracy||{};
+  $('hit').textContent=A.hit_rate==null?'Belum ada data':A.hit_rate.toLocaleString('id-ID')+'%';
+  $('hitnote').textContent=A.n?`Dari ${A.n} sesi terakhir yang sudah selesai. Bias dianggap benar bila harga sampai update berikutnya bergerak searah (> 0,15%), atau tetap dalam ±0,15% untuk Sideways.`:'Akurasi mulai terisi setelah beberapa sesi berjalan. Jangan percaya skor ini sebelum ada minimal ~60 sesi.';
+  const R=(A.recent||[]).slice().reverse();
+  $('hist').innerHTML=R.length?'<tr><th>Waktu</th><th>Sesi</th><th>Bias</th><th class="n">Skor</th><th class="n">Hasil</th></tr>'+R.map(r=>`<tr><td>${esc(wib(r.ts))}</td><td>${esc(r.session)}</td><td style="color:${COL[r.bias]||'inherit'}">${esc(ID[r.bias]||r.bias)}</td><td class="n">${esc(r.score)}</td><td class="n">${r.hit===''||r.hit==null?'…':r.hit==1?'Benar':'Salah'}</td></tr>`).join(''):'<tr><td class="muted">Riwayat kosong.</td></tr>';
+}
+
+fetch('data/latest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(render)
+ .catch(e=>{$('verdict').textContent='Data belum tersedia';$('sessName').textContent='Coba muat ulang sebentar lagi';});
+}
+</script>
+</body>
+</html>

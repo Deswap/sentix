@@ -1,0 +1,370 @@
+"""SentiX: hitung bias XAUUSD per sesi (Asia / London / New York).
+
+Jalan via GitHub Actions di awal tiap sesi. Menulis data/latest.json
+dan menambah baris ke data/history.csv (untuk cek akurasi bias).
+
+Semua faktor transparan: tiap faktor punya skor -1..+1, bobot, dan alasan.
+Kalau satu sumber data gagal, faktor itu ditandai "n/a" dan bobotnya
+dibagi ulang ke faktor lain (bukan diam-diam dianggap netral).
+"""
+from __future__ import annotations
+
+import csv
+import io
+import json
+import math
+import os
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from xml.etree import ElementTree as ET
+
+import pandas as pd
+import requests
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+UA = {"User-Agent": "Mozilla/5.0 (SentiX bias bot)"}
+
+# Bobot faktor (total 100). Ubah di sini kalau hasil backtest menyarankan lain.
+WEIGHTS = {
+    "technical": 35,
+    "real_yield": 20,
+    "news": 15,
+    "usd": 12,
+    "etf": 12,
+    "rrp": 6,
+}
+SIDEWAYS_BAND = 15  # |skor| < 15 => sideways
+
+SESSIONS = [  # jam UTC mulai sesi
+    ("Asia", 0),
+    ("London", 7),
+    ("New York", 13),
+]
+
+
+def clip(x, lo=-1.0, hi=1.0):
+    return max(lo, min(hi, x))
+
+
+def current_session(now: datetime) -> str:
+    name = SESSIONS[0][0]
+    for n, h in SESSIONS:
+        if now.hour >= h:
+            name = n
+    return name
+
+
+# ---------------------------------------------------------------- data fetch
+def yahoo(symbol: str, interval: str, rng: str) -> pd.DataFrame:
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
+    r = requests.get(url, params={"interval": interval, "range": rng}, headers=UA, timeout=30)
+    r.raise_for_status()
+    res = r.json()["chart"]["result"][0]
+    q = res["indicators"]["quote"][0]
+    df = pd.DataFrame(
+        {"open": q["open"], "high": q["high"], "low": q["low"], "close": q["close"]},
+        index=pd.to_datetime(res["timestamp"], unit="s", utc=True),
+    ).dropna()
+    return df
+
+
+def fred(series: str) -> pd.Series:
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}"
+    r = requests.get(url, headers=UA, timeout=30)
+    r.raise_for_status()
+    df = pd.read_csv(io.StringIO(r.text))
+    df.columns = ["date", "value"]
+    df["value"] = pd.to_numeric(df["value"], errors="coerce")
+    df = df.dropna()
+    return pd.Series(df["value"].values, index=pd.to_datetime(df["date"]))
+
+
+def gld_tonnes() -> pd.Series:
+    url = "https://www.spdrgoldshares.com/assets/dynamic/GLD/GLD_US_archive_EN.csv"
+    r = requests.get(url, headers=UA, timeout=30)
+    r.raise_for_status()
+    lines = r.text.splitlines()
+    start = next(i for i, l in enumerate(lines) if l.lower().startswith("date"))
+    df = pd.read_csv(io.StringIO("\n".join(lines[start:])), skipinitialspace=True)
+    tcol = next(c for c in df.columns if "tonnes" in c.lower())
+    df["d"] = pd.to_datetime(df[df.columns[0]], errors="coerce", dayfirst=True)
+    df["t"] = pd.to_numeric(df[tcol].astype(str).str.replace(",", ""), errors="coerce")
+    df = df.dropna(subset=["d", "t"])
+    return pd.Series(df["t"].values, index=df["d"]).sort_index()
+
+
+NEWS_FEEDS = [
+    "https://news.google.com/rss/search?q=gold+price+OR+XAUUSD+when:7d&hl=en-US&gl=US&ceid=US:en",
+    "https://www.fxstreet.com/rss/news",
+]
+
+
+def fetch_news() -> list[dict]:
+    items, seen = [], set()
+    for url in NEWS_FEEDS:
+        try:
+            r = requests.get(url, headers=UA, timeout=30)
+            r.raise_for_status()
+            root = ET.fromstring(r.content)
+        except Exception as e:  # noqa: BLE001
+            print("news feed gagal:", url, e, file=sys.stderr)
+            continue
+        for it in root.iter("item"):
+            title = (it.findtext("title") or "").strip()
+            if not title or title.lower() in seen:
+                continue
+            low = title.lower()
+            if "fxstreet" in url and not any(k in low for k in ("gold", "xau", "fed", "dollar", "yield", "inflation")):
+                continue
+            try:
+                ts = parsedate_to_datetime(it.findtext("pubDate"))
+            except Exception:  # noqa: BLE001
+                continue
+            seen.add(low)
+            items.append({"title": title, "link": it.findtext("link"), "ts": ts.astimezone(timezone.utc)})
+    return items
+
+
+# ---------------------------------------------------------------- indicators
+def ema(s, n):
+    return s.ewm(span=n, adjust=False).mean()
+
+
+def rsi(s, n=14):
+    d = s.diff()
+    up = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
+    dn = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
+    return 100 - 100 / (1 + up / dn)
+
+
+def atr(df, n=14):
+    pc = df["close"].shift()
+    tr = pd.concat([df["high"] - df["low"], (df["high"] - pc).abs(), (df["low"] - pc).abs()], axis=1).max(axis=1)
+    return tr.ewm(alpha=1 / n, adjust=False).mean()
+
+
+def swings(df, k=3):
+    """Swing high/low sederhana (fractal k bar kiri/kanan)."""
+    hs, ls = [], []
+    h, l = df["high"].values, df["low"].values
+    for i in range(k, len(df) - k):
+        if h[i] == max(h[i - k : i + k + 1]):
+            hs.append(h[i])
+        if l[i] == min(l[i - k : i + k + 1]):
+            ls.append(l[i])
+    return hs, ls
+
+
+# ---------------------------------------------------------------- factors
+def f_technical(d1: pd.DataFrame, h1: pd.DataFrame) -> dict:
+    c = d1["close"]
+    last = float(h1["close"].iloc[-1])
+    e50, e200 = float(ema(c, 50).iloc[-1]), float(ema(c, 200).iloc[-1])
+    hc = h1["close"]
+    h20, h50 = float(ema(hc, 20).iloc[-1]), float(ema(hc, 50).iloc[-1])
+    r = float(rsi(hc).iloc[-1])
+    macd = ema(hc, 12) - ema(hc, 26)
+    hist = float((macd - ema(macd, 9)).iloc[-1])
+    hs, ls = swings(h1.tail(120))
+    if len(hs) >= 2 and len(ls) >= 2:
+        structure = 1 if (hs[-1] > hs[-2] and ls[-1] > ls[-2]) else -1 if (hs[-1] < hs[-2] and ls[-1] < ls[-2]) else 0
+    else:
+        structure = 0
+
+    parts = [
+        ("D1 trend (EMA50 vs EMA200)", 1 if e50 > e200 else -1, 0.25),
+        ("Harga vs EMA50 D1", 1 if last > e50 else -1, 0.15),
+        ("H1 EMA20 vs EMA50", 1 if h20 > h50 else -1, 0.2),
+        ("RSI14 H1", clip((r - 50) / 20), 0.15),
+        ("MACD hist H1", 1 if hist > 0 else -1, 0.1),
+        ("Struktur H1 (HH/HL vs LH/LL)", structure, 0.15),
+    ]
+    score = sum(v * w for _, v, w in parts)
+
+    # level kunci: pivot klasik dari candle D1 kemarin + swing terdekat
+    y = d1.iloc[-2]
+    p = (y.high + y.low + y.close) / 3
+    a = float(atr(d1).iloc[-1])
+    levels = {
+        "pivot": round(p, 2),
+        "r1": round(2 * p - y.low, 2),
+        "s1": round(2 * p - y.high, 2),
+        "r2": round(p + (y.high - y.low), 2),
+        "s2": round(p - (y.high - y.low), 2),
+        "atr_d1": round(a, 2),
+    }
+    reason = "; ".join(f"{n}: {'+' if v > 0 else '-' if v < 0 else '0'}" for n, v, _ in parts)
+    return {
+        "score": clip(score),
+        "reason": f"RSI {r:.0f}. {reason}",
+        "detail": {"price": round(last, 2), "ema50_d1": round(e50, 2), "ema200_d1": round(e200, 2), "rsi_h1": round(r, 1)},
+        "levels": levels,
+        "range_compressed": a < float(atr(d1).rolling(50).mean().iloc[-1]) * 0.75,
+    }
+
+
+def f_real_yield(s: pd.Series) -> dict:
+    last, prev = float(s.iloc[-1]), float(s.iloc[-6])
+    chg_bp = (last - prev) * 100
+    # yield riil naik = biaya peluang emas naik = bearish
+    return {"score": clip(-chg_bp / 15), "reason": f"10Y TIPS {last:.2f}% ({chg_bp:+.0f} bp / 5 hari)", "value": last}
+
+
+def f_usd(dxy: pd.DataFrame) -> dict:
+    c = dxy["close"]
+    chg = (float(c.iloc[-1]) / float(c.iloc[-6]) - 1) * 100
+    return {"score": clip(-chg / 1.0), "reason": f"DXY {c.iloc[-1]:.2f} ({chg:+.2f}% / 5 hari)", "value": float(c.iloc[-1])}
+
+
+def f_etf(t: pd.Series) -> dict:
+    chg = float(t.iloc[-1] - t.iloc[-6])
+    return {"score": clip(chg / 15), "reason": f"GLD {t.iloc[-1]:.1f} ton ({chg:+.1f} t / 5 hari)", "value": float(t.iloc[-1])}
+
+
+def f_rrp(s: pd.Series) -> dict:
+    last, prev = float(s.iloc[-1]), float(s.iloc[-6])
+    chg = last - prev
+    # RRP naik = likuiditas tersedot = sedikit bearish. Relevansi lemah sejak RRP ~0.
+    return {"score": clip(-chg / 50), "reason": f"RRP ${last:.0f} miliar ({chg:+.0f} miliar / 5 hari)", "value": last}
+
+
+BULL = ["safe haven", "safe-haven", "rate cut", "cuts rates", "dovish", "geopolitic", "tension", "war", "conflict",
+        "weaker dollar", "dollar falls", "dollar slips", "dollar weakens", "inflow", "record high", "rall", "jump",
+        "surge", "soar", "climb", "gain", "rise", "central bank buying", "central banks buy", "recession", "uncertainty"]
+BEAR = ["hawkish", "rate hike", "raises rates", "hike", "strong dollar", "dollar rises", "dollar gains", "dollar strengthens",
+        "yields rise", "yields climb", "outflow", "fall", "drop", "slide", "slump", "retreat", "sell-off", "selloff",
+        "profit-taking", "profit taking", "tumble", "plunge", "lower", "pressure", "risk-on"]
+
+
+def headline_score(t: str) -> int:
+    low = t.lower()
+    b = sum(1 for k in BULL if k in low)
+    s = sum(1 for k in BEAR if k in low)
+    return (b > s) - (s > b)
+
+
+def f_news(items: list[dict], now: datetime) -> dict:
+    buckets = {"hari_ini": [], "kemarin": [], "minggu_ini": []}
+    for it in items:
+        age = now - it["ts"]
+        it["sent"] = headline_score(it["title"])
+        if it["ts"].date() == now.date():
+            buckets["hari_ini"].append(it)
+        elif it["ts"].date() == (now - timedelta(days=1)).date():
+            buckets["kemarin"].append(it)
+        elif age <= timedelta(days=7):
+            buckets["minggu_ini"].append(it)
+    w = {"hari_ini": 0.5, "kemarin": 0.3, "minggu_ini": 0.2}
+    score, used, avg = 0.0, 0.0, {}
+    for k, lst in buckets.items():
+        if lst:
+            a = sum(i["sent"] for i in lst) / len(lst)
+            avg[k] = round(a, 2)
+            score += a * w[k]
+            used += w[k]
+    if not used:
+        raise ValueError("tidak ada headline")
+    score /= used
+    out = {k: [{"title": i["title"], "link": i["link"], "sent": i["sent"], "ts": i["ts"].isoformat()}
+               for i in sorted(v, key=lambda x: x["ts"], reverse=True)[:8]] for k, v in buckets.items()}
+    n = sum(len(v) for v in buckets.values())
+    return {"score": clip(score * 2), "reason": f"{n} headline; rata2 sentimen {avg}", "headlines": out}
+
+
+# ---------------------------------------------------------------- combine
+def combine(factors: dict, compressed: bool) -> dict:
+    avail = {k: v for k, v in factors.items() if v.get("score") is not None}
+    wsum = sum(WEIGHTS[k] for k in avail)
+    total = sum(v["score"] * WEIGHTS[k] for k, v in avail.items()) / wsum * 100 if wsum else 0
+    band = SIDEWAYS_BAND * (1.5 if compressed else 1)
+    bias = "BULLISH" if total >= band else "BEARISH" if total <= -band else "SIDEWAYS"
+    signs = [math.copysign(1, v["score"]) for v in avail.values() if abs(v["score"]) > 0.1]
+    agree = abs(sum(signs)) / len(signs) if signs else 0
+    conf = "Tinggi" if agree >= 0.7 and abs(total) >= 30 else "Sedang" if agree >= 0.4 else "Rendah"
+    return {"score": round(total, 1), "bias": bias, "confidence": conf, "coverage": f"{len(avail)}/{len(factors)} faktor"}
+
+
+def safe(name, fn, *a):
+    try:
+        return fn(*a)
+    except Exception as e:  # noqa: BLE001
+        print(f"[{name}] gagal: {e}", file=sys.stderr)
+        return {"score": None, "reason": f"data tidak tersedia ({type(e).__name__})"}
+
+
+# ---------------------------------------------------------------- history / accuracy
+HIST_COLS = ["ts", "session", "price", "score", "bias", "next_price", "hit"]
+
+
+def update_history(row: dict) -> dict:
+    path = os.path.join(DATA, "history.csv")
+    rows = []
+    if os.path.exists(path):
+        with open(path) as f:
+            rows = list(csv.DictReader(f))
+    if rows and not rows[-1].get("next_price"):
+        prev = rows[-1]
+        move = (row["price"] - float(prev["price"])) / float(prev["price"]) * 100
+        realized = "BULLISH" if move > 0.15 else "BEARISH" if move < -0.15 else "SIDEWAYS"
+        prev["next_price"] = row["price"]
+        prev["hit"] = int(realized == prev["bias"])
+    rows.append({k: row.get(k, "") for k in HIST_COLS})
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=HIST_COLS)
+        w.writeheader()
+        w.writerows(rows)
+    done = [r for r in rows if r.get("hit") not in ("", None)][-60:]
+    hits = sum(int(r["hit"]) for r in done)
+    return {"n": len(done), "hit_rate": round(hits / len(done) * 100, 1) if done else None,
+            "recent": rows[-12:]}
+
+
+def main():
+    now = datetime.now(timezone.utc)
+    session = os.environ.get("SESSION") or current_session(now)
+
+    d1 = safe("d1", yahoo, "GC=F", "1d", "2y")
+    h1 = safe("h1", yahoo, "GC=F", "1h", "1mo")
+    if isinstance(d1, dict) or isinstance(h1, dict):
+        print("Data harga gagal, batal update.", file=sys.stderr)
+        sys.exit(1)
+
+    tech = safe("technical", f_technical, d1, h1)
+    news = safe("news", lambda: f_news(fetch_news(), now))
+    factors = {
+        "technical": tech,
+        "real_yield": safe("real_yield", lambda: f_real_yield(fred("DFII10"))),
+        "news": news,
+        "usd": safe("usd", lambda: f_usd(yahoo("DX-Y.NYB", "1d", "3mo"))),
+        "etf": safe("etf", lambda: f_etf(gld_tonnes())),
+        "rrp": safe("rrp", lambda: f_rrp(fred("RRPONTSYD"))),
+    }
+    result = combine(factors, tech.get("range_compressed", False))
+    price = float(h1["close"].iloc[-1])
+    acc = update_history({"ts": now.isoformat(timespec="minutes"), "session": session, "price": round(price, 2),
+                          "score": result["score"], "bias": result["bias"]})
+
+    out = {
+        "generated_at": now.isoformat(timespec="minutes"),
+        "session": session,
+        "symbol": "XAUUSD (proxy: COMEX GC=F)",
+        "price": round(price, 2),
+        **result,
+        "weights": WEIGHTS,
+        "factors": {k: {kk: (round(vv, 2) if kk == "score" and vv is not None else vv) for kk, vv in v.items()
+                        if kk not in ("headlines", "levels", "range_compressed")} for k, v in factors.items()},
+        "headlines": news.get("headlines", {}),
+        "levels": tech.get("levels", {}),
+        "accuracy": acc,
+        "demo": False,
+    }
+    with open(os.path.join(DATA, "latest.json"), "w") as f:
+        json.dump(out, f, indent=2, default=str)
+    print(json.dumps({k: out[k] for k in ("session", "price", "score", "bias", "confidence", "coverage")}))
+
+
+if __name__ == "__main__":
+    main()
