@@ -660,7 +660,9 @@ def safe(name, fn, *a):
 
 
 # ---------------------------------------------------------------- history / accuracy
-HIST_COLS = ["ts", "session", "price", "score", "bias", "next_price", "hit", "realized", "news_fb", "news_kw"]
+FACTOR_KEYS = ["technical", "real_yield", "news", "usd", "etf", "rrp"]
+HIST_COLS = ["ts", "session", "price", "score", "bias", "next_price", "hit", "realized", "news_fb", "news_kw",
+             "atr_d1"] + [f"f_{k}" for k in FACTOR_KEYS]  # skor tiap faktor disimpan untuk kalibrasi bobot nanti
 MANUAL = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"  # run manual = uji, jangan masuk statistik
 
 
@@ -675,7 +677,12 @@ def update_history(row: dict) -> dict:
     elif rows and not rows[-1].get("next_price"):
         prev = rows[-1]
         move = (row["price"] - float(prev["price"])) / float(prev["price"]) * 100
-        realized = "BULLISH" if move > 0.15 else "BEARISH" if move < -0.15 else "SIDEWAYS"
+        # ambang "Sideways" ikut volatilitas: 25% ATR harian (min 0,15%)
+        try:
+            band = max(0.15, 0.25 * float(prev.get("atr_d1") or 0) / float(prev["price"]) * 100)
+        except ValueError:
+            band = 0.15
+        realized = "BULLISH" if move > band else "BEARISH" if move < -band else "SIDEWAYS"
         prev["next_price"] = row["price"]
         prev["hit"] = int(realized == prev["bias"])
         prev["realized"] = realized
@@ -792,6 +799,9 @@ def send_telegram(text: str) -> None:
 def main():
     now = datetime.now(timezone.utc)
     session = os.environ.get("SESSION") or current_session(now)
+    if now.weekday() >= 5 and not MANUAL:
+        print("Akhir pekan, pasar tutup. Lewati.", file=sys.stderr)
+        return
     # Jadwal bisa datang dari 2 pemicu (GitHub cron + cron-job.org). Jalankan sekali saja per sesi.
     hp0 = os.path.join(DATA, "history.csv")
     if not MANUAL and os.path.exists(hp0):
@@ -882,7 +892,10 @@ def main():
                           "score": result["score"], "bias": result["bias"],
                           "news_fb": (round(news["score"], 2) if news.get("score") is not None
                                       and news.get("method", "").startswith("FinBERT") else ""),
-                          "news_kw": news.get("score_kw", "")})
+                          "news_kw": news.get("score_kw", ""),
+                          "atr_d1": tech.get("levels", {}).get("atr_d1", ""),
+                          **{f"f_{k}": ("" if factors[k].get("score") is None else round(factors[k]["score"], 3))
+                             for k in FACTOR_KEYS}})
 
     out = {
         "generated_at": now.isoformat(timespec="minutes"),
