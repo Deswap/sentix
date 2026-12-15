@@ -703,7 +703,8 @@ def update_history(row: dict) -> dict:
         return {"n": len(xs), "hit_rate": round(sum((v > 0) == (re == "BULLISH") for v, re in xs) / len(xs) * 100, 1)}
     return {"n": len(done), "hit_rate": round(hits / len(done) * 100, 1) if done else None,
             "news_finbert": news_hit("news_fb"), "news_keyword": news_hit("news_kw"),
-            "recent": rows[-12:]}
+            "recent": [{k: r.get(k, "") for k in ("ts", "session", "price", "score", "bias", "next_price", "hit", "realized")}
+                       for r in rows[-300:]]}
 
 
 LABEL = {"BULLISH": "Bullish", "BEARISH": "Bearish", "SIDEWAYS": "Sideways"}

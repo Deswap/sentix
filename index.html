@@ -66,6 +66,9 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 6px;b
 .sess div{border:2px solid var(--goldink);border-radius:10px;padding:8px 12px;font-size:14px}.sess div.on{background:var(--goldink);color:var(--gold)}
 .sess b{display:block;font-size:16px}
 footer{border-top:1px solid var(--line)}
+.jbox{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:10px;overscroll-behavior:contain}
+.jbox table{margin:0}.jbox thead th{position:sticky;top:0;background:var(--card);z-index:1}
+.jbox td,.jbox th{white-space:nowrap}
 .stbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px max(5vw,16px);font-size:14px;background:var(--card);border-bottom:1px solid var(--line)}
 .sdot{width:10px;height:10px;border-radius:50%;background:var(--side);flex:none}.sdot.ok{background:var(--bull)}.sdot.warn{background:#d9a12f}.sdot.bad{background:var(--bear)}
 .stbar.bad{background:var(--bear);color:#fff}.stbar.bad .sdot{background:#fff}
@@ -135,7 +138,11 @@ footer{border-top:1px solid var(--line)}
     <div class="stat" id="hit">–</div>
     <p class="note" id="hitnote"></p>
   </div>
-  <div class="scroll"><table id="hist"></table></div>
+  <div>
+    <h2>Jurnal sinyal</h2>
+    <div class="jbox" id="jbox"><table id="hist"></table></div>
+    <p class="note" id="jnote"></p>
+  </div>
 </div></section>
 
 <section class="band" style="background:var(--card)"><div class="wrap">
@@ -229,7 +236,11 @@ function render(d){
   const nf=A.news_finbert,nk=A.news_keyword;
   $('hitnote').textContent+=` Uji penilai berita: FinBERT ${nf?nf.hit_rate.toLocaleString('id-ID')+'% ('+nf.n+' sesi)':'belum ada data'} vs kata kunci ${nk?nk.hit_rate.toLocaleString('id-ID')+'% ('+nk.n+' sesi)':'belum ada data'}.`;
   const R=(A.recent||[]).slice().reverse();
-  $('hist').innerHTML=R.length?'<tr><th>Waktu</th><th>Sesi</th><th>Bias</th><th class="n">Skor</th><th class="n">Hasil</th></tr>'+R.map(r=>`<tr><td>${esc(wib(r.ts))}</td><td>${esc(r.session)}</td><td style="color:${COL[r.bias]||'inherit'}">${esc(ID[r.bias]||r.bias)}</td><td class="n">${esc(r.score)}</td><td class="n">${r.hit===''||r.hit==null?'…':r.hit==1?'Benar':'Salah'}</td></tr>`).join(''):'<tr><td class="muted">Riwayat kosong.</td></tr>';
+  const RES={BULLISH:'naik',BEARISH:'turun',SIDEWAYS:'datar'};
+  $('hist').innerHTML=R.length?'<thead><tr><th>Waktu</th><th>Sesi</th><th>Bias</th><th class="n">Skor</th><th class="n">Hasil</th></tr></thead><tbody>'+R.map(r=>`<tr><td>${esc(wib(r.ts))}</td><td>${esc(r.session)}</td><td style="color:${COL[r.bias]||'inherit'}">${esc(ID[r.bias]||r.bias)}</td><td class="n">${esc(r.score)}</td><td class="n">${r.hit===''||r.hit==null?'menunggu…':(r.hit==1?'✓ Benar':'✗ Salah')+(r.realized?' ('+(RES[r.realized]||'')+')':'')}</td></tr>`).join('')+'</tbody>':'<tr><td class="muted">Riwayat kosong.</td></tr>';
+  {const box=$('jbox'),rows=box.querySelectorAll('tbody tr'),th=box.querySelector('thead');
+   if(rows.length>4&&th){let h=th.offsetHeight;for(let i=0;i<4;i++)h+=rows[i].offsetHeight;box.style.maxHeight=(h+2)+'px'}
+   $('jnote').textContent=rows.length>4?`Menampilkan 4 sinyal terbaru. Scroll di dalam kotak untuk ${rows.length-4} sinyal sebelumnya.`:''}
 }
 
 fetch('data/latest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(render)
