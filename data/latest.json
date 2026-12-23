@@ -1,77 +1,77 @@
 {
-  "generated_at": "2026-12-23T07:06+00:00",
-  "session": "London",
+  "generated_at": "2026-12-23T13:06+00:00",
+  "session": "New York",
   "symbol": "XAUUSD",
-  "price_source": "spot via Swissquote (futures GC=F digeser +12.33)",
-  "price": 3594.78,
-  "score": -38.0,
+  "price_source": "spot via Swissquote (futures GC=F digeser +11.20)",
+  "price": 3601.49,
+  "score": -26.8,
   "bias": "BEARISH",
   "confidence": "Sedang",
   "coverage": "6/6 faktor",
-  "prev_close": 3603.47,
-  "change_pct": -0.24,
+  "prev_close": 3604.6,
+  "change_pct": -0.09,
   "strength": "Bearish lemah",
   "bias_since": "2026-12-21T13:06+00:00",
   "summary": "Sebagian besar tanda menekan emas turun (Teknikal, Real yield dan Dolar (DXY)). Yang menahan: ETF emas.",
   "zones": {
     "support": {
       "type": "Support",
-      "low": 3582.71,
-      "high": 3600.63,
-      "source": "Swing low M30",
+      "low": 3593.84,
+      "high": 3597.76,
+      "source": "Low sesi London",
       "strength": "Kuat (bekas resisten)",
       "flipped": true,
-      "pips": -59,
-      "touches": 22
+      "pips": 37,
+      "touches": 19
     },
     "resistance": {
       "type": "Resisten",
-      "low": 3590.82,
-      "high": 3600.63,
+      "low": 3607.64,
+      "high": 3619.36,
       "source": "Swing high M30",
       "strength": "Kuat (bekas support)",
       "flipped": true,
-      "pips": -40,
-      "touches": 21
+      "pips": 61,
+      "touches": 25
     }
   },
   "trends": [
     {
       "tf": "M30",
       "dir": "Turun",
-      "structure": "Campuran",
-      "rsi": 45.0,
-      "ema20": 3599.51,
-      "ema50": 3604.4
+      "structure": "LH-LL",
+      "rsi": 47.0,
+      "ema20": 3604.16,
+      "ema50": 3605.29
     },
     {
       "tf": "H1",
       "dir": "Turun",
-      "structure": "LH-LL",
-      "rsi": 43.0,
-      "ema20": 3602.43,
-      "ema50": 3617.17
+      "structure": "HH-HL",
+      "rsi": 47.0,
+      "ema20": 3604.51,
+      "ema50": 3615.12
     },
     {
       "tf": "H4",
       "dir": "Turun",
       "structure": "LH-LL",
-      "rsi": 36.0,
-      "ema20": 3629.02,
-      "ema50": 3661.56
+      "rsi": 39.0,
+      "ema20": 3626.09,
+      "ema50": 3658.78
     },
     {
       "tf": "D1",
       "dir": "Turun",
       "structure": "LH-LL",
-      "rsi": 39.0,
-      "ema20": 3696.29,
-      "ema50": 3832.94
+      "rsi": 40.0,
+      "ema20": 3697.94,
+      "ema50": 3834.27
     }
   ],
   "status": {
-    "next_update": "2026-12-23T13:05+00:00",
-    "price_source": "spot via Swissquote (futures GC=F digeser +12.33)",
+    "next_update": "2026-12-24T00:05+00:00",
+    "price_source": "spot via Swissquote (futures GC=F digeser +11.20)",
     "failed": [],
     "news_method": "FinBERT (emas) + kamus makro",
     "manual_run": false
@@ -86,13 +86,13 @@
   },
   "factors": {
     "technical": {
-      "score": -0.7,
-      "reason": "RSI 43. D1 trend (EMA50 vs EMA200): -; Harga vs EMA50 D1: -; H1 EMA20 vs EMA50: -; RSI14 H1: -; MACD hist H1: +; Struktur H1 (HH/HL vs LH/LL): -",
+      "score": -0.37,
+      "reason": "RSI 47. D1 trend (EMA50 vs EMA200): -; Harga vs EMA50 D1: -; H1 EMA20 vs EMA50: -; RSI14 H1: -; MACD hist H1: +; Struktur H1 (HH/HL vs LH/LL): +",
       "detail": {
-        "price": 3594.78,
-        "ema50_d1": 3832.94,
-        "ema200_d1": 4120.06,
-        "rsi_h1": 42.8
+        "price": 3601.49,
+        "ema50_d1": 3834.27,
+        "ema200_d1": 4121.23,
+        "rsi_h1": 47.2
       }
     },
     "real_yield": {
@@ -101,15 +101,15 @@
       "value": 2.87
     },
     "news": {
-      "score": -0.12,
-      "score_kw": -0.09,
+      "score": -0.14,
+      "score_kw": -0.21,
       "method": "FinBERT (emas) + kamus makro",
-      "reason": "[FinBERT (emas) + kamus makro] 217 headline (121 emas, 96 makro, termasuk Bloomberg/CNBC/Reuters); sentimen hari ini 0.03, kemarin -0.19, minggu ini -0.11"
+      "reason": "[FinBERT (emas) + kamus makro] 214 headline (117 emas, 97 makro, termasuk Bloomberg/CNBC/Reuters); sentimen hari ini 0.13, kemarin -0.39, minggu ini -0.1"
     },
     "usd": {
-      "score": -0.56,
-      "reason": "DXY 106.31 (+0.56% / 5 hari)",
-      "value": 106.31400299072266
+      "score": -0.58,
+      "reason": "DXY 106.34 (+0.58% / 5 hari)",
+      "value": 106.33599853515625
     },
     "etf": {
       "score": 0.6,
@@ -125,133 +125,169 @@
   "headlines": {
     "hari_ini": [
       {
-        "title": "Gold Price Forecast: Gold Falls Below $3,600 as Oil Prices Surge",
-        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOcUdNY1A4RGxlSHM0cWRJVTJJRVF1NHUzOWY3UExnV1VnWTg2cHptYjB1R3Z2M1JSS3lweUcycEx3LUlsZVRCa0VlbF9ObkxzZ2EtUVBpOFpxRGo0STJOSGlKcXhRRGM2MHFHZzRRSTBXWUNHVjBvMWxockRxYnFkRHExRVhQUHp6MGlObnF0Uk1TRW1kNkdkanREVjd1RW11cEE?oc=5",
-        "sent": -1,
-        "ts": "2026-12-23T06:23:07+00:00",
-        "src": "CryptoRank",
-        "cat": "emas",
-        "fb": -0.95
-      },
-      {
-        "title": "Gold muted as markets await US inflation data",
+        "title": "Gold holds steady ahead of key US inflation data",
         "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNRmJDVjB4WW5VUUtfX3ZFTE1mak9NTGg3YnRiTzNZMXBxRHNVM0diRURfQWJXZnYwVE9oU0MxSHNUZlptaHNFcmtKRFRKXzI5RURWMzNxRGtIQnhyemUxV0hkbFA3Ymk5ZlVDb09IRUpDSGFkM19GQS13dWdoSS1ZYmhnbGxiQ1NkODJfSzBBUmVoRmhSWXhiUWdKdUNpZw?oc=5",
-        "sent": -1,
-        "ts": "2026-12-23T06:05:55+00:00",
+        "sent": 1,
+        "ts": "2026-12-23T12:50:00+00:00",
         "src": "Reuters",
         "cat": "emas",
-        "fb": -0.31
+        "fb": 0.69
       },
       {
-        "title": "Dollar holds just shy of 21-month high as traders eye inflation",
-        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5",
+        "title": "Global shares rise ahead of US inflation data as AI doubts linger",
+        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPZkVpNUNmLWpGYWNOQzdMQ29vOHptMjRhZ011bTZkc0pjbVVCaENwTTV2X1cybC1xSFc3SDRXMS1SZGVCc2s0V0xzLVBzd0Q3TzFHcnEzcElWdzBLclVRY1dCd1VVSy1RQkVPTUZRc1c2N045OHdFV1pIWE5pRjZlNVlMbw?oc=5",
         "sent": 0,
-        "ts": "2026-12-23T05:24:34+00:00",
+        "ts": "2026-12-23T12:40:06+00:00",
         "src": "Reuters",
         "cat": "makro",
         "fb": null
       },
       {
-        "title": "Gold (XAU/USD) Price Forecast: Deeper Correction Puts Major Support in Focus",
-        "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQSGRVSXB3Y1JWLWpnZDdhdnotUlZ5Y3NEN2tVdDAwMnE3VkRzSGJ1NTVVYWItNWp1UWFWTVFrcTlJNzdSWG93U1o1QkhHeWlZVWo3YlB0a053N2VTdl8yRE9naUJpTnlkVlFtelktT2JENVhxcWhic1NZZ3J6ODBEYnI3RnotWnc2TTRNVUIzajh5TnlCcjh3M1FvaHBrczl0SFVQaUVxSVVVQTBSd2FrUkNxS05XUjk2SVpVbXcxWXVwdw?oc=5",
+        "title": "Gold price today, Wednesday, December 23, 2026: Gold experts weigh in on next year after a disappointing 2026",
+        "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPWGVtZTlKdWl4V1FPTWd5bURSOGZRS3lRMXBPVGZYd0IyOGQ1d3ZkOFFxbGw3Y1ZYOC0zUjJpRVZ0MVlHSHJXY1ZRZ01LaHpxVVRSMEVONDFZSk90NkhORlRmTmttTzdOaFdzYmxXVmlLZDMxQW1BRUlEMlNFbzAtV0xrNUxLSm5ZendvVzVYdDdhek9KMDY2SjRpck5teGlUWHRBTUVHM0Rzb2lhdkhkaWhodkVXYU1GWnR1TlhTOEVrNE9aV3RPZFV2TnM5bGVIWHNZTzNVYzVLVld5R00tM2puRWZmcS1ldFExcEcwRlFWU200akFVR29YRVBxT0xjb190SlhFVkV4dkZ1MlE?oc=5",
         "sent": 1,
-        "ts": "2026-12-23T05:13:17+00:00",
+        "ts": "2026-12-23T12:25:19+00:00",
+        "src": "Yahoo Finance",
+        "cat": "emas",
+        "fb": 0.63
+      },
+      {
+        "title": "Dollar sits near 21-month high before last US inflation data of the year",
+        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5",
+        "sent": 0,
+        "ts": "2026-12-23T12:21:27+00:00",
+        "src": "Reuters",
+        "cat": "makro",
+        "fb": null
+      },
+      {
+        "title": "Gold Price Forecast: Gold Struggles as Dow Jones Nears 50,000",
+        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOU2Y5bEc2NUJtZm9PQm8xbEp2NjRmeVpaenZEVnBsMWtyQnZHcllrY1F1RXhDVjZYRmlfempIUnY4Q2Y3NnBvV2xUaDNzdkRVdlVEX3hQOXM2MTZBZFI2WnFxSml4MG5uU2Vudi0xbk5YUHN0RWNnZUNQeW1FOVlpZy1XWmNuT0pZTHh0S0MwdzNzNnNmeV9HSFo3SmxTVWt4VG5zcXNNMjI2R1hRYnJV?oc=5",
+        "sent": -1,
+        "ts": "2026-12-23T12:05:24+00:00",
         "src": "FXEmpire",
         "cat": "emas",
-        "fb": 0.88
+        "fb": -0.93
       },
       {
-        "title": "Gold and Silver Price Forecast: Sellers Target Key Support Zones",
-        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOMUx5ejROQkZFRW0ybkl2M0FHczFEMDlHM24ycURmOF90ZXlQNXpYTmRWMzUzSm81YWJNMHZudnZLMzAwSURCY1pid1o4c2NFSG9QNk9MNnNQRnVlVHlxU3o4Y0VRQW83ak1sRXhDQWRVWU9Sam8wWWlmTWZvOVBPYmRyTXpBcmgweW9xM1JkREVmYXR0Q0FaS283a2p1NUFRNVBUeTV6UU5hd3daYW5WWnp3MHE?oc=5",
+        "title": "IAMGOLD Files Technical Report for the C\u00f4t\u00e9 Gold Project",
+        "link": "https://finance.yahoo.com/markets/commodities/articles/iamgold-files-technical-report-c-120000270.html?.tsrc=rss",
         "sent": 0,
-        "ts": "2026-12-23T04:47:05+00:00",
-        "src": "FXEmpire",
+        "ts": "2026-12-23T12:00:00+00:00",
+        "src": "Yahoo Finance",
         "cat": "emas",
-        "fb": 0.18
+        "fb": -0.01
       },
       {
-        "title": "Gold holds ground as markets await U.S. inflation data",
-        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNTjZOUnU3ZXc5dHNWTTJzMnZvcUJkVms2SXYxb3hPOWhDVG93dF9LT2FoQVBGdk1HeVVNaW1YU3dEUDJUZS1xeW1pT19mUzZnYmlnRndEZTRfRXZtWFhCVks0SkFKYlE1dktxbEdhZVpNb1lNcTUxSndZTDNuYzgwYUhB0gGHAUFVX3lxTE5ycTVWOGFZaHRxUXFoTlNjNjlnUkRuUzVuSW1hbXl2Y1JQQ3Q5YzZYT0R2aGZkWEJsZ09XMG9pU040UmJvVWJTZ1JSWlhodU9YM0xXNEJwRmR5M1hraGpNdDBwaWJiS19XMnhWOTVuU29rWGx6YXJmd3UxZUZncklET2lpSV9kOA?oc=5",
+        "title": "Harfang and Goldera Outline 1-Kilometre-Long Gold Trend at Egan",
+        "link": "https://finance.yahoo.com/markets/commodities/articles/harfang-goldera-outline-1-kilometre-120000452.html?.tsrc=rss",
         "sent": 0,
-        "ts": "2026-12-23T04:46:00+00:00",
-        "src": "CNBC",
+        "ts": "2026-12-23T12:00:00+00:00",
+        "src": "Yahoo Finance",
         "cat": "emas",
-        "fb": 0.0
+        "fb": 0.16
       },
       {
-        "title": "Small Cap Snapshot: Riversgold, Krakatoa and IG6 Advanced Materials",
-        "link": "https://finance.yahoo.com/video/small-cap-snapshot-riversgold-krakatoa-042018768.html?.tsrc=rss",
+        "title": "Goldera Exploration Program at Egan Outlines a 1-Kilometre Gold Trend and Additional Untested Gold-in Soil Anomaly up to 134 ppb Au",
+        "link": "https://finance.yahoo.com/markets/commodities/articles/goldera-exploration-program-egan-outlines-120000265.html?.tsrc=rss",
         "sent": 0,
-        "ts": "2026-12-23T04:20:18+00:00",
+        "ts": "2026-12-23T12:00:00+00:00",
+        "src": "Yahoo Finance",
+        "cat": "emas",
+        "fb": 0.25
+      },
+      {
+        "title": "W2 Critical Minerals Corp. Provides Overview of its Critical Mineral Property Portfolio Following Completion of Spin-Out from White Gold Corp.",
+        "link": "https://finance.yahoo.com/energy/articles/w2-critical-minerals-corp-provides-120000656.html?.tsrc=rss",
+        "sent": 0,
+        "ts": "2026-12-23T12:00:00+00:00",
         "src": "Yahoo Finance",
         "cat": "emas",
         "fb": 0.01
       },
       {
-        "title": "His Late Mother Paid About $7,679 for 30 Gold Krugerrands in 2001. Her 61-Year-Old Son Found Them in Her Sewing Box Worth $109,730, and the Gain From Her Lifetime Will Never Be Taxed",
-        "link": "https://247wallst.com/personal-finance/2026/12/22/his-late-mother-paid-about-7679-for-30-gold-krugerrands-in-2001-her-61-year-old-son-found-them-in-her-sewing-box-worth-109730-and-the-gain-from-her-lifetime-will-never-be-taxed/?.tsrc=rss",
+        "title": "Uzbekistan\u2019s Gold Price Assumption for 2027 Budget Remains $3,050 an Ounce",
+        "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFA0VXlFbjlpRDV6VnRSbGxxVW4zcWRRNFBKdElVVUNwNnFCMlllX2xfZ0hrTEpSaG1MbUdQdXg1eDBQT2lYV1FGQ0Y0dnlVOFEwMDBuTXR1cFZBX3duQjhncmNCUlo?oc=5",
+        "sent": 0,
+        "ts": "2026-12-23T11:45:28+00:00",
+        "src": "The Times Of Central Asia",
+        "cat": "emas",
+        "fb": 0.02
+      },
+      {
+        "title": "Aura Minerals Secures Exclusive Copper and Gold Rights in the Caraj\u00e1s Mineral Province in Brazil",
+        "link": "https://finance.yahoo.com/markets/commodities/articles/aura-minerals-secures-exclusive-copper-112000132.html?.tsrc=rss",
         "sent": 1,
-        "ts": "2026-12-23T04:19:00+00:00",
+        "ts": "2026-12-23T11:20:00+00:00",
         "src": "Yahoo Finance",
         "cat": "emas",
-        "fb": 0.03
+        "fb": 0.66
       },
       {
-        "title": "Gold Price Analysis Today | Forex Gold Analysis | XAU/USD Analysis - December 23, 2026",
-        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWTltbjFveVVBOFU0cmVkN19jOTg3YndWS3BqNmVrMUgwaFo0anJiWkdUeWZsZC1VVW5jbWU5NnNsMTNGY2VKeE1UVkJMZGxQd24wUHpKVy1NeElOZWloWWZCN2ZOLWhRUmM3Y2lyU3NxUUozRHItdjhlOEJLQVBsOTItOEVaY000MmhoTUFFNWl3UkRpMFctYQ?oc=5",
+        "title": "Gold Price Today on December 23, 2026",
+        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZEJWOXNTbGg1dmcyR094cEpHMU9saUhpN05BYlB5SElzai0yQ2ZZSldvQy04MkxENkQ1dzVyd1FXUWg2aWV1REdiQ3BQLWNTSFd0RjdyRUxkZ0NkMEhFZDYwTUNGdUFaM2g5WFFtZ18yb3o5TGFXRElCcTBYbnVCSWtjMDVmOUtnMGhVUW5lZXdqa2t2cnQwT2xRb3AtM00xQlJJ?oc=5",
         "sent": 0,
-        "ts": "2026-12-23T03:54:12+00:00",
-        "src": "Mitrade",
-        "cat": "emas",
-        "fb": -0.01
-      },
-      {
-        "title": "Gold Holds Three-Day Drop as Higher Oil Fans Inflation Risks",
-        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVDgyc296Nm9GRVhTNUhPc3RONGhjSmx1d2VhNDduQ0dVUEtsRVlCNkJ3WXhaRTVJUUV4OG4zOGJFT0oxNnIxOXBZNExvSU9ET0hnSW5idG4yY3F6c2M2YnVxdGlRSzNtNWtnZ2s2ZmhMVURNMGxsTzVSa3dSRklFY0Z0Sy11cC1mb1g3RDgtOFFaMHZyUnN0enNvR3oxV2t6WjNwd3ZZd3FmZmNFMlVWdA?oc=5",
-        "sent": -1,
-        "ts": "2026-12-23T03:36:00+00:00",
-        "src": "Bloomberg",
-        "cat": "emas",
-        "fb": -0.86
-      },
-      {
-        "title": "Gold Price on 22 December 2026",
-        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBJWWhwZmoyWlZKNk1RbjlxNjFNSm1VNWszYVZSTlUwZHdIS0lETVJpcjFzUVJaYUc4azN4aWpDMjBOVVRLMExLMDNOVWxnZ004T3pnLWhVWFlxVDc2M1E?oc=5",
-        "sent": 0,
-        "ts": "2026-12-23T03:35:36+00:00",
-        "src": "Gold Price",
+        "ts": "2026-12-23T11:12:11+00:00",
+        "src": "USA Today",
         "cat": "emas",
         "fb": -0.0
       },
       {
-        "title": "BOJ agreed to keep raising rates, some want hike to neutral 'soon', October minutes show",
-        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQ3BjZUQ5QUNwSTJ3ZVVnNVByYklQWHRfTkNSd3BfZllVVEkyODFOWXdreVcyNUVXYXllLUpFTngxa0lENXdrblVnV196N3U5WjVfLUtBTEc4SExLQ0FqSlR0a2Y4OXA4N1hqWUxLb0RPOHpVWXhUN1RKQkhSVlJkSmpveHdnNGZlUEZzUFpYM0FBMmVsQ19PMmNFVkN6WGlXNVdHUA?oc=5",
+        "title": "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap",
+        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMWc1WnY5a3FMNGZQYWFWendwY3FXY21ZOW1UUG5yV1JFNWI0LUFpWVJ2bndSN2szRnpoTzVDY2o0RUppall0U2VlOVA2d3J1cXk5LWJxSUpJWk5BUzBMeV9Lek9ld2Vkdi1nSUNLN3JPRE0yVmt4S0RTcGN5Y1JPTjVsc1dNQjlhei1VUHhDOXd1eFcw?oc=5",
         "sent": 0,
-        "ts": "2026-12-23T02:07:29+00:00",
+        "ts": "2026-12-23T11:05:55+00:00",
+        "src": "Bloomberg",
+        "cat": "makro",
+        "fb": null
+      },
+      {
+        "title": "US stock futures steady before inflation data; AI worries in focus",
+        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRkh3N2FNMUlBWm9nSTJVYlRjeUpiUGlZYm9BZ1ozVXhkMFFzRU02VFVzejBEYlBkMW40dFl4WUxvUEd4N25WVUttTGUzbE9nY0lLZkZPMFFqSWl4cVhWcVZHd1l4QW1scnNYREZJWkZmSUNocVkyeThEbUVEYmR4MEwwZVEwMGdyS2w4WTVuRTZkSmNsS1VWeVpOSWlNRWk0a3ZUMXRyRzlwVEE?oc=5",
+        "sent": 0,
+        "ts": "2026-12-23T10:55:21+00:00",
         "src": "Reuters",
         "cat": "makro",
         "fb": null
       },
       {
-        "title": "Thailand Set to Hold Rate as Uneven Recovery Warrants Support",
-        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOSjBTdGRzZ2w1ZUNqYlJ6NnRnZVpfSUVRSXdjU29XWThXVDdMczA4NDJ3SkNHdG5vLWhBTnJXclZtNDJWU1N4bVN4ZHpnOFNIdmp4UVVyRm1tR3RXcjNrcDRRUGxpUDkxUXAwRTBNQzAyU1Nmb0FQMmVRLXFKRTcxWUxOMHJvZTY3SDdSNGxlUTVpYVdPQWJUc3J3bUlZblY3OTh3elVNX1hJejhWMmpZekFR?oc=5",
-        "sent": 1,
-        "ts": "2026-12-23T00:00:00+00:00",
+        "title": "BOJ agreed to keep raising rates, some want hike to neutral 'soon', October minutes show",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQ3BjZUQ5QUNwSTJ3ZVVnNVByYklQWHRfTkNSd3BfZllVVEkyODFOWXdreVcyNUVXYXllLUpFTngxa0lENXdrblVnV196N3U5WjVfLUtBTEc4SExLQ0FqSlR0a2Y4OXA4N1hqWUxLb0RPOHpVWXhUN1RKQkhSVlJkSmpveHdnNGZlUEZzUFpYM0FBMmVsQ19PMmNFVkN6WGlXNVdHUA?oc=5",
+        "sent": 0,
+        "ts": "2026-12-23T09:17:40+00:00",
+        "src": "Reuters",
+        "cat": "makro",
+        "fb": null
+      },
+      {
+        "title": "Singapore Core Inflation Quickens as Cost Pressures Stay Firm",
+        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPcndCZGF2bjhBeGRMaEdMOWFCRzJNZDl6aTkzYk83QjAtaHp4YlRCWDZwWjdnR0ppYjdrckFwVkREMHFxRF9oaGE1UDctNktROVpqLW1kMFVxUDctQUE0Y3cweDhRMG5YdzlHUi1LenZoRjl1TEE3WEZFY3ZqbTBOMzA0QUNXSHlIaS1LOEc1aFVGTkZvMWhGTEpNYktCTTFPVHVRWW9aVjJoWElzZ1hKZVp3?oc=5",
+        "sent": 0,
+        "ts": "2026-12-23T08:30:16+00:00",
+        "src": "Bloomberg",
+        "cat": "makro",
+        "fb": null
+      },
+      {
+        "title": "Dollar may wrong-foot bears again in 2027, investors say",
+        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPUFFzMUkwazRwM0xMa0FpNkduZGNNVnhJbHV2QWFBQVl3N3VwZDRTN25vdVZUbzZGd0lsUVlHRWFxX3VyTmtjVWFscWszMFc5UE9BaE9iRkhHWmt2dnRrZ2dTZXZKNm5QRng1VlRfdFZyWEJKeXZKeTZnbUdBNVluSjdFRWlSbmMxeGNjU1dHRXZVU3ZlRGhnbEsyRFFVUQ?oc=5",
+        "sent": 0,
+        "ts": "2026-12-23T06:48:42+00:00",
+        "src": "Reuters",
+        "cat": "makro",
+        "fb": null
+      },
+      {
+        "title": "Vietnam Bank Lending Beats Goal; Central Bank Vows Stable Dong",
+        "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQcW1Pd05xMEFRQ1g1VTM5MlprOXJDdmw0N0JHTXZUZ2Z4dHdlRGpIUVA1bjI4bnI3N082NUdDNk85c01oelB1SmFDWF94aTdmMWlEQUptSmJZdXJkT1gtV1lCRkJEcjJYYkN6dEwzUWl4emp3bTFkNlpxRXltZEZ1YjlCWTJZa09SVTI4eURHUU9HLWp5WjZmT2lYUU9SSkJXUThleXJ0ZjdoQUVwWjRuY0V6bXFlOXFUbWZPY1NXU1poNHM?oc=5",
+        "sent": 0,
+        "ts": "2026-12-23T04:44:00+00:00",
         "src": "Bloomberg",
         "cat": "makro",
         "fb": null
       }
     ],
     "kemarin": [
-      {
-        "title": "She Bought $100,000 of Agnico Eagle Gold Stock in 2016 at Age 60. Now 70, the Shares Are Worth About $620,900 and Her Dividend Checks Are Five Times Bigger",
-        "link": "https://247wallst.com/personal-finance/2026/12/22/she-bought-100000-of-agnico-eagle-gold-stock-in-2016-at-age-60-now-70-the-shares-are-worth-about-620900-and-her-dividend-checks-are-five-times-bigger/?.tsrc=rss",
-        "sent": 0,
-        "ts": "2026-12-22T23:47:00+00:00",
-        "src": "Yahoo Finance",
-        "cat": "emas",
-        "fb": 0.03
-      },
       {
         "title": "Gold price breaks $3,635 support but holds key Fibonacci level",
         "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQampHaHpfUUgxM3hfQ1JaM2VCcW4yaEx3NlhSSHF4eHhPSW9lendCU0I3N25uN09KZlItMXM0XzZxdW1BRmJ0N2YwVVlFbVEzZ3ZsbUhPcnFEemhnSjZGRU9wTGVyUHBkUHJ3ZkJkeDRMNEJvQkU2Y0ZjeHJVZGx1UHRLelFuUlhkVEhxTUZMaHNVa3I1czRmby1ZVEpndw?oc=5",
@@ -260,33 +296,6 @@
         "src": "Kitco",
         "cat": "emas",
         "fb": -0.33
-      },
-      {
-        "title": "Getchell Gold Corp. Announces Grant of 4 Million PSUs To CEO Richard Buzbuzian Aligning CEO's incentives with shareholder interests",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/getchell-gold-corp-announces-grant-230000134.html?.tsrc=rss",
-        "sent": 1,
-        "ts": "2026-12-22T23:00:00+00:00",
-        "src": "Yahoo Finance",
-        "cat": "emas",
-        "fb": 0.79
-      },
-      {
-        "title": "Small Caps Watch: Small caps ease as Riversgold expands gold footprint and Krakatoa advances antimony project",
-        "link": "https://www.proactiveinvestors.com/companies/news/1104004/small-caps-watch-small-caps-ease-as-riversgold-expands-gold-footprint-and-krakatoa-advances-antimony-project-1104004.html?.tsrc=rss",
-        "sent": 1,
-        "ts": "2026-12-22T22:53:00+00:00",
-        "src": "Yahoo Finance",
-        "cat": "emas",
-        "fb": 0.92
-      },
-      {
-        "title": "Riversgold expands Kalgoorlie gold footprint 15-fold with Black Panther acquisition",
-        "link": "https://www.proactiveinvestors.com/companies/news/1104003/riversgold-expands-kalgoorlie-gold-footprint-15-fold-with-black-panther-acquisition-1104003.html?.tsrc=rss",
-        "sent": 1,
-        "ts": "2026-12-22T22:43:00+00:00",
-        "src": "Yahoo Finance",
-        "cat": "emas",
-        "fb": 0.8
       },
       {
         "title": "Gold Holds Loss as Rally in Crude Oil Revives Inflation Risks",
@@ -316,31 +325,49 @@
         "fb": null
       },
       {
-        "title": "Goldco Study: Gold Tops Americans' Inflation Picks, but 9 in 10 Don't Own Any",
-        "link": "https://finance.yahoo.com/markets/commodities/articles/goldco-study-gold-tops-americans-204000328.html?.tsrc=rss",
-        "sent": 0,
-        "ts": "2026-12-22T20:40:00+00:00",
-        "src": "Yahoo Finance",
-        "cat": "emas",
-        "fb": 0.08
-      },
-      {
-        "title": "Gold, Silver Rate Today Live Updates: Fed rate hike bets, rising crude oil prices and inflation concerns weigh down bullion",
-        "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2b72eca2ee497385102e121771128e&url=https%3a%2f%2ftimesofindia.indiatimes.com%2fbusiness%2findia-business%2fgold-silver-rate-today-live-updates-18k-22-carat-24k-gold-price-10g-silver-cost-per-kg-mcx-comex-etf-stock-precious-metal-gold-prediction-city-wise-cost-latest-gold-news%2fliveblog%2f136968193.cms&c=4525947404781759568&mkt=en-us",
+        "title": "Gold price falls",
+        "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ZaUFtZG9KdFlTMmhaSjZvZU5WdVlLdnV5NG51X181aFJTaGI4U3NWbUM3MWZPUGxUTDk3TzJXYVBSZ1J3azVNVm5pQ1h4RjgxUFAwVUtWa1dSRUNYTXRtb2pxV1dKeURCOGR6ZENR?oc=5",
         "sent": -1,
-        "ts": "2026-12-22T20:21:00+00:00",
-        "src": "",
+        "ts": "2026-12-22T18:00:00+00:00",
+        "src": "New Age BD",
         "cat": "emas",
-        "fb": -0.19
+        "fb": -0.16
       },
       {
-        "title": "BC-Gold-Silver",
-        "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-silver-200014951.html?.tsrc=rss",
-        "sent": 0,
-        "ts": "2026-12-22T20:00:14+00:00",
-        "src": "Yahoo Finance",
+        "title": "Gold Falls Over 15% in 2026: How Low-Cost and Funded Miners Hold Up",
+        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOczZDLWVxd2NNbXR0dlo5WlFtTkRCUmJfU0tyX2JPa181c0xXQWZmMUp4Wi1aOWg0dmkySTB3QmR2NHFWQ1haVHhXcWJTQktIMWs4Z19RNnVHLVBReFZ3U3Z5ZHBiRmpNUkVDNDY2X0hvYkxma242TGdVbERNbURmQjVKZ2hYS0NFOWxuVHQ3OGMwaTFkUmtpREZocHd4YnNGTkE?oc=5",
+        "sent": -1,
+        "ts": "2026-12-22T17:40:37+00:00",
+        "src": "Crux Investor",
         "cat": "emas",
-        "fb": 0.05
+        "fb": -0.18
+      },
+      {
+        "title": "Current price of gold as of December 22, 2026",
+        "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9DSTJWYndHaEtzbnlhYU8zT1NETXhhQjNTaVIxcmprSDhmckhjQmNPY0ttR2w4ZEp6NkMyT3RzNi1TYVY0dHFNQWlBbEFEZGNKYnVjT0JFSVIzbjZOTDdLaUgtTjNIMzlVNDdkay1R?oc=5",
+        "sent": 0,
+        "ts": "2026-12-22T16:39:00+00:00",
+        "src": "Fortune",
+        "cat": "emas",
+        "fb": -0.03
+      },
+      {
+        "title": "Canadian dollar hits 11-day high as Middle East attacks boost oil prices",
+        "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbGxZN0xkNHdKVGNjNlQ0cWE1MThsYXB2OUxrWm8tckZTVVRMUUZjRFF4Q2w1NmtxUlF0MGFMZFJwLXJpcmhZNTVhTk9oYkNpbmdPNEh4MDV5d0NCMnU2TVY0UDR1QkF2YllQaF8zNkt0WE9TWnNMbzlSX0JwMUU1WTBTTFZxNHRsbXV5YmtocS1PWTBvbmdKZGs0Q2FmY01xZENaN013VG1CRzViY2dmd25wYW83SEU?oc=5",
+        "sent": 0,
+        "ts": "2026-12-22T16:03:37+00:00",
+        "src": "Reuters",
+        "cat": "makro",
+        "fb": null
+      },
+      {
+        "title": "Gold Price Hits 4-Week Low, Rebounds on US Tech Sell-Off",
+        "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOV0JuTjFsSmJveDFmc1FhYU9lcmtXblBRRGJ3Y0dyZkktWV8yc1hnalJ1WE5UeUJzcjFKT0F4NzlEYk1xU2habTNUM0RMWEpQSjdMNko4cklQTkM5U1Y5MFh6Mks4Z0wxZFI5Wk00NW8tV0F4RWZ6NzVNaHdpd0RxamtnREpDdVZySlJV?oc=5",
+        "sent": -1,
+        "ts": "2026-12-22T15:40:46+00:00",
+        "src": "BullionVault",
+        "cat": "emas",
+        "fb": -0.79
       },
       {
         "title": "Egypt's poverty rate rises to 36.6% in first full survey results since 2020",
@@ -352,6 +379,24 @@
         "fb": null
       },
       {
+        "title": "Gold Prices Today: What Investors Need to Know About Gold\u2019s Latest Move",
+        "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNbVFfS2ROYVdTUFFIVEJIdUdDQWxZdUJBT28yczl0YktqVmF4d29FYU9qQnY5MHdXOHNhSEsxUXQ4V2NxY29Ia3lOQmZyLVVEYTg2aE9Ud2xkSjYzblNtZVY4YkpKaHpHTi16cVo2ck1ucHZqdG5kdjVUazRVRXY0RW9rTXJWdmUxaGFDc255SVRHb1lXYzkzcjgwOVItNE4yOFFSMjdfQVV6TWx1ZlV3N29WQS1tUQ?oc=5",
+        "sent": 0,
+        "ts": "2026-12-22T14:30:00+00:00",
+        "src": "24/7 Wall St.",
+        "cat": "emas",
+        "fb": 0.02
+      },
+      {
+        "title": "Gold breaks below $3,600, silver sheds 2.5% as Treasury yields climb, Fed rate hike bets persist \u2013 Kitco AM Report",
+        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNTTdrV2Rmd2ZROXhWQTVWQkZ5WUNmVmVidVRmVWpMY3J1UnNqWVNEcXBsSlBWRXZna20yaUg0VmpySzkzX2IzeGlmdkZoTjdsWlgwSkdIZ183TXFBejVPaXQxX1Z3UzVQRnkwcmRPTWdRb2htS3VKb3hwN01nbmt2MjBoMkRMVG1MMXlTZUJjZGVHQUNpSm03ZnZOOTlFRkRpSzE2QzFmTUk5dkpHZUIyb3FERDdjS29pblZrSg?oc=5",
+        "sent": -1,
+        "ts": "2026-12-22T13:51:07+00:00",
+        "src": "Kitco",
+        "cat": "emas",
+        "fb": -0.83
+      },
+      {
         "title": "Inflation, AI and debt will test central bankers' mettle in 2027",
         "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOUDBuZ3V1VFhpbERCSHFaSy1wZjU1b2V0QnFEVzVlUEJlSEtqS2p0Njk2S2JYTVNWMlNZRWFIT2R3U0RKd0JjVmwwMERfakhxdmFaMEFuUEJMMnpuNGZSLV9aWnRxc3dwWmJ6cGRySG0zTE1IcXRlYldIT2JBXzZsMEhYUFFueDNIVmRfM3ZaU05va1NSQm93QnBvVFd5UDYtVGluSWhiSHFfUXdU?oc=5",
         "sent": 0,
@@ -359,6 +404,15 @@
         "src": "Reuters",
         "cat": "makro",
         "fb": null
+      },
+      {
+        "title": "Gold hit a wall in 2026 \u2014 here's where strategists think it's headed next year",
+        "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOSzVuUFlFejJneGFHNE9obkxrVEpra1BHUG5PQlh2eHg4RU4yZ2N4cElZRnc5T21OUFFyQ3d0ZFVTaEVETjZFZWZjTkwtTjRQV0JYNXEzLXlhWHJhbmJVMlpZZEppQ3RDYkZsZVRadTg1THBtRHQ1WkxPTDdkcTNoODlmOU1Pd241c2ZnZGpweF91ZDFJQ0x4QklEOG51ZG1mS3hYOS1OenhTQ2hQb1ZIekpwai1lcTVObGJVNHhmMzBXeUVsT2R3ay0xY1VVb0NWOFRDcHctMEo?oc=5",
+        "sent": 0,
+        "ts": "2026-12-22T13:04:32+00:00",
+        "src": "Yahoo Finance",
+        "cat": "emas",
+        "fb": 0.03
       },
       {
         "title": "South African rand weakens ahead of US inflation data",
@@ -379,15 +433,6 @@
         "fb": null
       },
       {
-        "title": "Sweden's Riksbank eyes rate hike some time into 2027, minutes show",
-        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY0tmN21fRnFGVlFHZGFZZldnNUlUS2hCX2RGbzgyd2hucGl4NjQ3RHB5LUhUaXEwNjRRUHlKM01uZE5zNkVyV2g2RGRadWZFWEh6dkhrNDEyTDJUNnZBVkUtRzJmd1h0aTUxakpRRGdUWHJNcWl1dmR0LXZIdm5Zb1BHU2pwYjBmWjEyTEtfSDlYb0k5dnB4aVZWaExFTUsxVUhGT0k5Q21VNThuLUotLXE1WWxWYW5N?oc=5",
-        "sent": -1,
-        "ts": "2026-12-22T09:12:32+00:00",
-        "src": "Reuters",
-        "cat": "makro",
-        "fb": null
-      },
-      {
         "title": "ECB\u2019s Kazaks Says Some Rate Increase May Be Still Be Needed",
         "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQelRqdlZEdVFMU3g0Rm5WbWZzckhZQ1NfZ2NOaUkxa0k1ZVlnZkdhUy1Yc0J3LXlOQktYWWt2WHFtdHJWMlFrU0dEb3ltcHZ0cFJaaTgwTEJfbktJeG1PMk8xUktsOUFIRjFqTzlQTnBlS1Z2aWVXbWhoXzdMYWppbk43MzRjUmlVOEJxQUF0WUhMWXdIMWxuQnI2cXk1SzZlNDh1T0J0STQ?oc=5",
         "sent": 0,
@@ -397,7 +442,7 @@
         "fb": null
       },
       {
-        "title": "BOJ\u2019s Indicator of Inflation Trend Hits Highest Since 2023",
+        "title": "BOJ\u2019s Indicator of Inflation Trend Hits Highest in Three Years",
         "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWWx3WDJYdXQyVzgtSW52d1BjaFR4cDZ5WDlrWjdHQlo2enZjcGM3SkQtWGE1bnRMaTdyZ0RpejhHNl81TTE5VjgwdzU1OHFzOEY3OTE0S1ZxNFQ2NEp1NWJqNF83cnBOMlFNLTBUUGhXNFB2WDlEZHN4ZzlubE1Gd0FxWkJPTUR5Nk5EWVktRnMxTW01ZnBaUEt0a04yNHRpdlQ4NzhuWlQ3NUtmclNMWHhiMFBkdGVFbV96bDFR?oc=5",
         "sent": 0,
         "ts": "2026-12-22T07:31:00+00:00",
@@ -507,15 +552,6 @@
         "fb": -0.87
       },
       {
-        "title": "Bank of America resets 5 gold stocks with a clear 2027 message",
-        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxONUVGYkpNclRlX0tncjU2a3UzcHMwZXgwcV9MVVdiQ0ExWWpteWNhRmpZZ2tzU3JVLVg4eTNzTUNtV0loamdWR09Kd2lHTjRoUWJiT3h0X2kwY1JIbWtQMUxnV3NFU2ZHbFR1WFhodXN3QnFOaVVkOHhjRmVBTHUzSzVJYmxfelZtWUZKeFE5alQ2dDU3ODJpeFdUUFI?oc=5",
-        "sent": 0,
-        "ts": "2026-12-21T20:13:00+00:00",
-        "src": "Yahoo Finance",
-        "cat": "emas",
-        "fb": 0.04
-      },
-      {
         "title": "AI\u2019s $1 Trillion Debt Binge Will Force Rates to Rise Ever-Higher",
         "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOUnI3WTN0b0tsSHpjaGIwX2JQWDM5RkxlelZjVGhiSzUteng0Z09lUlhRRUJZYVZKR2xfM2J5MDJNcW1hbmxrR3p1TnZnVXZ4TUtpVVJoUlQ1OU1NLVFYT3Z0MEd2WElTc0cxQmRZTUVaWENzcWhYczJzOXJyaE11VmZmSjdGZnZyX2d4YWZWVTJWLWVZSGxoUVRaQXZkYzl3SmdHNllhSDFhc0ZMSlMyMXpwTmc?oc=5",
         "sent": 0,
@@ -568,64 +604,67 @@
         "src": "Fortune",
         "cat": "emas",
         "fb": -0.03
+      },
+      {
+        "title": "More than 30 gold miners killed by collapse in eastern Sudan",
+        "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNMENjUGlQdWo3RVpqLUF4Z0JLRDJMS0FsMFZ3TFlXRndnREF3YkZvVHFsYjBEelI3WEM0SUdoSklZSXJ2eTFPb2ZXdWRSMWtZSGx1ampHcUo1b3BuS0RCMXZ5LTIzOVl1NmJqMXFXLTQyT0M2X0RZbDVZZjRhYnJCTzFtRVhBaWhyNjFyQ0Y5RDFpWl9PMG9CWDRZTjQwTkd0dG1lU295THFpX2MyZFVGT1dqSllTeldCemFWUjA5NA?oc=5",
+        "sent": -1,
+        "ts": "2026-12-21T15:00:56+00:00",
+        "src": "Reuters",
+        "cat": "emas",
+        "fb": -0.91
       }
     ]
   },
   "levels": {
-    "pivot": 3600.21,
-    "r1": 3628.84,
-    "s1": 3566.34,
-    "r2": 3662.71,
-    "s2": 3537.71,
-    "atr_d1": 97.81
+    "pivot": 3601.33,
+    "r1": 3629.96,
+    "s1": 3567.46,
+    "r2": 3663.83,
+    "s2": 3538.83,
+    "atr_d1": 97.93
   },
   "ladder": [
     {
-      "price": 3626.07,
+      "price": 3627.19,
       "label": "High sesi New York",
       "tf": "Sesi",
       "kind": "R"
     },
     {
-      "price": 3614.47,
-      "label": "High sesi Asia",
-      "tf": "Sesi",
-      "kind": "R"
-    },
-    {
-      "price": 3608.47,
+      "price": 3617.4,
       "label": "High sesi London",
       "tf": "Sesi",
       "kind": "R"
     },
     {
-      "price": 3598.67,
+      "price": 3609.6,
       "label": "Swing high M30",
       "tf": "M30",
       "kind": "R"
     },
     {
-      "price": 3592.78,
-      "label": "Swing low M30",
-      "tf": "M30",
+      "price": 3595.8,
+      "label": "Low sesi London",
+      "tf": "Sesi",
       "kind": "S"
     },
     {
-      "price": 3584.67,
+      "price": 3585.69,
       "label": "Low sesi Asia",
       "tf": "Sesi",
       "kind": "S"
     },
     {
-      "price": 3571.57,
+      "price": 3572.69,
       "label": "Low sesi New York",
       "tf": "Sesi",
       "kind": "S"
     }
   ],
   "accuracy": {
-    "n": 23,
-    "hit_rate": 34.8,
+    "n": 24,
+    "hit_rate": 33.3,
     "news_finbert": {
       "n": 8,
       "hit_rate": 50.0
@@ -861,15 +900,25 @@
         "price": "3604.38",
         "score": "-35.9",
         "bias": "BEARISH",
-        "next_price": 3594.78,
-        "hit": 0,
+        "next_price": "3594.78",
+        "hit": "0",
         "realized": "SIDEWAYS"
       },
       {
         "ts": "2026-12-23T07:06+00:00",
         "session": "London",
-        "price": 3594.78,
-        "score": -38.0,
+        "price": "3594.78",
+        "score": "-38.0",
+        "bias": "BEARISH",
+        "next_price": 3601.49,
+        "hit": 0,
+        "realized": "SIDEWAYS"
+      },
+      {
+        "ts": "2026-12-23T13:06+00:00",
+        "session": "New York",
+        "price": 3601.49,
+        "score": -26.8,
         "bias": "BEARISH",
         "next_price": "",
         "hit": "",
