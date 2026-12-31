@@ -102,8 +102,6 @@ FEEDS = [
     (GN + "ethereum+OR+ether+when:7d", "crypto", None),
     (GN + "site:bloomberg.com+(bitcoin+OR+crypto+OR+Fed+OR+inflation)+when:7d", "macro", "Bloomberg"),
     (GN + "site:reuters.com+(bitcoin+OR+crypto+OR+Fed+OR+inflation)+when:7d", "macro", "Reuters"),
-    ("https://cointelegraph.com/rss", "crypto", "Cointelegraph"),
-    ("https://decrypt.co/feed", "crypto", "Decrypt"),
     ("https://www.coindesk.com/arc/outboundfeeds/rss/", "crypto", "CoinDesk"),
 ]
 # Rilis resmi langsung dari sumbernya: hanya bacaan, tidak masuk skor (pengaruhnya ke arah belum diuji).
