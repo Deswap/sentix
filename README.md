@@ -43,4 +43,4 @@ Bias BTC & ETH per sesi (7 hari seminggu) + peringkat sektor. Terpisah dari data
 Bobot: teknikal 30, arus ETF 20, Nasdaq 15, berita 15, funding 10, DXY 10 (masih dugaan, belum terbukti).
 Uji historis 2022-2026: teknikal + funding menebak arah setara lempar koin; kisaran 24 jam memuat ±80%.
 
-Jadwal: setelah workflow emas selesai, plus cron akhir pekan. Telegram: tiap sesi Asia dan saat bias berubah.
+Jadwal: setelah workflow emas selesai, plus cron akhir pekan. Telegram: tiap sesi (3x sehari, termasuk akhir pekan).
