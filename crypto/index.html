@@ -56,7 +56,7 @@ ul.news .mv{font-weight:600;white-space:nowrap}ul.news .new{font-weight:700;colo
 .dot{font-weight:800;text-align:center}
 .muted{color:var(--mut)}.note{font-size:14px;color:var(--mut);max-width:70ch}
 .stat{font-size:40px;font-weight:800;font-family:Archivo,sans-serif;line-height:1.1}
-table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.n{text-align:right;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:14px}th.n{text-align:right;white-space:nowrap}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.n{text-align:right;font-variant-numeric:tabular-nums}
 .sess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
 .sess div{border:2px solid var(--goldink);border-radius:10px;padding:8px 12px;font-size:14px}.sess div.on{background:var(--goldink);color:var(--gold)}
 .sess b{display:block;font-size:16px}
@@ -96,6 +96,12 @@ footer{border-top:1px solid var(--line)}
 .st{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
 .coins{padding:0 4px 16px;overflow-x:auto}.coins th.r,.coins td.r{text-align:right}.coins td{white-space:nowrap}
 .k{display:none}
+h3{font-family:Archivo,Inter,sans-serif;font-size:18px;margin:26px 0 8px}.fl{font-size:18px;font-weight:500;max-width:62ch;margin:0}
+.rt{border-collapse:separate;border-spacing:3px;table-layout:fixed;min-width:320px}.rt th,.rt td{border:0;padding:7px 4px;text-align:center;font-variant-numeric:tabular-nums}.rt th{font-size:12px;color:var(--mut);font-weight:600}
+.rt th:first-child{width:9.5em;text-align:left;font-size:14px;color:var(--ink)}.rt td{border-radius:5px;background:var(--card)}.rt tr>:last-child{font-weight:700}
+.rt .f-masuk,.rtk .f-masuk{background:light-dark(#bfe5d3,#1d5a42)}.rt .f-jual,.rtk .f-jual{background:light-dark(#f6dfa6,#5f4a14)}.rt .f-keluar,.rtk .f-keluar{background:light-dark(#f5c9c5,#6b2a26)}.rtk .f-{background:var(--card);border:1px solid var(--line)}
+.pat th:last-child,.pat td:last-child{border-left:2px solid var(--mut);padding-left:12px}.pat small{color:var(--mut)}.fol p{margin:0 0 8px}.fol ul{margin:0;padding-left:1.1em}.fol li{margin:4px 0}
+@media(max-width:600px){.pat{font-size:13px}.pat .n small{display:block}.pat th:last-child,.pat td:last-child{padding-left:6px}.rt th:first-child{width:7.6em;font-size:13px}.rt td{font-size:13px;padding:7px 1px}}
 @media(max-width:760px){.sh{display:none}.sec summary{grid-template-columns:repeat(3,minmax(0,1fr)) 1.2em;gap:6px 10px}.sec .sn{grid-column:1/3}.sec .sb{grid-column:3/5;text-align:right}
 .sec summary::after{grid-column:4;grid-row:2}.sec .r{text-align:left}.k{display:block;font-size:12px;color:var(--mut)}.coins{font-size:13px}}
 </style>
@@ -126,6 +132,19 @@ footer{border-top:1px solid var(--line)}
 <main>
 <section class="band"><div class="wrap">
   <h2>Uang sedang bergerak ke sektor mana</h2>
+  <div id="rot" hidden>
+    <p class="fl" id="flow"></p>
+    <h3>Jejak 5 minggu terakhir</h3>
+    <div class="scroll"><table class="rt" id="trail"></table></div>
+    <div class="rk rtk"><span><i class="f-masuk"></i>uang masuk</span><span><i class="f-jual"></i>ramai, tapi kalah dari BTC</span><span><i class="f-keluar"></i>uang keluar</span><span><i class="f-"></i>biasa saja</span></div>
+    <p class="note">Warna = arah aliran. Angka = selisih harga koin tengah di sektor itu dengan BTC selama 7 hari.</p>
+    <h3>Biasanya siapa yang ikut?</h3>
+    <div class="cols fol"><div id="folcoin"></div><div id="folsec"></div></div>
+    <h3>Pola A ke B: data lama dan forward test</h3>
+    <p class="note" id="patnote"></p>
+    <div class="scroll"><table class="pat" id="pat"></table></div>
+  </div>
+  <h3 id="h24" hidden>24 jam terakhir</h3>
   <p class="note" id="secsum"></p>
   <div class="tabs" id="stabs"></div>
   <div class="sh"><span>Sektor</span><span>Status</span><span class="r">Harga 24 jam</span><span class="r">vs BTC</span><span class="r">Volume 24 jam</span><span></span></div>
@@ -208,6 +227,7 @@ let D,coin,sort=get('sxc_sort')||'rotasi',tab=get('sxc_tab');
 function sectors(){
   const S=D.sectors;
   if(!S){$('secsum').textContent='Data sektor belum tersedia. Dicoba lagi di update berikutnya.';return}
+  const F=D.backtest?.rotation?.coins||{};
   const by={rotasi:(a,b)=>(a.state?ORD.indexOf(a.state):9)-(b.state?ORD.indexOf(b.state):9)||(b.vs_btc??-99)-(a.vs_btc??-99),
     volume:(a,b)=>b.volume-a.volume,naik:(a,b)=>(b.ratio??-1)-(a.ratio??-1)};
   if(!by[sort])sort='rotasi';
@@ -220,10 +240,32 @@ function sectors(){
 <span class="sb">${st?`<span class="st" style="color:${st[1]}">${st[0]}</span>`:'<span class="muted">acuan</span>'}</span>
 <span class="r" style="color:${cc(s.change_24h)}"><span class="k">Harga 24 jam</span>${pct(s.change_24h)}</span><span class="r" style="color:${cc(s.vs_btc)}"><span class="k">vs BTC</span>${pct(s.vs_btc)}</span>
 <span class="r"><span class="k">Volume</span>${usd(s.volume)}<br><small class="muted">${s.ratio==null?'–':n(s.ratio,1)+'x biasanya'}</small></span></summary>
-<div class="coins"><table><thead><tr><th>Koin</th><th class="r">Harga</th><th class="r">24 jam</th><th class="r">7 hari</th><th class="r">Volume</th><th class="r">vs biasanya</th></tr></thead><tbody>${s.coins.map(c=>`<tr><td><a style="color:inherit" href="https://www.coingecko.com/en/coins/${encodeURIComponent(c.id)}" target="_blank" rel="noopener"><b>${esc(c.symbol)}</b></a>${c.odd?' <small class="muted">volume tak wajar, tidak dihitung</small>':''}</td><td class="r">$${px(c.price)}</td><td class="r" style="color:${cc(c.change_24h)}">${pct(c.change_24h)}</td><td class="r" style="color:${cc(c.change_7d)}">${pct(c.change_7d)}</td><td class="r">${usd(c.volume)}</td><td class="r">${c.ratio==null?'–':n(c.ratio,1)+'x'}</td></tr>`).join('')}</tbody></table></div></details>`}).join('');
-  $('secnote').textContent=`Data sektor ${wib(S.updated)}. M = miliar, jt = juta dolar. Satu koin hanya masuk satu sektor. "Biasanya" = rata-rata 30 hari di Binance; status memakai volume sektor dibanding kondisi seluruh pasar. Stablecoin dan token bungkusan tidak dihitung. Uang masuk = naik, lebih kuat dari BTC, volume di atas biasanya. Naik tanpa tenaga = sama, tapi volumenya biasa. Status menjelaskan yang sedang terjadi, bukan ramalan.`;
+<div class="coins"><table><thead><tr><th>Koin</th><th class="r">Harga</th><th class="r">24 jam</th><th class="r">7 hari</th><th class="r">Volume</th><th class="r">vs biasanya</th><th class="r" title="Seberapa sering koin ini naik di hari uang masuk ke sektornya">Ikut naik</th></tr></thead><tbody>${s.coins.map(c=>`<tr><td><a style="color:inherit" href="https://www.coingecko.com/en/coins/${encodeURIComponent(c.id)}" target="_blank" rel="noopener"><b>${esc(c.symbol)}</b></a>${c.odd?' <small class="muted">volume tak wajar, tidak dihitung</small>':''}</td><td class="r">$${px(c.price)}</td><td class="r" style="color:${cc(c.change_24h)}">${pct(c.change_24h)}</td><td class="r" style="color:${cc(c.change_7d)}">${pct(c.change_7d)}</td><td class="r">${usd(c.volume)}</td><td class="r">${c.ratio==null?'–':n(c.ratio,1)+'x'}</td><td class="r">${F[c.symbol]?.[0]===s.name?F[c.symbol][1]+'%':'–'}</td></tr>`).join('')}</tbody></table></div></details>`}).join('');
+  $('secnote').textContent=`Data sektor ${wib(S.updated)}. M = miliar, jt = juta dolar. Satu koin hanya masuk satu sektor. "Biasanya" = rata-rata 30 hari di Binance; status memakai volume sektor dibanding kondisi seluruh pasar. Stablecoin dan token bungkusan tidak dihitung. Uang masuk = naik, lebih kuat dari BTC, volume di atas biasanya. Naik tanpa tenaga = sama, tapi volumenya biasa. Ikut naik = seberapa sering koin itu naik di hari uang masuk ke sektornya (2022–2026). Status menjelaskan yang sedang terjadi, bukan ramalan.`;
 }
 
+const tgl=d=>new Date(d+'T00:00Z').toLocaleDateString('id-ID',{timeZone:'UTC',day:'numeric',month:'short'});
+function rotasi(){
+  const S=D.sectors,W=S?.rotation?.weeks,T=D.backtest?.rotation;
+  $('rot').hidden=$('h24').hidden=!W?.length;if(!W?.length)return;
+  const now=W[W.length-1],N=Object.entries(now.sectors),by=(f,c)=>N.filter(([,v])=>f(v)).sort((a,b)=>c*(a[1].shift-b[1].shift)).slice(0,3);
+  const li=a=>a.map(([k,v])=>`<b>${esc(k)}</b> (${v.shift>0?'+':'−'}${n(Math.abs(v.shift),1)})`).join(', ');
+  const out=by(v=>v.shift<=-.3,1),inn=by(v=>v.shift>=.3,-1);
+  $('flow').innerHTML=out.length&&inn.length?`Dalam 7 hari terakhir, porsi volume bergeser dari ${li(out)} ke ${li(inn)}. <small class="muted">Angka dalam poin persen dari seluruh volume, dibanding 30 hari sebelumnya. Ini selisih bersih, bukan transfer langsung antar sektor.</small>`:'Dalam 7 hari terakhir, porsi volume antar sektor hampir tidak bergeser.';
+  const O=['masuk','jual',null,'keluar'],R=N.filter(([k])=>k!=='BTC & ETH').sort((a,b)=>O.indexOf(a[1].state)-O.indexOf(b[1].state)||b[1].vs_btc-a[1].vs_btc);
+  const TX={masuk:'uang masuk',jual:'ramai, kalah dari BTC',keluar:'uang keluar'};
+  $('trail').innerHTML=`<thead><tr><th>Sektor</th>${W.map((w,i)=>`<th>${i===W.length-1?'7 hari ini':'s/d '+tgl(w.to)}</th>`).join('')}</tr></thead><tbody>${R.map(([k])=>`<tr><th scope="row">${esc(k)}</th>${W.map(w=>{const v=w.sectors[k];return v?`<td class="f-${v.state||''}" title="${TX[v.state]||'biasa saja'}, volume ${n(v.rel,1)}x">${pct(v.vs_btc,Math.abs(v.vs_btc)<1?1:0)}</td>`:'<td>–</td>'}).join('')}</tr>`).join('')}</tbody>`;
+  if(!T){['folcoin','folsec','patnote','pat'].forEach(k=>$(k).innerHTML='');return}
+  const hot=S.list.filter(s=>s.state==='masuk').sort((a,b)=>b.vs_btc-a.vs_btc).map(s=>[s,s.coins.filter(c=>!c.odd&&T.coins[c.symbol]?.[0]===s.name).sort((a,b)=>T.coins[b.symbol][1]-T.coins[a.symbol][1]).slice(0,5)]);
+  $('folcoin').innerHTML=`<p><b>Koin di sektor yang sama: ikut naik di hari yang sama.</b> Rata-rata ${T.same[1]}% koin naik saat uang masuk ke sektornya, di hari biasa ${T.base[1]}%. Tiga hari setelahnya kelebihan itu hilang.</p>`
+    +(hot.length?`<ul>${hot.map(([s,c])=>`<li><b>${esc(s.name)}</b>${s.driver?` (ramai karena ${esc(s.driver)} saja)`:''}${c.length?': '+c.map(c=>`${esc(c.symbol)} ${T.coins[c.symbol][1]}% <small style="color:${cc(c.change_24h)}">(kini ${pct(c.change_24h)})</small>`).join(', '):': koinnya belum punya riwayat yang cukup'}</li>`).join('')}</ul><p class="note" style="margin-top:8px">Persen = seberapa sering koin itu naik di hari uang masuk ke sektornya. Riwayat koin lain ada di tabel, buka sektornya.</p>`:'<p class="note">Saat ini tidak ada sektor dengan uang masuk dalam 24 jam.</p>');
+  const c3=T.candidates,tot=Object.values(T.chance).reduce((a,b)=>a+b,0),CP=T.coin_pairs;
+  $('folsec').innerHTML=`<p><b>Sektor berikutnya: belum ada pola yang bisa dipercaya.</b> Dari ${T.pairs} pasangan sektor A ke B yang diuji di 1, 3 dan 7 hari, ${c3.length} terlihat konsisten. Kebetulan saja menghasilkan sekitar ${n(tot,0)}.</p><p><b>Koin X ke koin Y: juga belum ada.</b> ${CP.best} pasangan terbaik di 2022–2024 hanya benar ${CP.hit}% di 2025–2026, hari biasa ${CP.base}%.</p>`;
+  const FW=S.rotation.forward,few=20;
+  $('patnote').innerHTML=`Ini kandidat untuk diuji, <b>bukan sinyal</b>. Persen = seberapa sering sektor B mengalahkan rata-rata sektor setelah uang masuk ke A. Dalam kurung: angka di hari biasa. Kolom kiri dari data lama (${T.from.slice(0,4)}–${T.to.slice(0,4)}, ${T.coins_tested} koin termasuk yang sudah mati), kolom kanan hanya kejadian sejak ${tgl(FW?.from||'2027-01-01')} ${(FW?.from||'2027').slice(0,4)}. Hasil live baru ditampilkan sebagai persen setelah ${few} kejadian.`;
+  $('pat').innerHTML=`<thead><tr><th>Pola</th><th class="n">Data lama<br>2022–24</th><th class="n">Data lama<br>2025–26</th><th class="n">Forward<br>test</th></tr></thead><tbody>${c3.map(p=>{const f=FW?.pairs.find(x=>x.a===p.a&&x.b===p.b&&x.h===p.h);const on=now.sectors[p.a]?.state==='masuk';
+    return `<tr><td><b>${esc(p.a)} → ${esc(p.b)}</b><br><small>dalam ${p.h} hari${on?` · <b style="color:var(--bull)">uang sedang masuk ke ${esc(p.a)}</b>`:''}</small></td>${[0,1].map(i=>`<td class="n">${p.rate[i]}% <small>(${p.base[i]}%)</small></td>`).join('')}<td class="n">${!f?.n?'menunggu':f.n<few?`${f.hit} dari ${f.n}`:`${n(f.hit/f.n*100,0)}% <small>(${f.n})</small>`}</td></tr>`}).join('')}</tbody>`;
+}
 const ago=iso=>{const m=Math.max(0,(Date.now()-new Date(iso))/6e4);return m<60?`${Math.floor(m)} menit lalu`:m<2880?`${Math.floor(m/60)} jam lalu`:`${Math.floor(m/1440)} hari lalu`};
 function news(H){
   const TB=[['hari_ini','Hari ini'],['kemarin','Kemarin'],['minggu_ini','Minggu ini'],['resmi','Rilis resmi']];
@@ -289,7 +331,7 @@ const on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('bu
 on('coins',k=>{coin=k;put('sxc_coin',k);render()});
 on('stabs',k=>{sort=k;put('sxc_sort',k);sectors()});
 on('tabs',k=>{tab=k;put('sxc_tab',k);news(D.coins[coin].headlines)});
-fetch('data/latest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;coin=D.coins[get('sxc_coin')]?get('sxc_coin'):Object.keys(D.coins)[0];status();render();sectors()})
+fetch('data/latest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;coin=D.coins[get('sxc_coin')]?get('sxc_coin'):Object.keys(D.coins)[0];status();render();rotasi();sectors()})
  .catch(e=>{console.error(e);$('verdict').textContent='Data belum tersedia';$('sessName').textContent='Coba muat ulang sebentar lagi';$('stxt').textContent='Data gagal dimuat'});
 }
 </script>
