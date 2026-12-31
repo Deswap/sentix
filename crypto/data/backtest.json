@@ -10,7 +10,7 @@
    "hit_rate": 50.0,
    "hit_2025": 48.9,
    "avg_ret": 0.056,
-   "range_rate": 82.1,
+   "range_rate": 80.8,
    "range_n": 2103
   },
   "ETH": {
@@ -18,7 +18,7 @@
    "hit_rate": 47.6,
    "hit_2025": 47.2,
    "avg_ret": 0.035,
-   "range_rate": 80.4,
+   "range_rate": 79.6,
    "range_n": 2103
   }
  },

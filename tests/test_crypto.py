@@ -1,0 +1,62 @@
+"""Jalankan: python tests/test_crypto.py"""
+import os
+import sys
+from datetime import datetime, timezone
+
+import pandas as pd
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+import crypto as c  # noqa: E402
+import crypto_sectors as s  # noqa: E402
+
+T = lambda d, h, m=0: datetime(2026, 12, d, h, m, tzinfo=timezone.utc)
+
+
+def test_parse_flow():
+    assert [c.parse_flow(x) for x in ("(36.4)", "1,234.5", "0.0", "-", "nan", "")] == [-36.4, 1234.5, 0.0, None, None, None]
+
+
+def test_session_and_weekend():
+    assert c.next_session_start(T(30, 0, 5)) == T(30, 7) and c.next_session_start(T(30, 23)) == T(31, 0)
+    assert c.weights_for(T(26, 1))["etf"] == 10 and c.weights_for(T(28, 1))["etf"] == 20  # Sabtu vs Senin
+
+
+def test_combine_redistributes_missing():
+    f = {"technical": {"score": 1.0}, "etf": {"score": None}, "funding": {"score": -1.0}}
+    r = c.combine(f, c.WEIGHTS)
+    assert r["score"] == 50.0 and r["bias"] == "BULLISH" and r["coverage"] == "2/3 faktor"
+
+
+def test_settle():
+    ix = pd.date_range(T(29, 0), T(31, 0), freq="1h")
+    h1 = pd.DataFrame({"open": [100 + i for i in range(len(ix))]}, index=ix)
+    row = {"ts": T(30, 0, 7).isoformat(), "coin": "BTC", "price": "124", "bias": "BULLISH", "atr_d1": "8", "range_low": "110", "range_high": "130"}
+    late = {**row, "ts": T(30, 21).isoformat()}
+    c.settle([row, late], "BTC", h1, T(31, 0, 5))
+    assert row["next_price"] == 131 and row["hit"] == 1 and row["price_24h"] == 148 and row["in_range"] == 0
+    assert late["next_price"] == 148 and "price_24h" not in late  # 24 jamnya belum lewat
+
+
+def coin(i, sym, vol, cap, chg, name=None):
+    return {"id": i, "symbol": sym, "name": name or i, "current_price": 5.0, "total_volume": vol, "market_cap": cap,
+            "price_change_percentage_24h": chg, "price_change_percentage_7d_in_currency": 0}
+
+
+def test_sectors():
+    where = s.assign({"Meme": ["doge"], "AI": ["near", "tao"], "Layer 1 (altcoin)": ["near", "doge"]})
+    assert where["doge"] == "Meme" and where["near"] == "Layer 1 (altcoin)" and where["tao"] == "AI"
+    coins = [coin("doge", "doge", 4e8, 1e9, 6), coin("tao", "tao", 2e8, 1e9, -3), coin("near", "near", 1e8, 1e9, 1),
+             coin("bitcoin", "btc", 9e9, 1e12, 2), coin("fake", "fk", 9e9, 1e9, 50)]
+    where["fake"] = "AI"
+    out = {x["name"]: x for x in s.label(s.aggregate(coins, where, {"doge": (3e8, 1e8), "tao": (3e8, 1e8), "near": (1e8, 1e8)}), 2.0, 1.5)}
+    assert out["Meme"]["state"] == "masuk" and out["AI"]["state"] == "jual" and out["Layer 1 (altcoin)"]["state"] == "sepi"
+    assert out["AI"]["volume"] == 2e8  # volume tak wajar tidak dihitung
+    assert out[s.MAJORS]["state"] is None
+    assert not s.is_real(coin("x", "wsteth", 1e8, 1e9, 1, "Wrapped stETH"))
+
+
+if __name__ == "__main__":
+    for k, f in list(globals().items()):
+        if k.startswith("test_"):
+            f()
+            print("ok", k)
