@@ -22,7 +22,6 @@ from xml.etree import ElementTree as ET
 import pandas as pd
 import requests
 
-import crypto_calendar
 import crypto_sectors
 import update as xau  # indikator & level yang sama dengan versi emas
 from update import _get, _h, _id, clip, current_session, safe, strength_label
@@ -494,13 +493,10 @@ def main():
         print("[sektor] gagal:", type(e).__name__, str(e)[:200], file=sys.stderr)
         sectors = old.get("sectors")  # tampilkan data terakhir, lengkap dengan jamnya
         failed.append("Sektor")
-    events = crypto_calendar.upcoming(now)
-    if len(events) < 3:
-        failed.append("Kalender (isi jadwal tahun baru)")
     bt = os.path.join(DATA, "backtest.json")
     fng = safe("fng", fear_greed)
     out = {"generated_at": ts, "session": session, "weights": weights, "weekend": now.weekday() >= 5, "coins": coins,
-           "sectors": sectors, "events": events, "fear_greed": fng if "value" in fng else None,
+           "sectors": sectors, "fear_greed": fng if "value" in fng else None,
            "status": {"next_update": next_update(now), "failed": failed}}
     if os.path.exists(bt):
         with open(bt) as f:

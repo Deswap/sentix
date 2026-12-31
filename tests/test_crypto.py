@@ -7,7 +7,6 @@ import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import crypto as c  # noqa: E402
-import crypto_calendar as cal  # noqa: E402
 import crypto_sectors as s  # noqa: E402
 
 T = lambda d, h, m=0: datetime(2026, 12, d, h, m, tzinfo=timezone.utc)
@@ -77,14 +76,6 @@ def test_expected_move():
     assert [c.activity(d1, m, wed)["label"] for m in (0.03, 0.05)] == ["Tenang", "Ramai"]
     r = c.expected_range(100, 0.05, 0.8)
     assert (r["low"], r["high"], r["pct"]) == (96.0, 104.0, 4.0)
-
-
-def test_calendar():
-    ev = cal.upcoming(T(31, 0))
-    assert [e["name"] for e in ev[:3]] == ["NFP", "CPI", "FOMC"]
-    assert ev[0]["ts"] == "2027-01-08T13:30+00:00"  # 08.30 New York, musim dingin
-    assert cal.upcoming(datetime(2027, 7, 10, tzinfo=timezone.utc))[0]["ts"] == "2027-07-14T12:30+00:00"  # musim panas
-    assert cal.upcoming(datetime(2028, 1, 1, tzinfo=timezone.utc)) == []
 
 
 def coin(i, sym, vol, cap, chg, name=None):
