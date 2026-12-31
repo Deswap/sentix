@@ -1,0 +1,16 @@
+name: Uji berita (sementara)
+on: { push: { branches: [claude/project-thread-jzhfbs] } }
+permissions: { contents: read }
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: |
+          pip install -q pandas requests lxml
+          python tests/test_crypto.py
+          GITHUB_EVENT_NAME=workflow_dispatch python scripts/crypto.py
+          python -c "import json;d=json.load(open('crypto/data/latest.json'));print('HASIL',d['events'][:3],d['status'],d['coins']['BTC']['activity'],d['coins']['BTC']['headlines']['resmi'][0])"
