@@ -40,7 +40,7 @@ COINS = {
 WEIGHTS = {"technical": 30, "etf": 20, "nasdaq": 15, "news": 15, "funding": 10, "usd": 10}
 FNAME = {"technical": "Teknikal", "etf": "Arus ETF", "nasdaq": "Nasdaq", "news": "Berita", "funding": "Funding", "usd": "Dolar (DXY)"}
 TRADFI = ("etf", "nasdaq", "usd")  # pasar ini tutup akhir pekan, jadi bobotnya dipangkas separuh
-RANGE_K = 1.18  # pengali kisaran 24 jam, dikalibrasi agar memuat ~80% (scripts/crypto_backtest.py)
+RANGE_K = 1.14  # pengali kisaran 24 jam, dikalibrasi agar memuat ~80% (scripts/crypto_backtest.py)
 
 
 # ---------------------------------------------------------------- data
@@ -354,10 +354,10 @@ def telegram_text(out: dict, prev: dict) -> str:
         L += ["", f"{icon[c['bias']]} <b>{k} {_id(c['price'], 0)}</b> ({c['change_24h']:+.1f}% 24 jam)",
               f"{_h(c['strength'])}, skor {c['score']:+.0f}. {_h(c['summary'])}",
               f"<code>Kisaran wajar 24 jam: {_id(r['low'], 0)} – {_id(r['high'], 0)}</code>"]
-    up = sorted((s for s in (out.get("sectors") or {}).get("list", []) if s.get("ratio")), key=lambda s: -s["ratio"])[:3]
-    if up:
-        L += ["", "📦 <b>Volume sektor paling naik</b> (vs rata-rata 30 hari)"]
-        L += [f"{_h(s['name'])} {_id(s['ratio'], 1)}x, harga {s['change_24h']:+.1f}%" for s in up]
+    hot = sorted((s for s in (out.get("sectors") or {}).get("list", []) if s.get("state") == "masuk"), key=lambda s: -s["vs_btc"])[:3]
+    if hot:
+        L += ["", "📦 <b>Sektor dengan uang masuk</b>"]
+        L += [f"{_h(s['name'])}: {s['vs_btc']:+.1f}% vs BTC, volume {_id(s['ratio'], 1)}x biasanya" for s in hot]
     url = os.environ.get("SITE_URL")
     return "\n".join(L + [""] + ([f"🔗 <a href=\"{_h(url)}\">Lihat detail</a>"] if url else []) + ["<i>Bukan saran keuangan.</i>"])
 

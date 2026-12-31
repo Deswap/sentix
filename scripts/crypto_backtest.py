@@ -65,7 +65,7 @@ if __name__ == "__main__":
         ok = (s.ret > 0) == (s.bias == "BULLISH")
         test = d[d.t >= SPLIT]
         out["to"] = str(d.t.max().date())
-        out["coins"][c] = {"n": len(s), "hit_rate": round(ok.mean() * 100, 1), "hit_2025": round(ok[s.t >= SPLIT].mean() * 100, 1),
+        out["coins"][c] = {"n": len(s), "hit_rate": round(float(ok.mean()) * 100, 1), "hit_2025": round(ok[s.t >= SPLIT].mean() * 100, 1),
                            "avg_ret": round((s.ret * s.bias.map({"BULLISH": 1, "BEARISH": -1})).mean() * 100, 3),
                            "range_rate": round((test.z <= crypto.RANGE_K).mean() * 100, 1), "range_n": len(test)}
         print(c, out["coins"][c], "selalu bullish benar:", round((d.ret > 0).mean() * 100, 1))

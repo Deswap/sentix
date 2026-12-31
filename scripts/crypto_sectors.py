@@ -115,6 +115,29 @@ def binance_volumes(coins: list[dict]) -> dict[str, tuple[float, float]]:
         return dict(x for x in ex.map(one, coins) if x)
 
 
+STATES = ["masuk", "rapuh", "jual", "sepi"]  # urutan tampil
+
+
+def weighted(cs: list[dict], key: str) -> float | None:
+    """Rata-rata perubahan harga, dibobot kapitalisasi."""
+    cap = sum(c["mcap"] for c in cs)
+    return round(sum(c[key] * c["mcap"] for c in cs) / cap, 2) if cap else None
+
+
+def label(sectors: list[dict], btc_24h: float, market_ratio: float | None) -> list[dict]:
+    """Status sektor = kuat/lemah terhadap BTC x volume di atas/di bawah kebiasaannya (relatif ke seluruh pasar)."""
+    for s in sectors:
+        s["vs_btc"] = round(s["change_24h"] - btc_24h, 2) if s["change_24h"] is not None else None
+        # dibagi rasio pasar: di hari libur semua volume turun, yang dicari sektor yang porsinya membesar
+        s["rel_ratio"] = round(s["ratio"] / market_ratio, 2) if s["ratio"] and market_ratio else None
+        if s["name"] == MAJORS or s["vs_btc"] is None or s["rel_ratio"] is None:
+            s["state"] = None
+        else:
+            busy = s["rel_ratio"] >= 1.1
+            s["state"] = ("masuk" if busy else "rapuh") if s["vs_btc"] > 0 else ("jual" if busy else "sepi")
+    return sectors
+
+
 def aggregate(coins: list[dict], where: dict[str, str], bn: dict[str, tuple[float, float]]) -> list[dict]:
     groups: dict[str, list[dict]] = {}
     for c in coins:
@@ -125,6 +148,7 @@ def aggregate(coins: list[dict], where: dict[str, str], bn: dict[str, tuple[floa
         groups.setdefault(where[c["id"]], []).append({
             "id": c["id"], "symbol": c["symbol"].upper(), "name": c["name"], "price": c["current_price"], "volume": round(vol),
             "mcap": round(cap), "change_24h": round(c.get("price_change_percentage_24h") or 0, 2),
+            "change_7d": round(c.get("price_change_percentage_7d_in_currency") or 0, 2),
             "ratio": round(now_v / avg, 2) if avg else None,
             "odd": bool(cap and vol > 3 * cap),  # volume > 3x kapitalisasi: kemungkinan volume semu
             "_n": now_v, "_a": avg})
@@ -135,10 +159,10 @@ def aggregate(coins: list[dict], where: dict[str, str], bn: dict[str, tuple[floa
         tot = sum(c["volume"] for c in good)
         if not tot:
             continue
-        avg, cap = sum(c["_a"] for c in good), sum(c["mcap"] for c in good)
+        avg = sum(c["_a"] for c in good)
         out.append({
             "name": name, "volume": tot, "ratio": round(sum(c["_n"] for c in good) / avg, 2) if avg else None,
-            "change_24h": round(sum(c["change_24h"] * c["mcap"] for c in good) / cap, 2) if cap else None,
+            "change_24h": weighted(good, "change_24h"), "change_7d": weighted(good, "change_7d"),
             "up": sum(c["change_24h"] > 0 for c in good), "n": len(good),
             "top_share": round(good[0]["volume"] / tot * 100), "top": good[0]["symbol"],
             "ratio_cover": round(sum(c["volume"] for c in good if c["_a"]) / tot * 100),
@@ -159,4 +183,6 @@ def build(map_path: str, now: datetime) -> dict:
     if len(lst) < 5:
         raise RuntimeError("sektor terlalu sedikit")
     a = sum(v[1] for v in bn.values())
-    return {"updated": now.isoformat(timespec="minutes"), "market_ratio": round(sum(v[0] for v in bn.values()) / a, 2) if a else None, "list": lst}
+    ratio = round(sum(v[0] for v in bn.values()) / a, 2) if a else None
+    btc = next(c for c in coins if c["id"] == "bitcoin")["price_change_percentage_24h"] or 0
+    return {"updated": now.isoformat(timespec="minutes"), "market_ratio": ratio, "btc_24h": round(btc, 2), "list": label(lst, btc, ratio)}
