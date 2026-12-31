@@ -40,7 +40,9 @@ COINS = {
 WEIGHTS = {"technical": 30, "etf": 20, "nasdaq": 15, "news": 15, "funding": 10, "usd": 10}
 FNAME = {"technical": "Teknikal", "etf": "Arus ETF", "nasdaq": "Nasdaq", "news": "Berita", "funding": "Funding", "usd": "Dolar (DXY)"}
 TRADFI = ("etf", "nasdaq", "usd")  # pasar ini tutup akhir pekan, jadi bobotnya dipangkas separuh
-RANGE_K = 1.14  # pengali kisaran 24 jam, dikalibrasi agar memuat ~80% (scripts/crypto_backtest.py)
+RANGE_K = 0.80  # pengali kisaran 24 jam, dikalibrasi agar memuat ~80% (scripts/crypto_backtest.py)
+# Perkiraan jarak high-low 24 jam ke depan: regresi log dari data BTC+ETH Agu 2020 - Des 2024.
+MOVE = {"c": 0.263, 24: 0.256, 168: 0.427, 720: 0.259, "weekend_next": -0.470, "weekend_past": 0.206}
 
 
 # ---------------------------------------------------------------- data
@@ -220,12 +222,26 @@ def f_change(df: pd.DataFrame, name: str, full: float, sign: int) -> dict:
     return {"score": clip(sign * chg / full), "value": round(float(c.iloc[-1]), 2), "reason": f"{name} {c.iloc[-1]:,.2f} ({chg:+.2f}% / 5 hari)"}
 
 
-def expected_range(h1: pd.DataFrame, k: float = RANGE_K) -> dict:
-    """Kisaran harga wajar 24 jam ke depan dari volatilitas 7 hari & 30 hari terakhir."""
-    r = h1["close"].pct_change().dropna()
-    sd = math.sqrt((r.tail(168) ** 2).mean() * 0.5 + (r.tail(720) ** 2).mean() * 0.5) * math.sqrt(24)
-    p = float(h1["close"].iloc[-1])
-    return {"low": round(p * (1 - k * sd), 2), "high": round(p * (1 + k * sd), 2), "pct": round(k * sd * 100, 2)}
+def expected_move(h1: pd.DataFrame, now: datetime) -> float:
+    """Perkiraan jarak high-low 24 jam ke depan (fraksi harga) dari volatilitas 1, 7, 30 hari dan porsi akhir pekan."""
+    r2 = h1["close"][h1.index <= pd.Timestamp(now) - pd.Timedelta("1h")].pct_change().dropna() ** 2  # hanya candle tutup
+    if len(r2) < 720:
+        raise ValueError("candle 1 jam kurang dari 30 hari")
+    x = MOVE["c"] + sum(MOVE[n] * math.log(max(math.sqrt(r2.tail(n).mean() * 24), 1e-5)) for n in (24, 168, 720))
+    wk = lambda hours: sum((now + timedelta(hours=i)).weekday() >= 5 for i in hours) / 24
+    return math.exp(x + MOVE["weekend_next"] * wk(range(24)) + MOVE["weekend_past"] * wk(range(-24, 0)))
+
+
+def expected_range(price: float, move: float, k: float = RANGE_K) -> dict:
+    """Kisaran wajar harga 24 jam lagi."""
+    return {"low": round(price * (1 - k * move), 2), "high": round(price * (1 + k * move), 2), "pct": round(k * move * 100, 2)}
+
+
+def activity(d1: pd.DataFrame, move: float, now: datetime) -> dict:
+    """Perkiraan gerak dibanding jarak high-low 90 hari terakhir. Hanya soal besar gerak, bukan arah."""
+    d = d1[d1.index < pd.Timestamp(now).normalize()].tail(90)
+    pctl = float(((d["high"] - d["low"]) / d["open"] < move).mean() * 100)
+    return {"pct": round(move * 100, 2), "percentile": round(pctl), "label": "Tenang" if pctl < 33 else "Ramai" if pctl > 67 else "Normal"}
 
 
 def weights_for(now: datetime) -> dict:
@@ -318,6 +334,7 @@ def build_coin(coin: str, shared: dict, now: datetime, weights: dict) -> tuple[d
     price = float(h1["close"].iloc[-1])
     tech = xau.f_technical(d1, h1)
     atr = tech["levels"]["atr_d1"]
+    move = expected_move(h1, now)
     news = safe("news", f_news, shared["news"], coin, now)
     factors = {
         "technical": tech,
@@ -340,7 +357,7 @@ def build_coin(coin: str, shared: dict, now: datetime, weights: dict) -> tuple[d
     return {
         "coin": coin, "name": c["name"], "price": round(price, 2), "change_24h": round((price / float(h1["close"].iloc[-25]) - 1) * 100, 2),
         **res, "strength": strength_label(res["score"]), "summary": summary(c["name"], res["bias"], factors, weights),
-        "range_24h": expected_range(h1), "zones": zones, "ladder": ladder, "levels": tech["levels"],
+        "range_24h": expected_range(price, move), "activity": activity(d1, move, now), "zones": zones, "ladder": ladder, "levels": tech["levels"],
         "trends": xau.trend_matrix({"M30": m30, "H1": h1, "H4": h4, "D1": d1}),
         "factors": {k: {a: (round(b, 2) if a == "score" and b is not None else b) for a, b in f.items() if a not in strip} for k, f in factors.items()},
         "headlines": news.get("headlines", {}),
@@ -357,7 +374,8 @@ def telegram_text(out: dict, prev: dict) -> str:
         r = c["range_24h"]
         L += ["", f"{icon[c['bias']]} <b>{k} {_id(c['price'], 0)}</b> ({c['change_24h']:+.1f}% 24 jam)",
               f"{_h(c['strength'])}, skor {c['score']:+.0f}. {_h(c['summary'])}",
-              f"<code>Kisaran wajar 24 jam: {_id(r['low'], 0)} – {_id(r['high'], 0)}</code>"]
+              f"<code>Kisaran wajar 24 jam: {_id(r['low'], 0)} – {_id(r['high'], 0)}</code>",
+              f"Gerak 24 jam: <b>{_h(c['activity']['label'])}</b> (high-low sekitar {_id(c['activity']['pct'], 1)}%)"]
     hot = sorted((s for s in (out.get("sectors") or {}).get("list", []) if s.get("state") == "masuk"), key=lambda s: -s["vs_btc"])[:3]
     if hot:
         L += ["", "📦 <b>Sektor dengan uang masuk</b>"]
