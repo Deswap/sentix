@@ -52,6 +52,7 @@ h2{font-size:24px;margin:0 0 14px}
 .tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 ul.news{list-style:none;padding:0;margin:0}ul.news li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
 ul.news a{color:var(--ink)}ul.news small{color:var(--mut)}
+ul.news .mv{font-weight:600;white-space:nowrap}ul.news .new{font-weight:700;color:var(--bull)}
 .dot{font-weight:800;text-align:center}
 .muted{color:var(--mut)}.note{font-size:14px;color:var(--mut);max-width:70ch}
 .stat{font-size:40px;font-weight:800;font-family:Archivo,sans-serif;line-height:1.1}
@@ -146,6 +147,7 @@ footer{border-top:1px solid var(--line)}
   <div>
     <h2>Headline <span class="cn"></span></h2>
     <div class="tabs" id="tabs"></div>
+    <p class="note" id="newsnote"></p>
     <ul class="news" id="news"></ul>
   </div>
 </div></section>
@@ -165,7 +167,7 @@ footer{border-top:1px solid var(--line)}
 </main>
 
 <footer class="band"><div class="wrap note">
-  Bukan saran keuangan. Alat baca konteks pasar, bukan sinyal entry. Sumber: Binance (harga, volume), CoinGecko (sektor), Farside Investors (arus ETF), OKX (funding), Yahoo Finance (Nasdaq, DXY), Alternative.me (Fear &amp; Greed, tidak masuk skor), Google News, Cointelegraph, Decrypt, CoinDesk. Faktor yang gagal ditandai “n/a” dan bobotnya dibagi ke faktor lain.
+  Bukan saran keuangan. Alat baca konteks pasar, bukan sinyal entry. Sumber: Binance (harga, volume), CoinGecko (sektor), Farside Investors (arus ETF), OKX (funding), Yahoo Finance (Nasdaq, DXY), Alternative.me (Fear &amp; Greed, tidak masuk skor), Google News, Cointelegraph, Decrypt, CoinDesk, The Fed, SEC. Faktor yang gagal ditandai “n/a” dan bobotnya dibagi ke faktor lain.
 </div></footer>
 
 <script>
@@ -204,11 +206,13 @@ function sectors(){
   $('secnote').textContent=`Data sektor ${wib(S.updated)}. M = miliar, jt = juta dolar. Satu koin hanya masuk satu sektor. "Biasanya" = rata-rata 30 hari di Binance; status memakai volume sektor dibanding kondisi seluruh pasar. Stablecoin dan token bungkusan tidak dihitung. Uang masuk = naik, lebih kuat dari BTC, volume di atas biasanya. Naik tanpa tenaga = sama, tapi volumenya biasa. Status menjelaskan yang sedang terjadi, bukan ramalan.`;
 }
 
+const ago=iso=>{const m=Math.max(0,(Date.now()-new Date(iso))/6e4);return m<60?`${Math.floor(m)} menit lalu`:m<2880?`${Math.floor(m/60)} jam lalu`:`${Math.floor(m/1440)} hari lalu`};
 function news(H){
-  const TB=[['hari_ini','Hari ini'],['kemarin','Kemarin'],['minggu_ini','Minggu ini']];
+  const TB=[['hari_ini','Hari ini'],['kemarin','Kemarin'],['minggu_ini','Minggu ini'],['resmi','Rilis resmi']];
   let cur=TB.some(t=>t[0]===tab)?tab:(TB.find(t=>(H[t[0]]||[]).length)||TB[0])[0];
   $('tabs').innerHTML=TB.map(([k,l])=>`<button data-k="${k}" aria-selected="${k===cur}">${l}</button>`).join('');
-  $('news').innerHTML=(H[cur]||[]).map(h=>`<li><span class="dot" style="color:${cc(h.sent)}">${h.sent>0?'▲':h.sent<0?'▼':'•'}</span><span><a href="${/^https:/.test(h.link)?esc(h.link):'#'}" target="_blank" rel="noopener">${esc(h.title)}</a><br><small><b>${esc(h.src)}</b> · ${h.cat==='makro'?'makro · ':''}${esc(wib(h.ts))}</small></span></li>`).join('')||'<li><span></span><span class="muted">Belum ada headline untuk periode ini.</span></li>';
+  $('newsnote').textContent=(cur==='resmi'?'Langsung dari The Fed dan SEC, 30 hari terakhir. Hanya bacaan, tidak masuk skor. ':'')+`Persentase = gerak ${coin} sejak berita terbit sampai update ${wib(D.generated_at)}. Belum tentu karena berita itu.`;
+  $('news').innerHTML=(H[cur]||[]).map(h=>`<li><span class="dot" style="color:${cc(h.sent)}">${h.sent>0?'▲':h.sent<0?'▼':'•'}</span><span><a href="${/^https:/.test(h.link)?esc(h.link):'#'}" target="_blank" rel="noopener">${esc(h.title)}</a><br><small><b>${esc(h.src)}</b> · ${h.cat==='makro'?'makro · ':''}${Date.now()-new Date(h.ts)<72e5?'<span class="new">Baru</span> · ':''}<span title="${esc(wib(h.ts))}">${esc(ago(h.ts))}</span>${h.move==null?'':` · <span class="mv" style="color:${cc(h.move)}">${esc(coin)} ${pct(h.move)}</span>`}</small></span></li>`).join('')||'<li><span></span><span class="muted">Belum ada headline untuk periode ini.</span></li>';
 }
 
 function render(){

@@ -37,6 +37,32 @@ def test_settle():
     assert late["next_price"] == 148 and "price_24h" not in late  # 24 jamnya belum lewat
 
 
+def test_with_moves():
+    ix = pd.date_range(T(30, 0), T(30, 2), freq="30min")
+    k = pd.DataFrame({"open": [100, 200, 300, 400, 500], "close": [200, 300, 400, 500, 550]}, index=ix)
+    ts = lambda t: {"ts": t.isoformat()}
+    out = c.with_moves([ts(T(30, 0, 45)), ts(T(30, 2, 10)), ts(T(29, 0))], k)
+    assert [x["move"] for x in out] == [175.0, 10.0, None]  # candle 00:30, candle berjalan, sebelum data
+
+
+def test_official():
+    item = lambda t, d, l="https://x.gov/a": f"<item><title>{t}</title><link>{l}</link><pubDate>{d}</pubDate></item>"
+    xml = "<rss><channel>" + item("SEC sues crypto firm", "Wed, 30 Dec 2026 10:00:00 -0500") + item("SEC names director", "Wed, 30 Dec 2026 10:00:00 -0500") \
+        + item("Old bitcoin case", "Mon, 05 Oct 2026 10:00:00 -0400") + "</channel></rss>"
+
+    class R:
+        content = xml.encode()
+        raise_for_status = staticmethod(lambda: None)
+
+    real, c.requests.get = c.requests.get, lambda url, **k: R
+    feeds, c.OFFICIAL = c.OFFICIAL, [f for f in c.OFFICIAL if f[1] == "SEC"]
+    try:
+        out = c.fetch_official(T(31, 0))
+    finally:
+        c.requests.get, c.OFFICIAL = real, feeds
+    assert [(x["title"], x["ts"]) for x in out] == [("SEC sues crypto firm", "2026-12-30T15:00:00+00:00")]
+
+
 def coin(i, sym, vol, cap, chg, name=None):
     return {"id": i, "symbol": sym, "name": name or i, "current_price": 5.0, "total_volume": vol, "market_cap": cap,
             "price_change_percentage_24h": chg, "price_change_percentage_7d_in_currency": 0}
