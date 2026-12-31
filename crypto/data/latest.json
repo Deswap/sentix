@@ -1,0 +1,4221 @@
+{
+ "generated_at": "2026-12-31T14:44+00:00",
+ "session": "New York",
+ "weights": {
+  "technical": 30,
+  "etf": 20,
+  "nasdaq": 15,
+  "news": 15,
+  "funding": 10,
+  "usd": 10
+ },
+ "weekend": false,
+ "coins": {
+  "BTC": {
+   "coin": "BTC",
+   "name": "Bitcoin",
+   "price": 50941.95,
+   "change_24h": 3.71,
+   "score": -10.2,
+   "bias": "SIDEWAYS",
+   "coverage": "6/6 faktor",
+   "agreement": "Campur",
+   "strength": "Netral",
+   "summary": "Belum ada arah dominan. Arus ETF mendorong naik. Dolar (DXY), Teknikal dan Nasdaq menekan turun.",
+   "range_24h": {
+    "low": 48948.2,
+    "high": 52935.7,
+    "pct": 3.91
+   },
+   "zones": {
+    "support": {
+     "type": "Support",
+     "low": 50690.32,
+     "high": 50911.32,
+     "source": "Swing low M30",
+     "strength": "Kuat (bekas resisten)",
+     "flipped": true,
+     "touches": 12,
+     "dist_pct": 0.06
+    },
+    "resistance": {
+     "type": "Resisten",
+     "low": 51185.46,
+     "high": 51411.39,
+     "source": "High sesi New York (berjalan)",
+     "strength": "Kuat (bekas support)",
+     "flipped": true,
+     "touches": 8,
+     "dist_pct": 0.48
+    }
+   },
+   "ladder": [
+    {
+     "price": 51691.63,
+     "label": "High sesi Asia",
+     "tf": "Sesi",
+     "kind": "R"
+    },
+    {
+     "price": 51362.29,
+     "label": "High sesi London",
+     "tf": "Sesi",
+     "kind": "R"
+    },
+    {
+     "price": 51234.56,
+     "label": "High sesi New York (berjalan)",
+     "tf": "Sesi",
+     "kind": "R"
+    },
+    {
+     "price": 50862.22,
+     "label": "Swing low M30",
+     "tf": "M30",
+     "kind": "S"
+    },
+    {
+     "price": 50739.42,
+     "label": "Low sesi New York (berjalan)",
+     "tf": "Sesi",
+     "kind": "S"
+    },
+    {
+     "price": 49952.13,
+     "label": "Low sesi Asia",
+     "tf": "Sesi",
+     "kind": "S"
+    },
+    {
+     "price": 49258.09,
+     "label": "Swing low H1",
+     "tf": "H1",
+     "kind": "S"
+    }
+   ],
+   "levels": {
+    "pivot": 49284.43,
+    "r1": 50865.55,
+    "s1": 48418.85,
+    "r2": 51731.13,
+    "s2": 46837.73,
+    "atr_d1": 2454.9
+   },
+   "trends": [
+    {
+     "tf": "M30",
+     "dir": "Naik",
+     "structure": "LH-LL",
+     "rsi": 54.0,
+     "ema20": 50872.46,
+     "ema50": 50321.84
+    },
+    {
+     "tf": "H1",
+     "dir": "Naik",
+     "structure": "Campuran",
+     "rsi": 63.0,
+     "ema20": 50534.74,
+     "ema50": 49743.37
+    },
+    {
+     "tf": "H4",
+     "dir": "Naik",
+     "structure": "HH-HL",
+     "rsi": 65.0,
+     "ema20": 49506.93,
+     "ema50": 48795.36
+    },
+    {
+     "tf": "D1",
+     "dir": "Datar",
+     "structure": "Campuran",
+     "rsi": 53.0,
+     "ema20": 49057.67,
+     "ema50": 54407.49
+    }
+   ],
+   "factors": {
+    "technical": {
+     "score": -0.2,
+     "reason": "RSI 63. D1 trend (EMA50 vs EMA200): -; Harga vs EMA50 D1: -; H1 EMA20 vs EMA50: +; RSI14 H1: +; MACD hist H1: -; Struktur H1 (HH/HL vs LH/LL): 0",
+     "detail": {
+      "price": 50941.95,
+      "ema50_d1": 54407.49,
+      "ema200_d1": 67123.89,
+      "rsi_h1": 63.3
+     }
+    },
+    "etf": {
+     "score": 0.49,
+     "value": 489.8,
+     "flows": [
+      [
+       "2026-12-16",
+       -281.6
+      ],
+      [
+       "2026-12-17",
+       -89.4
+      ],
+      [
+       "2026-12-18",
+       12.6
+      ],
+      [
+       "2026-12-21",
+       -216.6
+      ],
+      [
+       "2026-12-22",
+       -77.3
+      ],
+      [
+       "2026-12-23",
+       19.8
+      ],
+      [
+       "2026-12-24",
+       281.7
+      ],
+      [
+       "2026-12-28",
+       147.8
+      ],
+      [
+       "2026-12-29",
+       -12.7
+      ],
+      [
+       "2026-12-30",
+       53.2
+      ]
+     ],
+     "reason": "Arus bersih 5 hari bursa $+490 juta, terakhir 2026-12-30: $+53 juta"
+    },
+    "nasdaq": {
+     "score": -0.39,
+     "value": 27700.75,
+     "reason": "Nasdaq futures 27,700.75 (-1.57% / 5 hari)"
+    },
+    "news": {
+     "score": -0.18,
+     "reason": "194 headline. Sentimen hari ini +0.02, kemarin -0.16, minggu ini -0.27"
+    },
+    "funding": {
+     "score": 0.21,
+     "value": 0.0037,
+     "reason": "Rata-rata 3 hari +0.0037% per 8 jam (normal)"
+    },
+    "usd": {
+     "score": -0.74,
+     "value": 107.16,
+     "reason": "DXY 107.16 (+0.74% / 5 hari)"
+    }
+   },
+   "headlines": {
+    "hari_ini": [
+     {
+      "title": "Forget AI and Quantum Encryption Fears. This Crypto Investor Thinks Bitcoin Is Going to $150K.",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQeWZFN2ZpMXdMQWVmNUNYdk5SUUxER1IzQUxFc3c3N2p6bTRMckRrenNXUnZuZHZ4NjhVczg4a25WeHduUFAtajI3MFVNdXJuWUVPZXF4Sk1QOU1vYUs0OV96VnZXX0RISmdDaDVQQnFrckhhRkdhSEoxTGx0ZTFPaHE3bFp2SXFFcGwwT3VBQU5IeS04OHRydm0tQUg3a2ZVLV9tOE5EX2dWdnhteGU2alZtZ2IwU3h1NmY0R0JsVDRCWEF0czBiNVl1SU5Gd2M?oc=5",
+      "sent": -1,
+      "ts": "2026-12-31T14:15:02+00:00",
+      "src": "The Motley Fool",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin Reclaims $50,000 on Signs of Consensus on New Security",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ3JVbXpEc1RiNEdRTEFNbngwMEJoaVlpb01qVDI2NGpvLW9lM1hac3dldEZZZ204SDBYajROYVFXSm8tQnVqamdUbGhaN2hMYzEtWjJvNUtaRWVhQmJxMHNTVTIwME1WLVhNaGs2NmkwbDFibE9YbGR5cEdkTktULUU5aTBHWDlXZklJX3JOc25HZ3ZZRHF3VGJDSk04RGtfNExHU2hDMTFtbWxHMGplRERB?oc=5",
+      "sent": 1,
+      "ts": "2026-12-31T12:34:12+00:00",
+      "src": "Bloomberg",
+      "cat": "crypto"
+     },
+     {
+      "title": "Quantum of solace? Bitcoin\u2019s year-end rally bursts through $50,000 on cryptography hopes",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOOEtWTm5oNlExbHFjNDNEdGV4T0EySVNYYnhoMVFBUjZmZ21BZVppRVhlR1EzLXBkeUl3RExEU2pPSnJLeGpuZWhRU1hZMlhmMUZEVjNjUzVxQ29XemtmamdIaU5EUWJQb0REeXpGX0xkMHF3ZERZblV5NU5KSk5Bc2wtd282UDBIdHBLT2VCejRjUjlqUzBmQWsyMVIwejlkQmgxeVhVeVpOQkdmX0hrNURTdkpDd2h4RE1mVlJHWEhkQzFhbU5F?oc=5",
+      "sent": 1,
+      "ts": "2026-12-31T11:28:00+00:00",
+      "src": "MarketWatch",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin Stages Year-End Rally on Quantum Consensus Hopes",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQeUtERE1yV3ZvWE42Q2tHeml6NWNfbVFxSjJOWXBQb1RkU21QVTdKcnMycE9UeThTMm9SVHBPeG9ULVNDVkNuVWVWbThoMDV1Nk53S2V5cGk3OG9NbjZvNGR0eEE1WmMyeGZ2amxwTnAzTUR2MWJmbEtvU3dGY04yVjhwUDhFQlFDeGdhWHNrcktBRkdBY3dVbXNJVkZOLTJYM0xSRW16bw?oc=5",
+      "sent": 1,
+      "ts": "2026-12-31T11:26:00+00:00",
+      "src": "WSJ",
+      "cat": "crypto"
+     },
+     {
+      "title": "Better Buy in 2027: XRP, Solana, or Bitcoin?",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE91bDhUYWFyUW5QUkhTZC1ucDRxYmJZbkxiSExGeEllN0xJeFRJeFFQYzY3cC1GR01QWmJ6UUg3cmR5MlE4YW5kNHN3V0huS3NuaVlWcF9HQnF3WUNvZmpEeDNCOU5TSE9lbHBQbXkyWW9vb04xRkJfeA?oc=5",
+      "sent": 0,
+      "ts": "2026-12-31T11:22:00+00:00",
+      "src": "Nasdaq",
+      "cat": "crypto"
+     },
+     {
+      "title": "Warren Buffett Called Bitcoin \u201cRat Poison Squared.\u201d After Its 44% Plunge in 2026, History Says He Was Right About 1 Thing",
+      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNbGdMTFlSM21FUTZ2ZDdzejBvMEFaYUE3cE9ZWWpKWFVCang5LW41X0t1Q3dJQWJwVkVlX0Noa0VFUlp6ajJsQ0YtMTJjRnladTZkd0JRa3R3NmpBaW1ibFUtSHFIcTBIaTJ1cG13UEsyUUxtRzhLM2J1RmtMcUROa2hoRXVsZW9Ib0NncmtOMWdYSG9pa2hYQ202RS1PRlJZTHZTMkQ1cV9majltLS1JMjdwdWFWVDVTQVJzSHVCYVFGY0VXZ0owSGN2U3R0blVPUVhZNUhLcE15Wkp2Mk9xaVlPWmNHcXhIV2M4U2ZEUnQ?oc=5",
+      "sent": -1,
+      "ts": "2026-12-31T11:13:01+00:00",
+      "src": "The Motley Fool",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin Jumps Above $50,000 to End Awful Year. Cryptos\u2019 Existential Threat Is Easing.",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZVA1Y1ZUNnZEeUNFckk3WEJfaW9kXzkwS1o4SG1LZlJ0NHRCVHg3T0x4RVNEbllZWG1fdVN4NE1fQjBoNmhkYk5UdnJoWUl5QTlMY092U1R4U0pOWkV4eFhIM05RcVp2S3VhQzZUeDV5clRoeTN3dTdyZXdTSWZUYXhB?oc=5",
+      "sent": 1,
+      "ts": "2026-12-31T11:06:00+00:00",
+      "src": "Barron's",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin Just Recovered Above $50,000. Here\u2019s Why",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFB1aldRMlAxOVlnNld1SldzdTBIX0duMnlLODlBWXMwelU2LVI4T2ZiVUlMdUZpUFBJSjRkLXRuTTJ5MXkydGtFX3FvbE9ZSG5CZGJncXZMSDFxTExWS3BmYWdiQ0Z6eXJndVkweE9hdFZNdw?oc=5",
+      "sent": 1,
+      "ts": "2026-12-31T10:59:45+00:00",
+      "src": "BeInCrypto",
+      "cat": "crypto"
+     },
+     {
+      "title": "Where are Bitcoin, Ethereum and Ripple heading?",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNQi1keVFWeDdJMGpHM01vNi1PNk52Rl82QnVNWTdLbUdYQXdwWGxhLWtKYS1memRkN0ZQdjMteVgyemJjaktxZWNYQXU4VWFkYnlHMnFLZDk0OVY3c0Zwc05qNzVqVmFqaGJJdkdYRG9YY09rVXdPXy1KRFNXU1NLc0pyRDRXUmVINWNnYlVVZ0d2WmxxelhMVU9tTnc2aFhaaUNYZlhxOHUtMEg5UHNvdE5YZFVGbldtOERmMDh0aFFQY29lY1E?oc=5",
+      "sent": 0,
+      "ts": "2026-12-31T10:53:29+00:00",
+      "src": "FXStreet",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin Has Flunked Every Test",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPY1VVdEtDNDlkS1ZfSmtSamVhQ1RwemRGODAxbDlWSmVzQXdPODhBZzJ5N3RzeXhla2FiaFNhVl9yYmR2N3JFbllYMkxNMUg2YXBfM2wxQmNYTjhSbDRPTWltTGVubWJVaXFqUzc0bnNkODBuanJyVE5uRmFNUjhtYS1iT1I?oc=5",
+      "sent": -1,
+      "ts": "2026-12-31T10:30:00+00:00",
+      "src": "WSJ",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin active addresses fall 11% in a week to lowest since 2019",
+      "link": "https://cointelegraph.com/markets/bitcoin-active-addresses-fall-2019-levels-return?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "sent": -1,
+      "ts": "2026-12-31T10:25:50+00:00",
+      "src": "Cointelegraph",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
+      "link": "https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "sent": 1,
+      "ts": "2026-12-31T08:38:29+00:00",
+      "src": "Cointelegraph",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin rises 7% to lead year-end market performance; Ethereum posts largest weekly gain since May 2024",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSThPWDdSdEZUcGpGTmtTck9hQ2dOdFNyR3RiYVdxV1V1b01HX1VaVHJDTFNjNzFXSmdCZkVudVhrRVRrdUh0OGc2ZFJqOHJIZ25lcVdkRDJHOThOdFdiRGUzcWRDcGNaUml5bTZNM2hVMTg3Uk5oQ1AzWkVuR0dhMGJTUnRBMVM5Y0JyWUlaN0dUaGdrbUM5NVlUMGFWN3ZDblhrSG03Zw?oc=5",
+      "sent": 1,
+      "ts": "2026-12-31T08:26:12+00:00",
+      "src": "Moomoo",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin jumps above $51,000, and ZEC and DASH steal the show",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYjczMkxDZnNkVUlfdGVsMF8zUFpqb3hyMGN6UFJHTjA4X0ZVMW91QXhhSl9sZnB4LXh4NFRCRFdGOHY4YVluZzV2RkRWMlQxNllQVVFuRk1Rd2lRYW15dHl4cjdqeEVEV052bEs0RVQtcFhqaHhudHpNdmpvYUtWWi1VUjJzUXBRZnhYc1gxQWV2VnRjTWFsdl9PeGxEcDB3TDV3R3JyLWI?oc=5",
+      "sent": 1,
+      "ts": "2026-12-31T08:12:41+00:00",
+      "src": "CoinDesk",
+      "cat": "crypto"
+     },
+     {
+      "title": "Cambodia arrests North Korean man for allegedly laundering $1.2B in bitcoin",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPUHg4WXZpWTRoVVhodk81dGdkZm8xU2xUeVNTeTRjVm1LUTkxa1J3MEVXVUQ4RXVVRC1DbjdzOXoyLU0zVmlSd09PeTNPOVowdGVqWUpoOEhBRjU5T2d1S0Jaa1dMT2t3ZklCcDJFcUVra0FfMjZJWmhhUmF5VkthQ2NtNGpmSksyOEVRZG9paGFjOTBBUlA1UlZBWVZjUnFFYndHOHFjdHo3QQ?oc=5",
+      "sent": -1,
+      "ts": "2026-12-31T07:31:41+00:00",
+      "src": "NK News",
+      "cat": "crypto"
+     }
+    ],
+    "kemarin": [
+     {
+      "title": "Bitcoin Is Almost 18. It\u2019s Having a Midlife Crisis.",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQY05oRWdsMmV0c2k2aWIzN0RfRlFBamxiMEpPallmdGR2bVlQTU9mOGtWX1RNclNXdzdaOFJ6MjFaTUJNMl9HMUFBd09SMXR3czgwMjFlTHE3ODRLNkNReDROMW5uTmVCdFdmZHlZTVl6Q3hQMWJEOGtocy1ISkh3RFBYSDdkeEZhRWc?oc=5",
+      "sent": -1,
+      "ts": "2026-12-30T22:56:00+00:00",
+      "src": "WSJ",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin Price Roars Toward $50,000 in Sudden Late-Day Rally",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE54TldJNDM2SGY5Y3dlX0tSeU1yVWhrOFlaZ3J4a2JKdUl5NTUxVDdSdVNlZ0Q5dGRhR3IxeWpXUjQ4Nkp5NjY5eThkZDFORm01Q1lVc3l6YXhSczk5WHl1ZmsyQmd6aDVHbFhYSFhrallFcXIzaTQw?oc=5",
+      "sent": 1,
+      "ts": "2026-12-30T22:36:25+00:00",
+      "src": "Bitcoin Magazine",
+      "cat": "crypto"
+     },
+     {
+      "title": "Crypto's 2027 outlook: Bitcoin's recovery, quantum security and a $600 billion stablecoin market",
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPSUpWMk9YTWFNbkdTV0tUbENqREFUdTV2YTgzRHd3YWgzZGIxZ1hKd1N4dzI0RnpMWGNuU1VPUVBzOXJaaVNSaFlJZFFtWk51c2FibHl2czRKLWJJaGVfSmxxMl9qU2t3YmtrZWdHZnBZckM5a3pwNmlLYXlVVmRabzdQZE1pUHQ1ZnVtVjd6bHBVdkJTZ2NDYTdRTmxOZEp4cDZtSEc0VVZVYkRWeVJFRzR4NXNraG5qTjJqUlN5Wlp2b1Q3MTRoNFYzRk1YcGs1RV83RnJn?oc=5",
+      "sent": 1,
+      "ts": "2026-12-30T22:31:02+00:00",
+      "src": "The Block",
+      "cat": "crypto"
+     },
+     {
+      "title": "'Rough consensus' in sight as Bitcoin developers update initial Waystone quantum upgrade proposal",
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNREg5U0RicnVCeFl3UXZ2dFFMMjdpZFBzaWlpUXM4QzU5bXlveVpKRkJNMHhzMllZM012NUZRVEJ2YVBfMWJrZ1JRbk4zX2FYb2JxeEY3RS1jTXZYc2ZWcDNvMmNqZjE0emhYQ3NPWFBSSm1nZTcweDFHVUpsQnFpdFFtX2t1QVRlTXVhTXJLS2dQY2ZTWjJxY25HQjRSQVdON2ZtOW5ZQ1pHdDJra3BOeW8yUHc5TEZSUVBuTnRLdktUdWNpdjUyZUlSTGladnc1dDZSLWFn?oc=5",
+      "sent": 0,
+      "ts": "2026-12-30T21:43:03+00:00",
+      "src": "CoinDesk",
+      "cat": "crypto"
+     },
+     {
+      "title": "Tokenized Stocks Surge Nearly 8-Fold as Bitcoin, Ethereum Enter New Era",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQMlpQRGRzbXhNMm5rd3NTQWtESFRpNnFkeVpVQkNIUXJiMGhhUVNtcXVMN1RVZ3lCTFlPVnFSYWZnNUVuR1IxdWtFaTJrd2g5a2w1Qk40c3ZIT2xoQjMxRmZpYVpWZ1hfU3dndU9FME1tWFJfMTNINTNDeEM2eHpsa0NLQXU5NGVCZUFCeEVtaGl5bkczWTVwaE9vY01XOGdEUVowZTFfNWFJcl9LR2NhOEQteHdHZ2dOanI4YXpCNDNCSGZkbTdsRkVWU0o?oc=5",
+      "sent": 1,
+      "ts": "2026-12-30T18:33:07+00:00",
+      "src": "Benzinga",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin is headed for its first back-to-back losing years ever: ' The depths of despair'",
+      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNcHg4WU9OTnBvOVlGMWN2c0JkVGZldDhuZFJFY1lBeEZwMlR1dkNrSXRPdjBRNDQ3QmhMNkVmN3AzdENUOUg3N24yZkoxVTlPNVoxMjRnU0Z0c1V2WWZLYUs1U0VCRDQxem4xS0dwZ09naXdiQ3dGR2xHWVBqa0t1UnhYZjN3azhTNHpDVTNkUkdLOU1oZ0FFbTN1UlJhSXc0X3o5Ti1DdGtRamMxdUJPRzdHMzdNNnpjampnd2VITWh1SGgyQXpVLXRvTWlwck8yeXFrTnZqTlFiQQ?oc=5",
+      "sent": -1,
+      "ts": "2026-12-30T18:23:45+00:00",
+      "src": "Yahoo Finance",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin Has Always Been Highly Cyclical. History Says This Will Happen Next.",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZWdocnFlQU9zWUxXd2JhR3A4WGh0R3UtVWhqUHNWd194LUJ4M3BtaDdISzZRS241cE1JcVVlbkVxbllGWmZfQ2RQeEloRHk2UEdybVVzN2RyREV1MDFhUFJ1b2p5T1JKZ1RjWUVyeVZTQW1LWUY1SnZjMEhBVWhIY1RmRXc2OXRTWFllbEF0UnVHV1R3OWE2ZGZKUXQ2UVZta2llb1ctazlKVnJwM0x3d3hhb0dJalBk?oc=5",
+      "sent": 0,
+      "ts": "2026-12-30T18:10:01+00:00",
+      "src": "The Motley Fool",
+      "cat": "crypto"
+     },
+     {
+      "title": "Cryptocurrencies: Bitcoin Still Stuck Below $50K",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPVGdyU2M2ZjIwZTBZcGEtTmg1M2wyT20wSG1wc25LcVU4bGlCUmhaZUZCakdyZTh5YTVDdjhHTUtlZkEyV2F5eExfcC1ESklpZXktb244SXREWHVtaFc0QXEwU3NFbmE2U0l1OWllSUwxVkg2T0xnQWIxZkVUZUpXZFl3TkhMSm5BV2VSZQ?oc=5",
+      "sent": -1,
+      "ts": "2026-12-30T18:09:25+00:00",
+      "src": "ETF Database",
+      "cat": "crypto"
+     },
+     {
+      "title": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
+      "link": "https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "sent": 0,
+      "ts": "2026-12-30T16:21:32+00:00",
+      "src": "Cointelegraph",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin price tests $49K as markets brace for Fed minutes",
+      "link": "https://cointelegraph.com/markets/bitcoin-price-tests-49k-as-markets-brace-for-fed-minutes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "sent": 0,
+      "ts": "2026-12-30T15:59:01+00:00",
+      "src": "Cointelegraph",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin ETFs to Buy on the Dip as 2027 Price Forecasts Stretch to $150,000",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcWF5WE5Ta1V1MXpsYmZKSnNkYzNXRm5YMGFsVFhVZ19ocmtvT0JuZmk5eEUzOU9VcWVpeXQxX2JuZ2F4dGdjRjgtUVEyb2JOSGFHX0pQbFB0WEMwWmY0aTJxWThKMWczTzZ6ZHNnbThyNmRoNlFIZDRoT00xTTlxOFRKTEZjY2wwM0lhVkgyUFgxdw?oc=5",
+      "sent": 1,
+      "ts": "2026-12-30T14:36:00+00:00",
+      "src": "Nasdaq",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum Cryptographer Claims Attack on Curve in Bitcoin\u2019s Quantum Upgrade Plans",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPTzJDN0UtVUV5RmFybVVDR2g1N3A0OW1qV3R4X1ZfR3c4MzVZSEViNlU4Z2ZQcktIRFlQWjNIMjF5eUNtVUtRNXNSM2FHYUdYeHFodXNaSm5FYWNEUVIyWGxhcFFEY0pMU2xLMzZodEdHa2lhd1ZGT0Ztd2c0LWp3TnZPZVdXbmVmQWRSbmZUMmRfN3FzNmdEZFBrNTBDVndmbnkxNGMzcUxYN3Zy?oc=5",
+      "sent": -1,
+      "ts": "2026-12-30T14:25:00+00:00",
+      "src": "unchainedcrypto.com",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin Price Holds Near $48,600 and Heads for Worst Year Since 2022 as Fed Minutes Loom",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBMVi1mLXFmSUlIaHMxejlacGpnc2ZhWTNJaTVLSU1yelZiRGlacXliSUxQanNxZkVBYU4tX1ZwTjNxRXpMLXgxMnRrNE40dW1SUzdmMEl1bGFmV3ZablZraDRvc01mWnhaTE9NOV9EX0RhTEEy?oc=5",
+      "sent": -1,
+      "ts": "2026-12-30T13:57:01+00:00",
+      "src": "Bitcoin Magazine",
+      "cat": "crypto"
+     },
+     {
+      "title": "If You'd Put $10,000 Into Bitcoin and the S&P 500 5 Years Ago, Only 1 Bet Would Have Grown",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOS3JMSXBZa3pUdE0yWGsyeTloX0pCUUVCQVJlM0hFYW4wUFlsYm1GTFowaldCMGd6THJJRFFNaVd3R1ZCUnVpWVJyeFJqdW82M3MwZ2ZSQUlwbldYVlFKZF9CVk8zdjRIYmRtbXIzLXE4cUJtVEdsXzVWQVlsVWlDaTYtTVloNmhnUTFTWUVyaWZTWWFnQUpLWVRON0FlX3hXaW51UGREZnh3bjE2?oc=5",
+      "sent": 0,
+      "ts": "2026-12-30T13:50:00+00:00",
+      "src": "Nasdaq",
+      "cat": "crypto"
+     },
+     {
+      "title": "Why Bitcoin's First Back-to-Back Annual Losses Could Be a Buying Opportunity",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPWTN4SzY0S3VuMDV6ODQwSWhEQkN0a2E5a28yVUNkN3J1cU5TckNEclltNXZyNU9WUnZ6QUpnV0ZvdlFTRTFjTE45RVlUcS1IQVUyd3NWSXpCc3hKX1V2bndQNks1TVpLc1JjSEZEQ0h2dTluNnVQMFhBYkFmYVBhVHhGeGpSeVRrNUFCR3hIYnV0SHpvbWdVRzh3N25yMU1icFhSOEd6Ty1GcnNlZ3J4UVc4ajhfalU1bmtj?oc=5",
+      "sent": -1,
+      "ts": "2026-12-30T13:20:02+00:00",
+      "src": "The Motley Fool",
+      "cat": "crypto"
+     }
+    ],
+    "minggu_ini": [
+     {
+      "title": "Strategy adds 2,500 BTC, but Bitcoin holdings per share fall 5%",
+      "link": "https://cointelegraph.com/news/strategy-bought-2500-bitcoin-but-btc-per-share-fell-5?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "sent": -1,
+      "ts": "2026-12-29T22:12:43+00:00",
+      "src": "Cointelegraph",
+      "cat": "crypto"
+     },
+     {
+      "title": "Banks Top Hedge Funds in Bitcoin ETFs, But Will They Stay?",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPOTFvUUVGUlhZbDRVR3ZmY1VQRlhJZUE4NDBDVXB4b1NWRzhVdGxBdVdmd1p5cGtGU2NOZHU0LVJtX0FFeERPMkEtUkx0ZTBfR2dFMjB1QzNCdzlNVUlKdDVkbWJqVFdkT0xwbVFnOXhBNUVvelJNaFNIQThJcmFXRkhFeTgzV3A0c3NPbXpOdjMwcTRlSVZXMmo2Njkwams?oc=5",
+      "sent": -1,
+      "ts": "2026-12-29T21:54:50+00:00",
+      "src": "ETF Database",
+      "cat": "crypto"
+     },
+     {
+      "title": "Analyst sees Bitcoin hitting $80K in 2027 but there's a catch",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQdjU1Vnl0ODNNNC1CTmNVYVhNLUMzbTZQSWtRdWMtQ04zaUx4VE5CN25BZUFqYVlFYXdaMkI1TVpsVHE5M19XaEZ3UzdCek1vMTQ5akYxdTJXQWFwMUhIVTl3dWM2YXVqQ2VUaHhxZmtyVG5mRVpqanFsc1lLa2QzaXFPZHYyc1NtODJiaFhjT1MxQXFjYWZLMlZyZUpaZw?oc=5",
+      "sent": 1,
+      "ts": "2026-12-29T20:05:12+00:00",
+      "src": "Yahoo Finance",
+      "cat": "crypto"
+     },
+     {
+      "title": "One of the World's Top Bitcoin Mining Nations Is Now Mining for the State",
+      "link": "https://decrypt.co/385760/kazakhstan-bitcoin-mining-state-crypto-reserve",
+      "sent": 0,
+      "ts": "2026-12-29T19:16:03+00:00",
+      "src": "Decrypt",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin's 45% crash may be masking an even bigger threat to crypto",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOTmppN09CNlg5RUd1cXljR0ktb3RoTlV3aGVZaEE3eUF6ZkstVmNiTzc4UXNtcnp6OTRXV1N3SnpQNzJwOV8xN3dyVktKaHY5dHdUeUNlMU1ucW03cjNkOWk5NnVobFc1OGRGcDBRMlZka3FJd21mT3l3RlhJYmxPTG9rUURJejRVUnhjVDR4dGZZcmhrdDhPZWhHWG5UV29LZ0xoRWhxVXFZbzZQNXJLMmEtcTdLeVFpYm5mUEtkV2R2aWpaRkNR?oc=5",
+      "sent": -1,
+      "ts": "2026-12-29T18:03:53+00:00",
+      "src": "Yahoo Finance",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin's Christmas Rally Unravels as Risks Mount",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPM1VRRWt4WDA1TXNTMkx3d0pFcGItdHdiZzdWTEJIYk9FVlUyUFVKVjJFR0hsT3lUQS1nb3l3QkFYZzFnZHkzdl9qX1pJNHRWMnNWWGV2MXpzVWllYVhHRGJJUmxNQksycTNSV0FxTFpIQk50YmhLVlgyTEhZaUp2cFE1QWpxTU9xcjltV3BaVGJaMEhkRWhZanhYNEtqWU40eDJ1Ym5rbw?oc=5",
+      "sent": -1,
+      "ts": "2026-12-29T15:03:58+00:00",
+      "src": "Yahoo Finance",
+      "cat": "crypto"
+     },
+     {
+      "title": "Current price of Bitcoin for December 29, 2026",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBmVFRscm5LYzBnYllIU2FzaUIyN1ByUWlod25sVDFnSEUxNXRsZDg2Uk5rNmxORTdCSG4xT2VJNGk4UHlaaGVTZFBhZWVKY1JxVWJPZEJSTFh4SEE1cEtBcFM1SzFsV2M?oc=5",
+      "sent": 0,
+      "ts": "2026-12-29T14:00:00+00:00",
+      "src": "Fortune",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin to $190K, Ethereum to $8,200 and XRP to $15.61? Analyst Who Warned of Crash Maps Next Bull Run",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQY2UtOXVTV01HWjdaYjBreVdsWUp4blBfLUhVRWp4U1BDdzhDQ3hhTkRid0k4QVlkMURDUzVuQVRFZDc0SkN5aUpzOGZ5RldLak1Zd01pR0ZIWDNScXhHVHVmc2JpTGNJMkNwWWtDenFxa2xlU3Y3YTc0NDFiNWtNXzI2MWRxR2hLN0ZNcnlOdE1lWFNYallB?oc=5",
+      "sent": -1,
+      "ts": "2026-12-29T13:47:16+00:00",
+      "src": "Yahoo Finance",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin Price Rebound Looks Strong, but History Puts the Real Rally Months Away",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQZl9mbkZHZ1psVjlXdlhYZ1FvTVZaWTRhQU5HemNmQmR2SkpROHh5TVR3MWphYlRCZ2o3ZUNvRFNDNnd3aHllV1JCT00zNmFqNXBBLVpza0lwTENzTkIwRFM5UFFuZExBMURSUG90dWM5QTJFYUZwOTNZTVBPS0dvVmw2dnBrVDNkbWdTeXFOb1ZMTkxvZ2E2ODEzR0xzcGM4?oc=5",
+      "sent": -1,
+      "ts": "2026-12-29T13:27:18+00:00",
+      "src": "Yahoo Finance",
+      "cat": "crypto"
+     },
+     {
+      "title": "BTC news: Kazakhstan starts adding locally mined bitcoin to state crypto reserve",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQmRqU08zckhzTDVqQnp0WWRYbUJ5RkpPZFh4VnNUOXIwRnBwZlBjdXkzUHNfLTQzLVJCbkhiTTNfOGVzS3ZYT19XSjVQSjBCUlU0M2NNQ2JLQVdDbzFfRlBJOS1seDkxYXhkQUc5THR5bzNFT1hwQlJwc0pQYVVmVkJ2SVdEdWQ5d1ZsaU5zc1N6OWxqV1pGWlJCQ2N5ME1pOTNXWmd4S2txVklvbU5XOGhEbXE?oc=5",
+      "sent": 0,
+      "ts": "2026-12-29T12:58:52+00:00",
+      "src": "CoinDesk",
+      "cat": "crypto"
+     },
+     {
+      "title": "USDT dominance extends record run above 9% even as supply shrinks. That's a bad sign for bitcoin (BTC)",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPckRfMHNHd3pKLTctc0JxYll5T3V5UmhhdWdjLVA1elg3U0Faa0dWRk8ydVJmWjdrclYwcUJGcGdNbDExUzQ3cnZyNUQzdHJVWTFCM3NtMW1wdXZiUWlBbXRscU9nQ3pRM2FFMlZtTHIxYmhIblFTeDNQZEw4N2Rnem1BbUJYMEg2VUNsbl9aajVLb3hzYzRCc0VyWUdhWW16Q092Z1RaMzNQNUE3OS1fU3pkT1NXa3ZsSjUxckdCaDh4MV9teGhnQUJlVmU?oc=5",
+      "sent": -1,
+      "ts": "2026-12-29T11:15:28+00:00",
+      "src": "CoinDesk",
+      "cat": "crypto"
+     },
+     {
+      "title": "Satoshi Reemergence Risk Hangs Over Beleaguered Bitcoin",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNUnRzTmpHaElQbHBYcmRXdTVHcGpYQlZKRXFzdVd4UlVZSlpTX3huTHZlRVJ4emduZ1Z0MmFfRHl1UFlqeXRmTlctX1hTMzNSSWRHX1AwX25ackFZaEo3Nnl1YXNJMVA3UGEwVmFQdkFTaDVsem1Bc1BTRTZaSnQ1Q2tuTFQ4czdYbk00ZEsxcy1qeWRFbHVOckVlVlZuMHZZcTdSaVZyeEFTdC1RRlE?oc=5",
+      "sent": -1,
+      "ts": "2026-12-29T08:00:00+00:00",
+      "src": "Bloomberg",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin Could Be Near The End Of Crypto Winter, But A Quantum Upgrade May Be Its Next Catalyst, Says VanEck\u2019s Matthew Sigel",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNYXZYQ3ZOelhVTF9qTHlma2I5SVg1cGpDTHVvc1JjWElGSFNWNUtJWUtncjRVR2hadUxhcEh4NWpnYlJzSWZQeWNOWkFoaW1IMXVJanE5YWNXMmN5UXlvNENhLU1OY0haVlBaWnpsU0JQUGRMNDl1SWtpczNZc0s4U2wxYTBKcllRUjlqVm5qT0NLTmdXMDlNLU13?oc=5",
+      "sent": 0,
+      "ts": "2026-12-29T07:35:00+00:00",
+      "src": "Yahoo Finance",
+      "cat": "crypto"
+     },
+     {
+      "title": "Zcash jumps 5% as bitcoin, ether and SOL climb with Asian chip stocks",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWUZGUGFQZTNzM2xDbmtubHFnSGN5Q1BPdEJPakJhdERreUR5UVhaUVlOaFo3Ykt4SzJxSGFkVEVIOFl0dnpMV3VIS2tfYWtBZFo0UzV1VERyMEpLMEFOY3k2NkZXSG1Ca0VmZC1BeHNESjdJeWw1TjVoUy1zRF9iY01YMUROYVM2WGtsNGxIbzE1Zk4wWXhhLTgxUFRDaFdyLWpJaFdRSXhieEVGeVB2ag?oc=5",
+      "sent": 1,
+      "ts": "2026-12-29T05:10:02+00:00",
+      "src": "CoinDesk",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin's quantum upgrade needs wallet rules, and now it has a draft",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORWhzN1RvTTl2ZlRScnpEMjdkeUhraHg1aWJEOXpaYUZ2blJlXzE1YzJFVDFTaGpVTXJhcVlnOFJVd054Tm8tT21GMk9Fa3RWQlBybkE5a0JEZXMzQW9EYWdrdGJuZ2d3blU3RjZiOGMyNEpRUmgxdVRyS0xraXo2RnZacEpUTWZxN1NMZTRMdHRBM2wyeDNVNjdjTU1GMElCUkNYdThHYkhRMlpj?oc=5",
+      "sent": 0,
+      "ts": "2026-12-29T04:52:00+00:00",
+      "src": "CoinDesk",
+      "cat": "crypto"
+     }
+    ]
+   },
+   "bias_since": "2026-12-31T14:44+00:00",
+   "accuracy": {
+    "n": 0,
+    "hit_rate": null,
+    "range_n": 0,
+    "range_rate": null,
+    "recent": []
+   }
+  },
+  "ETH": {
+   "coin": "ETH",
+   "name": "Ethereum",
+   "price": 1640.35,
+   "change_24h": 3.42,
+   "score": -18.1,
+   "bias": "BEARISH",
+   "coverage": "6/6 faktor",
+   "agreement": "Campur",
+   "strength": "Bearish lemah",
+   "summary": "Ethereum didorong turun oleh Dolar (DXY), Nasdaq dan Teknikal.",
+   "range_24h": {
+    "low": 1574.0,
+    "high": 1706.7,
+    "pct": 4.04
+   },
+   "zones": {
+    "support": {
+     "type": "Support",
+     "low": 1626.55,
+     "high": 1636.4,
+     "source": "Low sesi New York (berjalan)",
+     "strength": "Kuat (bekas resisten)",
+     "flipped": true,
+     "touches": 9,
+     "dist_pct": 0.24
+    },
+    "resistance": {
+     "type": "Resisten",
+     "low": 1642.94,
+     "high": 1646.28,
+     "source": "Swing high M30",
+     "strength": "Kuat (bekas support)",
+     "flipped": true,
+     "touches": 10,
+     "dist_pct": 0.16
+    }
+   },
+   "ladder": [
+    {
+     "price": 1659.9,
+     "label": "High sesi Asia",
+     "tf": "Sesi",
+     "kind": "R"
+    },
+    {
+     "price": 1652.16,
+     "label": "High sesi New York (berjalan)",
+     "tf": "Sesi",
+     "kind": "R"
+    },
+    {
+     "price": 1644.61,
+     "label": "Swing high M30",
+     "tf": "M30",
+     "kind": "R"
+    },
+    {
+     "price": 1634.73,
+     "label": "Low sesi New York (berjalan)",
+     "tf": "Sesi",
+     "kind": "S"
+    },
+    {
+     "price": 1628.22,
+     "label": "Low sesi London",
+     "tf": "Sesi",
+     "kind": "S"
+    },
+    {
+     "price": 1596.07,
+     "label": "Low sesi Asia",
+     "tf": "Sesi",
+     "kind": "S"
+    },
+    {
+     "price": 1574.16,
+     "label": "Swing low H1",
+     "tf": "H1",
+     "kind": "S"
+    }
+   ],
+   "levels": {
+    "pivot": 1577.79,
+    "r1": 1621.69,
+    "s1": 1552.28,
+    "r2": 1647.2,
+    "s2": 1508.38,
+    "atr_d1": 83.6
+   },
+   "trends": [
+    {
+     "tf": "M30",
+     "dir": "Naik",
+     "structure": "Campuran",
+     "rsi": 57.0,
+     "ema20": 1636.49,
+     "ema50": 1618.65
+    },
+    {
+     "tf": "H1",
+     "dir": "Naik",
+     "structure": "Campuran",
+     "rsi": 65.0,
+     "ema20": 1625.27,
+     "ema50": 1599.02
+    },
+    {
+     "tf": "H4",
+     "dir": "Naik",
+     "structure": "HH-HL",
+     "rsi": 66.0,
+     "ema20": 1590.3,
+     "ema50": 1566.13
+    },
+    {
+     "tf": "D1",
+     "dir": "Datar",
+     "structure": "HH-HL",
+     "rsi": 58.0,
+     "ema20": 1553.87,
+     "ema50": 1664.0
+    }
+   ],
+   "factors": {
+    "technical": {
+     "score": -0.19,
+     "reason": "RSI 65. D1 trend (EMA50 vs EMA200): -; Harga vs EMA50 D1: -; H1 EMA20 vs EMA50: +; RSI14 H1: +; MACD hist H1: -; Struktur H1 (HH/HL vs LH/LL): 0",
+     "detail": {
+      "price": 1640.35,
+      "ema50_d1": 1664.0,
+      "ema200_d1": 2022.4,
+      "rsi_h1": 65.0
+     }
+    },
+    "etf": {
+     "score": 0.05,
+     "value": 14.9,
+     "flows": [
+      [
+       "2026-12-16",
+       -12.0
+      ],
+      [
+       "2026-12-17",
+       49.2
+      ],
+      [
+       "2026-12-18",
+       43.0
+      ],
+      [
+       "2026-12-21",
+       26.6
+      ],
+      [
+       "2026-12-22",
+       -32.5
+      ],
+      [
+       "2026-12-23",
+       -13.7
+      ],
+      [
+       "2026-12-24",
+       36.4
+      ],
+      [
+       "2026-12-28",
+       -9.7
+      ],
+      [
+       "2026-12-29",
+       -20.0
+      ],
+      [
+       "2026-12-30",
+       21.9
+      ]
+     ],
+     "reason": "Arus bersih 5 hari bursa $+15 juta, terakhir 2026-12-30: $+22 juta"
+    },
+    "nasdaq": {
+     "score": -0.39,
+     "value": 27700.75,
+     "reason": "Nasdaq futures 27,700.75 (-1.57% / 5 hari)"
+    },
+    "news": {
+     "score": -0.16,
+     "reason": "167 headline. Sentimen hari ini -0.15, kemarin +0.03, minggu ini -0.06"
+    },
+    "funding": {
+     "score": 0.22,
+     "value": 0.0034,
+     "reason": "Rata-rata 3 hari +0.0034% per 8 jam (normal)"
+    },
+    "usd": {
+     "score": -0.74,
+     "value": 107.16,
+     "reason": "DXY 107.16 (+0.74% / 5 hari)"
+    }
+   },
+   "headlines": {
+    "hari_ini": [
+     {
+      "title": "Ethereum\u2019s Share of USDe Falls as Circulating Supply Grows",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNN3h1Z19CbVc5dXdtY0JlZFBvSHNDbG45S3o2QlpMRnN5MU1kWEotZFR0R20wcXpERW0yWlFKR3E0TEp4TFpIbE9JQ0p2WFA4WkNmTW5lRy1PMW03NVpUQ3ZDOG00YUV1WWdBbHNpRUJSOXdqVS00eGttN1ZKYVIwdHdTUXMzazJ4OVp4SFFJQjlLSVpk?oc=5",
+      "sent": -1,
+      "ts": "2026-12-31T13:44:36+00:00",
+      "src": "The Defiant",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum Researcher Urges Users to Exit Privacy Pools as $500M At Risk",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNb3RWSzZQZUJBbkNNX0J5cjM5dlhRVUdWRThzTVlDTVRocGNxX1JYdlJvOVZSMHNDbnZiVHkwWnNkUWcyTU9fbXpReHMyYXU4LVNtdkltTVpPcTNLeF81cEVabzIwZ2NTeVYwUU5LRkZBSTJxVDJ6UmpoR2s5SnV5aGdjMWlnYmp0QlpEc28yX09UY3F0YUc2Ylg5cEtOZ9IBowFBVV95cUxNWkNaaDZtdFFlM0JlZ09kWGNmME5aYWN0SHVHRVZ1TE5NYk10TkFLWmhOSVdJdThhTUJmN3hDZ2wyaV9rX0lxR2VqS2NXMjVLeUdYUkNjeWlGMXlwTVhnX05qbjNFcjZacTMxSE94YmdVMmZiMmRoLWlQbm83VUxRVUtqV29kdFBlRzl5Y1ctWE54RUdkOC1jS3VCTWxlcXMyNWVv?oc=5",
+      "sent": 0,
+      "ts": "2026-12-31T12:24:37+00:00",
+      "src": "Coinpedia",
+      "cat": "crypto"
+     },
+     {
+      "title": "US Agencies Urge Immediate Action on Type of Cryptography Ethereum Validators Use",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOamN2eGRfUHlVU2xrWTZsSDJ3NDI1aXFDNHdJU1JMSkJzcU9fMkFMbkZmeU90RVZxMk4xS3VFZUt5MU5tdWtJTzhHYXpWT0Q2Nm1GbTJfeTAwZmFGRjNvdm1BWHM0ZXJ4UGE2alpKUXBYZ1BPMEo4czBySHpfckhrelZFQzh4R05YXzJoenNSTm1zalVUck5pWDV5Z2I0X3dVU1FFSEdXNktSZUxSeUlF?oc=5",
+      "sent": 0,
+      "ts": "2026-12-31T12:00:00+00:00",
+      "src": "unchainedcrypto.com",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum Post Quantum Devnet Launches",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE02N1FWcHU0WEpVRGY5TjlDT21oUHJzMUVzQzFXTWkyblRaQVRxSzFabkN5MkM3N2w1YlQweVlpWTRKQUtaRnRoQ20yTERzSng2cG1LWHpIUUVTNjJBYmp0QXVIYjE2RUJvR1ZfdjNmbGxtVU54c2lsYzkzZw?oc=5",
+      "sent": 0,
+      "ts": "2026-12-31T12:00:00+00:00",
+      "src": "App Developer Magazine",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum Devnet Tests Cut Block Copies on Slow Links",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOWGNtQzVwS1VDdVpoMGdyZEFLX0RHcTVEc3Z5WWFYdnRYSU1PVVc2eHdLZzB0U01qRkYwbE1KR195dG85MmE0VGNlaFNuR3JaaXNWQzJTMm1VXzRqc3o0YlNUZmxYN2dmTGZkZFBjNW1CNjhWTGlJSFJmMWRlaGVDSlR5cVp2cDJGdS12MGJEZUh0N2VCdHc?oc=5",
+      "sent": -1,
+      "ts": "2026-12-31T11:54:09+00:00",
+      "src": "The Defiant",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum Wallet Owners Could Pick Their Own Signature Scheme in Buterin's Quantum-Safe Plan",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZzJxbWNaX2tUa25ORHV4U0J0N3VwLXEzU2NSaWZHZzZoczYwaDhBSzFLX1VmektWM0kwWjVPQk12T3pkenoxSmNpZmkydEx3Y2c4SHlOb3RSVENvRUdaaDlyYTJJWGJ0ZE5SWTBJQlNyYWRXVmZabWlqSEx1cTk1TlpmVXZaTk9Md1dqdWhjRXFxdUtVY2VFTHN4TE1NS2ZQbUE1UEZlVXMtWm90aWVyM0xkc0NiVHc3cWQ0?oc=5",
+      "sent": 0,
+      "ts": "2026-12-31T11:30:00+00:00",
+      "src": "unchainedcrypto.com",
+      "cat": "crypto"
+     },
+     {
+      "title": "Where are Bitcoin, Ethereum and Ripple heading?",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNQi1keVFWeDdJMGpHM01vNi1PNk52Rl82QnVNWTdLbUdYQXdwWGxhLWtKYS1memRkN0ZQdjMteVgyemJjaktxZWNYQXU4VWFkYnlHMnFLZDk0OVY3c0Zwc05qNzVqVmFqaGJJdkdYRG9YY09rVXdPXy1KRFNXU1NLc0pyRDRXUmVINWNnYlVVZ0d2WmxxelhMVU9tTnc2aFhaaUNYZlhxOHUtMEg5UHNvdE5YZFVGbldtOERmMDh0aFFQY29lY1E?oc=5",
+      "sent": 0,
+      "ts": "2026-12-31T10:53:29+00:00",
+      "src": "FXStreet",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum researcher warns $500M in privacy pools could be at risk from cryptographic attacks",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9zcUxhWUpYN1pKejdJVlM2VXdsN3ZRUWVyZVFzbWRjTE5MX0liNW8yUHBQbGhTc3NBeHhhUFI3R2pBbXVyMk1LRTR0VW03WnRxTzBHTUw5OTZXcUk1NWpaYnRWZjV0NEtRRXZaZVNvTzRtd3pWMmc?oc=5",
+      "sent": -1,
+      "ts": "2026-12-31T10:35:56+00:00",
+      "src": "Crypto News",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin rises 7% to lead year-end market performance; Ethereum posts largest weekly gain since May 2024",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSThPWDdSdEZUcGpGTmtTck9hQ2dOdFNyR3RiYVdxV1V1b01HX1VaVHJDTFNjNzFXSmdCZkVudVhrRVRrdUh0OGc2ZFJqOHJIZ25lcVdkRDJHOThOdFdiRGUzcWRDcGNaUml5bTZNM2hVMTg3Uk5oQ1AzWkVuR0dhMGJTUnRBMVM5Y0JyWUlaN0dUaGdrbUM5NVlUMGFWN3ZDblhrSG03Zw?oc=5",
+      "sent": 1,
+      "ts": "2026-12-31T08:26:12+00:00",
+      "src": "Moomoo",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum Price, ETH to USD, Research, News & Fundraising | Blockworks Intel",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBWOHpob09nb0ZlWXRkbDNRZDVXRElrdjFWV1NOeHVrMnNOeFpfRFRNRDZJeVp5Zmt4SEp4QS0tZjRzR2lSTzJ0ajFWNE5BbkJ1WVVEakYxQQ?oc=5",
+      "sent": 0,
+      "ts": "2026-12-31T08:00:10+00:00",
+      "src": "Blockworks",
+      "cat": "crypto"
+     },
+     {
+      "title": "BlackRock\u2019s staked Ethereum ETF sees record $41.8m outflow as spot funds rebound",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBUYUtXeXdRZ1VYYUhKMmd0enM1RkJkbzZKQXJDaDdJTkQtbFRZTGRJVzlvMFhZU2pYT3F1RFBYVFowcnNSU0FkVTl5bU5USmFyby1Ed2JqMzFkLUFWalZCTTY5cXdqd2NSLXFBaTJSSWdZYTA?oc=5",
+      "sent": 1,
+      "ts": "2026-12-31T06:21:00+00:00",
+      "src": "Crypto News",
+      "cat": "crypto"
+     },
+     {
+      "title": "BUIDL-I Surges on Ethereum as BUIDL Shrinks on Solana",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPZFRTU2NpVEtSVzVyaFVneUM3OVNVQVFFZS1jZ2pzbTZLNUpVbURfRExkWlBSOWt3d1ZCTzdVVUZjLUMxZElYR0VwaFJTLS1BaUpCN2tGeUk2LVFpU3lkaDhnb1ExcE5aR3ZjeXVYSFdYT1dKUW1KQ2J6elZWY2t4SUtqdHc1ZUdDQ2lEV2kyYUZicFpWczhBdXZOUldISGlRVGpYVjhR?oc=5",
+      "sent": 1,
+      "ts": "2026-12-31T05:38:39+00:00",
+      "src": "The Defiant",
+      "cat": "crypto"
+     },
+     {
+      "title": "Aave V3 Ethereum\u2019s Tracked USDC Debt Falls 29%",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxObUpBZmlyQnpwRWFjd1d3R1BwcWZuRWVzWnBuM3F1dXhIWktaZm9FZ2lSZENsNGJEcFZsdC1FVjVGWEJFSTNQWmw3bmVGMFBLTlR3UEFhdks5bDRGSmZwanVSbDNQcms1SkpMbEJnd2NQczUybVhuckRmVzVtbWVOX25mYw?oc=5",
+      "sent": -1,
+      "ts": "2026-12-31T05:28:39+00:00",
+      "src": "The Defiant",
+      "cat": "crypto"
+     },
+     {
+      "title": "Bitcoin Jumps 7% as Ether Keeps Pace in Year-End Rally",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNZzJ3b2hiTF84ZmlFbDFvanNIRVlhR2FXLWJubUZoTHhBeVRzcW1neVI0d2QtUlVDa1dhb1J0SC16WDlVeUx0WnliLTYzbnJzY1l2Nk5rcXpBRDJfbkRNUUNDb0xVS2h0ZVNLbkg4TGFxOTI1eEZCckhuaGU4amlncm05RGhjekZ3OHBQenRJRmtqQQ?oc=5",
+      "sent": 1,
+      "ts": "2026-12-31T05:08:39+00:00",
+      "src": "The Defiant",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum could go quantum-resistant while your wallet keeps accepting vulnerable signatures",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPREtsQVk0VEpsckF1c0NNRDZGUUJ5ZF9COUZ4eTNRaHA0VDc0dlBKcFpac3NFRzgwUnNXUzdmNUNwZVpIOGtkM0Q5RXJoRUxUd0xXVVRaNm5MR2t0RVoyVVFUVmZCRVRJb1Z4R3hZZ1N5WVZnVHJWeFFGZGpHcXUwd2RDT3VKaWFwcHoxdkgyNGNpdG4zVG9ySy1tS0czZmpqbGZteGVsWVZuMFFhc1BNUFFxZUJXN0k?oc=5",
+      "sent": 0,
+      "ts": "2026-12-31T04:50:00+00:00",
+      "src": "CryptoSlate",
+      "cat": "crypto"
+     }
+    ],
+    "kemarin": [
+     {
+      "title": "XRP Spot ETFs Outshine Ethereum in 2026 With Nearly $600 Million in Inflows",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQX29ia2RWemVva3E1Q0JlM1NxVl9SU2tWcXBuMlBmRDd2NFhaai1oNGh0VDZFY2E2N21DUkpyVEltMk5ZcXJjNzREc1ZfMW94ME5FMjE4MjdYN19kVTZHRjFTM2VIOW80aHJ1Q2ZmZm5YQ0VNM2k0RmhSNEp1UnRTeFN3Q3A5Ulk2RW10WmpPX1A1bkxZYk80d1BOcDBiNE1ITllxTtIB4AFBVV95cUxQRDhIOWktVHAzVXZrQVJXekdzazItZ01vNzQ4Zk1VR2ttVHZVeVVfeHJ4a29iZ3B3WWl2ZkkzSl9jdGxTTmMxOHE3dkZVbjhRNGlEYVNTNF9Hblgxc21LZWFwRjcxTU1FXzZJZjBrLUdoSDdBTmc0MG1JZkxydmF5eUtWTFIyQ3BvT05Jampab29BcnphS2NtRWI3X2o5LVRjbzZwZkx3NDhpVVYybnFPaWltMFBIVjlwc1ZneG5UQ0NaYXVSaEttUHU5MXZwVkJrYW1tcDV4ZnRIRkdST19Tag?oc=5",
+      "sent": 1,
+      "ts": "2026-12-30T23:14:37+00:00",
+      "src": "Coinpedia",
+      "cat": "crypto"
+     },
+     {
+      "title": "BlackRock's ETHA accounted for the entire December drop in Ethereum ETF outflows",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPM0pkYS1pTnBkVFNwZ3J5RzFDN1dUc2lXQ3VJWjYycXFtSVhVRW5IeGdzVnp0WUoxSmgxTW1vX3ZhT1Mwa1VxT2p3M3RkUDFRWnB0QmFzbFdNSmNjb2lCWlZPV3hsa2dvengzQXY4U1BuWUlEMFd0RVZFVjN0SDYzUWY1SXdPYk9sZldkQm9vRmRYZ1dUb0VPN0NVc3lqNllMckVWc0hodDU?oc=5",
+      "sent": -1,
+      "ts": "2026-12-30T23:02:16+00:00",
+      "src": "PrimeXBT",
+      "cat": "crypto"
+     },
+     {
+      "title": "'All done behind the scenes': Vitalik Buterin details Ethereum's planned switch to quantum-safe wallets",
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNdjYzZDlLX0RyWFN4THZGOEJmUHJJcXhSQ1BCZHZNOVVLd3U1WC0za2pJT25Ha1JicmI2UkJYOE5VeU1ZRXJ2b0hUdDY2VVZZODVPQTNncnRUOXR6OWlWdzJPaE93LVlFQ0dNTmhJVE9mUjk0bE9Zc0I4dThmY3BQZVR5aXJkZVFqMjdaVEl3RVlsaTV2X2t0MkJ0RUE1TUU3bEJNN3ZfME1MTElZdkpBRmlRYlNFM3lpeEdLZi16c1AtRU42R1J5RTdwNUhoa3JHQ3pqNHZHRGhGT1FLVTVhbmJ5NzIyUHRWa3hhUzJn?oc=5",
+      "sent": 0,
+      "ts": "2026-12-30T22:00:42+00:00",
+      "src": "The Block",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum in 2026: A Brutal Market, Quantum Reckoning and Return to Mainnet",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE94Y2FaaUFtY1RKV0w2aVVIczJmSlhMdGl2VjJQU2c1Mk1ic09BUHpQdFdLdnh3Q0tlUEhtU0JZdS1iSThvQnFIS2pPbWd6SmdfSXlXaXBCNEtRZw?oc=5",
+      "sent": 0,
+      "ts": "2026-12-30T21:59:14+00:00",
+      "src": "Cryptonews.net",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum Price Forecast: ETH holds $1,540 as developers advance quantum-safe upgrade",
+      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOZ0xYdTB5cGcwTnBvLWdiNlZ4akpVYnNKTm1RRWRnVVB5MlhpUWYzUW5xS2FPZm1DUnFNZFRFZ00zM1N2V2FndnZDUDA1d3NROWJrcnM1bUJxU1NyQXNIRjh0ak1NMW9FaUhTQXZadnZvSzMtTWo4ZXN3N3dQenNKVjlkTGVCMUFvbUZlUzl1WkZtdEVpRk5tdmNZR2JkaXpieGhORVNnbDAycW9ydlFoN1p1S093RDF0aGZ0bmtuRmVtZTN2aFFBeFJVdXpSSzFFd0w1RHl5QUdUZw?oc=5",
+      "sent": 1,
+      "ts": "2026-12-30T21:39:57+00:00",
+      "src": "FXStreet",
+      "cat": "crypto"
+     },
+     {
+      "title": "How Much Extra Staking Income Would Solana Have Needed to Beat Ethereum?",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdTMyNk9OU2otX2VaWG9TZDBwVWRwR0VrelNSM3ZNMTZLYlJOdGV0LUhrRHNHVEZmcjFBZXJVeC0yNVhWNHZhRnEtOFljbmYwZTlsOUlncTNHNUJDNjVFcTQ3cDlHc2pGTTdNdjkwX1REQ0hlUWNjbmtkS1lhRHJSSGhLTWh6aUdudzBJVFVHd2NwbVNVaDFKYmxrSzlfRGt4RlhHRElBbEJ4QlpPTV83Q2hCUVVBZHRUclBBMHh5MXVka0U2ZUV0ak93?oc=5",
+      "sent": 0,
+      "ts": "2026-12-30T19:30:00+00:00",
+      "src": "24/7 Wall St.",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum researcher claims AI advance that could weaken crypto wallet security",
+      "link": "https://cointelegraph.com/news/ethereum-foundation-researcher-claims-unverified-advance-in-elliptic-curve-cryptography?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "sent": -1,
+      "ts": "2026-12-30T19:09:45+00:00",
+      "src": "Cointelegraph",
+      "cat": "crypto"
+     },
+     {
+      "title": "Frankencoin warns 72 Ethereum addresses to revoke unlimited ZCHF approvals",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE11eEd0Y0dWdVptaFRLWjJhR0NrQ1Z6dmlJVWtYbEtxT0RnanZ3aUllZmlhU09wOVM5My1HbklvekxmbDFTajVJTk9VTlctUmxhUlN0TnBlRWdSYXZ2bWxHVU9RZzJGaXo0cWU0cGJoWTdvS2s0SlE?oc=5",
+      "sent": -1,
+      "ts": "2026-12-30T18:47:34+00:00",
+      "src": "Crypto News",
+      "cat": "crypto"
+     },
+     {
+      "title": "Tokenized Stocks Surge Nearly 8-Fold as Bitcoin, Ethereum Enter New Era",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQMlpQRGRzbXhNMm5rd3NTQWtESFRpNnFkeVpVQkNIUXJiMGhhUVNtcXVMN1RVZ3lCTFlPVnFSYWZnNUVuR1IxdWtFaTJrd2g5a2w1Qk40c3ZIT2xoQjMxRmZpYVpWZ1hfU3dndU9FME1tWFJfMTNINTNDeEM2eHpsa0NLQXU5NGVCZUFCeEVtaGl5bkczWTVwaE9vY01XOGdEUVowZTFfNWFJcl9LR2NhOEQteHdHZ2dOanI4YXpCNDNCSGZkbTdsRkVWU0o?oc=5",
+      "sent": 1,
+      "ts": "2026-12-30T18:33:07+00:00",
+      "src": "Benzinga",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum Researcher Claims a Faster Attack on P-521",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZmo3RGotNXdndklSdW5ON3ZaQ2dQTmdCLTVqR1ZNQmpYNDZjYTBoaEV3TFpwUGR5R2dvSzZVVkEzSmxFdWQxZUpOM0U3aXZHbEY5THpZamNKWE1oQjZNeDN3aG5CZHhlNmtOcDZDLXV6OUpoazZ0ZVJDUGJzMmZHaGI0a0hUTW1vN0pj?oc=5",
+      "sent": 0,
+      "ts": "2026-12-30T18:15:59+00:00",
+      "src": "The Defiant",
+      "cat": "crypto"
+     },
+     {
+      "title": "21Shares Is Closing Its Dogecoin, Ethereum and Solana ETFs",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5wRW9iX3RnLXJjNjBSU0U1M2p2eVhtX0tTMHBGSEVabVY1ZG4zS25uVUV3d3duYzZlemNBY2pIU2YwU252c0E4M29jNjc4b1pBbUVRSmZ6c0l1U05HTl9XZkwwQkRxU3o5X3VkRVp6OUZfem5wLTIwbGJ5VEo?oc=5",
+      "sent": 0,
+      "ts": "2026-12-30T17:01:02+00:00",
+      "src": "Decrypt",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum EIP-8141 gets major overhaul as Vitalik details quantum-safe wallets",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE14di1haEtEZmxQWlh1bjBPcE85ZGZ4X3lSX1lEaHVUcHAtS2N4MjlnVmt3cWZyQTM1T2I3LUx1bWZKSDAtNkcyZDdDUlR1U21sQ09mLXdySnBhcS1zczdMTVJfWjB3Tm53bVl3?oc=5",
+      "sent": 1,
+      "ts": "2026-12-30T16:29:54+00:00",
+      "src": "Crypto News",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum Gains 3.3% in a Week as Analyst Cites Past 250% Rally",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNNktWV1J1RmxDNmdNcV94NmJXOXpneVdiSHExdmJZUjNHaXZDQ0xJWWpoT3ZMS0taWUlEaVBhZlpxaE05LXNLYUdmSG9FU3NUdzZnb1pZZDdTU2lrREVYOFJ5VXZ3U2VEY01FSmxmNkJPemZjRm10WEUzeUFJcmhVREVIWjFveTc0bWtTNzVNRGUwLVd2SmdDOTdXQXBreTNadnJWVHVObFdnTURMaDdWc1MxcnBaWUt0ME1uelVJczI?oc=5",
+      "sent": 1,
+      "ts": "2026-12-30T15:57:44+00:00",
+      "src": "TradingView",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum price gains 3.3% in a week, can ETH repeat its 250% rally?",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4tRXdzSnM2VG5CUTA0dm5TdmdCNzlFeEdMNmtENE5jT1JZdkdhYkdOSnIxTExjSFg1T0o3VDNFMjdBdjhpdGJDWXZVU2F4N3puWGJHY1p2V1IycWZkZWNPZW5Cb2t6ZHVYX3pqR1lZWnVlbjQ?oc=5",
+      "sent": 1,
+      "ts": "2026-12-30T15:55:22+00:00",
+      "src": "Crypto News",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum researcher says AI-assisted method beats standard attack on two elliptic curves, withholds details",
+      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPRzBkZWVvWElkalU3M3Mwc1F5YkVIQTl6MUt3Y1hlT3V0Vk80TkFzcFFmbWFSQTdiSjZBVEhLU2hLd29fRGtjUFI5SVlHVnl0VEFyandER1ppTnNXSXdnSVJtUlpNN1pldjFfYTJEVENzNTc0ZE5rM1JHVnhlcjBpTXR6a19uSVpNbVE4Rk5BZFE4TFFhdWJ6ZGtId19DUzBURVNCUHdfUWt3S2dqd01feXpybm53WlkwbVl3WFk5aVRPck1aRG1aZ0RvTklqdkxBdDFObG0waGhuWHQwMHFNaVBBMG1NWkplOXFwUmYxVmRYZkxDU2JR?oc=5",
+      "sent": 0,
+      "ts": "2026-12-30T15:40:48+00:00",
+      "src": "The Block",
+      "cat": "crypto"
+     }
+    ],
+    "minggu_ini": [
+     {
+      "title": "Ethereum Splits Hegot\u00e1 to Speed Up Validator Key Switch",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQQTM2aEFic0Y2Y284ZlVRV0hWWGk5ZXVpWU5xcUQ2aHBMX1Y3MVZLcDQ0eTBPdmR5c1J0eVhWYU9nT0JURXgxZk9melpUeUtld0dBY2wtY3R4dWc4S2hyOXhmbHNZN0Fqd0QxNV9vTmw4Ny1rd3hHLXgyNEZMdmJNS3FZcVpWLVF0a0lFTkxwU0dqLW43ZXpaTg?oc=5",
+      "sent": 0,
+      "ts": "2026-12-29T23:51:20+00:00",
+      "src": "The Defiant",
+      "cat": "crypto"
+     },
+     {
+      "title": "21shares to Close Ethereum, Solana and Dogecoin ETFs, Bringing January Closures to Nine",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPeVU2andveGg3eUJkcU5vWS16OE1WaFpZRnZEQW52d1BwYjktUm96amtjeThJcTQ2T0RQTURLczRIT0Q4OXlQZG1tOTRmY0Y3M09BbER5TFpfOUtUaldWYnRjaTFGdWVpUndfTkNSalZ1Wkw2Mkxwb180VDQ2LUtCd3JzX04tOVVfTnZuWmJCM2ppZEtmLWVhYUZsT2FyY1VKSFZDLThCNA?oc=5",
+      "sent": -1,
+      "ts": "2026-12-29T23:48:00+00:00",
+      "src": "Yahoo Finance",
+      "cat": "crypto"
+     },
+     {
+      "title": "Initia is shutting down its blockchain and moving INIT to Ethereum",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQWDByQVROX3N5bTZGWVJwT2I2VUIyQUd5djlEc2FSaHRhRDZ4VXk0NDhzdTdQMTItV2Q3bnpnQnRBeklwWUpWdXNsQmtSLWdkZTNDWlltVnlJRWIwdlJ3NHg3aVBtNjVIMHpzUFI2SVVlbWk4dkcyU2cxN21CTzM2VTJGeUVrVFUxS21VZERJSzZ6R1JIUGs2ZUFR?oc=5",
+      "sent": 0,
+      "ts": "2026-12-29T20:55:28+00:00",
+      "src": "Startup Fortune",
+      "cat": "crypto"
+     },
+     {
+      "title": "Could 5 Ethereum or 10,000 XRP Eventually Become a Six-Figure Holding?",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdXA1X1N4cTFHT2huemMzczlhOUdVdkdvaWhPUm5vNGxqeWNKeHFqUGx4NW9ZSXBXWW5OYS1DS2VhRGpPY2hCb1lIQ3V1SW51ZG5TVFkzM2w2TFJ0WUxqSzNJNS1ZQTZ6eFBaNm5JVlhVMlpBVHFxMlFjYy1xZTRISjNZRnhUdUhIaTdObWpTVjhQUQ?oc=5",
+      "sent": 0,
+      "ts": "2026-12-29T19:21:30+00:00",
+      "src": "Yahoo Finance",
+      "cat": "crypto"
+     },
+     {
+      "title": "Initia Shuts Down Layer 1, Plans INIT Move to Ethereum",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRG1Kd0dfYWRPSzFiODdUTkhuUWIxaVN1WjRnTVZ0bDh1QUFsQzNNX3poYU82N1FSZFdiNEdSVVVRSEJmLUlUSFd4YVlJbFptZFc0MmZtOXZ6UVQtU3U0T0tTZFo4bW5PNi1FV2FoTzcyLU1Ua2c1bmpUeGNyMnNkZ2poMzhoLTVvb0ZGb2I2SjV1YXVXaG1j?oc=5",
+      "sent": 0,
+      "ts": "2026-12-29T19:18:29+00:00",
+      "src": "The Defiant",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum Price Forecast: Whales accumulate 537K ETH as US demand remains weak",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNajRBaWp6b2p6Q0h4RkMxU3JGWXFhMTF5ZVp6OWhvNG93VHhSM2k4Y0hVaGNlUUhTSzlXb00tYWx1dkFuSTl1T29YMGQ3UnhOR29lQllxOWdoZjhfRFNXLTVzNkhIa1NxU3VxczdTSjMtcGxET1VrU1hxX05KMURZTk5Gd21kYnhHXzJhdW5fY1J3MHdFc3dMMnA4eUl0Uk82NGNCNGFQQjB6dk90RFVxWEhLTmk0Zm5mUTZ4NUhsSU5QSm9kelJrb3VHME1DWlA1V3c?oc=5",
+      "sent": -1,
+      "ts": "2026-12-29T18:55:05+00:00",
+      "src": "FXStreet",
+      "cat": "crypto"
+     },
+     {
+      "title": "Zcash and Ethereum Pick Very Different Quantum Defenses After US Warning",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5mODRldEZyb00tTkR3UTE0Mko0ejE0M1pxS0tyZXZmMVFHb1RSYW4weGl4Zm1IcU9kZm0xeG41MUJkbnNkUTg1bFlXYjdGdHdDSlJyeTNvMWJjeEhOV3ItNzBrR0oxTkxBVXc?oc=5",
+      "sent": 0,
+      "ts": "2026-12-29T18:28:52+00:00",
+      "src": "BeInCrypto",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum\u2019s Hegot\u00e1 upgrade could be split to speed up quantum protection",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9ibzdMQ0QxLVlsRE05dzdQcTMwWUNYbE56WEtpUEQxSFdWQVVuSk9ORDVJbGU1RDhyQW5pSE5vZUpLM0ZfUTZIeVpIM1RIWUdQdmxzR1hUeGFHS3VOVVBMeEZrNERYVEhXWV9DeGF2dnB3QTFQblE?oc=5",
+      "sent": 1,
+      "ts": "2026-12-29T18:22:09+00:00",
+      "src": "Crypto News",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum Price Forecast: ETH-USD Holds $1,521 Floor, $1,750 Target Needs $1,624 Break Before Glamsterdam",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPeXRNeGl1cGg2UjFoVEFOQXhOTnNmQUFfdTFETm1nWm5KQ05nU2t2SWJlS0xBMjEzTlFoV2hLSVJFWnVNbVEtRmpRMFlYaUhGTzhGQ3ZxVnBqU3RFVHRNb1oySUIxMGdHbjA4eTB4dDdsZVZ4aEE2bXVoS005ZWhKUUFnb3VyQjNkbVFMNG10SnJKT1Zja0NFLUxHY1hQNzFxWWY3WnZoSERMMGRWbjVMc0x6Nkp1bHpLTFUteA?oc=5",
+      "sent": 0,
+      "ts": "2026-12-29T17:48:36+00:00",
+      "src": "TradingNEWS",
+      "cat": "crypto"
+     },
+     {
+      "title": "Initia sunsets blockchain after losing $6.8 million in string of exploits, migrates token to Ethereum",
+      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOOVl2RnNSMXptV2RTakRIRjV1dlFLajhRaFNVdXV3X3dQQldoMGVBa3dRTHktRlhsbV9mT0t4MWpzbVhJME52VWpTa21JSU4xdVNMU0x2Q3c1UG1hQnVlN003dllybkZpWFdwcEdoWnpJMEpjMVVlNmlLdnQzb21jM2RJdTlDVjEwZENwYWY1b3dPejJUbVpsUHFZdkVYVmtHTUpZRE02and1WmdGZjdrOGVXZ1J5WG5vWTk1Uk1PX1U0QlNZT0pDQi1mQWdYV1JzeUFlZ0Z3NDZ3Zw?oc=5",
+      "sent": -1,
+      "ts": "2026-12-29T16:17:58+00:00",
+      "src": "The Block",
+      "cat": "crypto"
+     },
+     {
+      "title": "What Would It Take for Ethereum to Return to $2,500?",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPakJ3Yy1HQ0xEdk1NYWxPYjFpMHZTMGJYQjVjUHlYcWdidF9nTEZGMXotenIxZXZVbTVSV24yakQwdzRWWFRIN3FxSjRPNXl1N2dnVll0S3ZQQ3RZTmE3N2RJNF9ybW5sbjFDS2lQVXlKZVl4U0NNTnZBWlJGODFZaDZnRm1FdUJCYThiaWZTei1NcF9RcVJ0WjEyUFRTVXNuM3lDaGJzT0x0MWNk?oc=5",
+      "sent": 0,
+      "ts": "2026-12-29T15:51:00+00:00",
+      "src": "24/7 Wall St.",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum Foundation Tells Validators to Update Before a Slashing Penalty Pause on Jan. 7",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPdktKZWtmMEx3Mlo3TV9XMllHN0Z3b0dINmN6bnRQVHdjNXVFUDZVMHl0cTI0S0xHbGxBR2NvQVBrQTFFQTlCRnZ6TlpwZGppOGFQalhWUDZudmFQcU4tSWJtTDBOTWt4cHduVFBBc1FGSTZjb0lab1h4VDNVYlRSV2NqU1k5Q01YNjd2UXpYaUFfX2dWSTdlLVZXU1FpWDNoY3I4SURRTFR3ZWNXSzBjR1A3ellEZGs?oc=5",
+      "sent": 0,
+      "ts": "2026-12-29T15:45:00+00:00",
+      "src": "unchainedcrypto.com",
+      "cat": "crypto"
+     },
+     {
+      "title": "Ethereum Could Pull Off a New Year\u2019s Eve Breakout at Just $1,600",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVjM2OFdmY0x4eU00NkNuU1NNT1VYTWhaYzd6NDNtcFRWem5Jamp2Q3BQVTNHWWpNc2tSRUt2MVFrRFJDOWdIOHpRalI4T2c5VkVxQjJhc2EySUFMWEFPZERNdU1nWE55VzJ4bXlfbDZlUVFRVnJIdzBiMTVsU1RRaW5TWHl5bEF1NWhqOURHOHVMWDZuZkhRTkRlQUtrUEF5ZE43cVhUS1ItenVOd3FYdFc5Q0REckpvamZTWEtn?oc=5",
+      "sent": 1,
+      "ts": "2026-12-29T15:20:32+00:00",
+      "src": "TradingView",
+      "cat": "crypto"
+     },
+     {
+      "title": "Current price of Ethereum for December 29, 2026",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE02bG00bEttdWcxZ2tPaTVmc1g5ZWw3Ymh2bGl0TktQSzBlTTlLeVRfdjFGQUI4UzhuTTFTN3lLaG5ZZ1FXVzF2cEVIWVlwLWp0QlhQaHMxT09oNDVNQUo4WnZpdXU3QXpr?oc=5",
+      "sent": 0,
+      "ts": "2026-12-29T14:00:00+00:00",
+      "src": "Fortune",
+      "cat": "crypto"
+     },
+     {
+      "title": "Starknet L1 to replace Ethereum as settlement layer months after launch",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9pOElwQnRudkFIREg2dFJhQ2NMd2tXb3FnQ1lkYlN6Y3UycmFZVFBYbUpNLVB3bjJzblN3ZGVjYjBDOEQ0VjlUOTA2R0tkWms4azJUM2FaMnhCSFRSUm1ESU1tbTdVZnBxU2N4OA?oc=5",
+      "sent": 0,
+      "ts": "2026-12-29T13:57:13+00:00",
+      "src": "Crypto News",
+      "cat": "crypto"
+     }
+    ]
+   },
+   "bias_since": "2026-12-31T14:44+00:00",
+   "accuracy": {
+    "n": 0,
+    "hit_rate": null,
+    "range_n": 0,
+    "range_rate": null,
+    "recent": []
+   }
+  }
+ },
+ "sectors": {
+  "updated": "2026-12-31T14:44+00:00",
+  "market_ratio": 0.89,
+  "list": [
+   {
+    "name": "BTC & ETH",
+    "volume": 41121625950,
+    "ratio": 0.77,
+    "change_24h": 4.15,
+    "up": 2,
+    "n": 2,
+    "top_share": 76,
+    "top": "BTC",
+    "ratio_cover": 100,
+    "coins": [
+     {
+      "id": "bitcoin",
+      "symbol": "BTC",
+      "name": "Bitcoin",
+      "price": 50904,
+      "volume": 31084798069,
+      "mcap": 1024406360064,
+      "change_24h": 4.25,
+      "ratio": 0.78,
+      "odd": false
+     },
+     {
+      "id": "ethereum",
+      "symbol": "ETH",
+      "name": "Ethereum",
+      "price": 1640.45,
+      "volume": 10036827881,
+      "mcap": 200713218555,
+      "change_24h": 3.66,
+      "ratio": 0.74,
+      "odd": false
+     }
+    ]
+   },
+   {
+    "name": "Layer 1 (altcoin)",
+    "volume": 7137899122,
+    "ratio": 1.01,
+    "change_24h": 1.32,
+    "up": 19,
+    "n": 27,
+    "top_share": 43,
+    "top": "SOL",
+    "ratio_cover": 98,
+    "coins": [
+     {
+      "id": "solana",
+      "symbol": "SOL",
+      "name": "Solana",
+      "price": 62.33,
+      "volume": 3091247870,
+      "mcap": 37189917818,
+      "change_24h": 3.07,
+      "ratio": 0.99,
+      "odd": false
+     },
+     {
+      "id": "ripple",
+      "symbol": "XRP",
+      "name": "XRP",
+      "price": 0.756062,
+      "volume": 1322503473,
+      "mcap": 48156870078,
+      "change_24h": 0.12,
+      "ratio": 0.89,
+      "odd": false
+     },
+     {
+      "id": "near",
+      "symbol": "NEAR",
+      "name": "NEAR Protocol",
+      "price": 2.64,
+      "volume": 610747042,
+      "mcap": 3473597872,
+      "change_24h": 6.84,
+      "ratio": 1.13,
+      "odd": false
+     },
+     {
+      "id": "cardano",
+      "symbol": "ADA",
+      "name": "Cardano",
+      "price": 0.129873,
+      "volume": 398503050,
+      "mcap": 4886776889,
+      "change_24h": 3.07,
+      "ratio": 1.38,
+      "odd": false
+     },
+     {
+      "id": "sui",
+      "symbol": "SUI",
+      "name": "Sui",
+      "price": 0.568724,
+      "volume": 314143683,
+      "mcap": 2362679934,
+      "change_24h": 1.33,
+      "ratio": 1.35,
+      "odd": false
+     },
+     {
+      "id": "tron",
+      "symbol": "TRX",
+      "name": "TRON",
+      "price": 0.286696,
+      "volume": 250379396,
+      "mcap": 27266076735,
+      "change_24h": 0.32,
+      "ratio": 0.63,
+      "odd": false
+     },
+     {
+      "id": "litecoin",
+      "symbol": "LTC",
+      "name": "Litecoin",
+      "price": 41.34,
+      "volume": 190910804,
+      "mcap": 3223828988,
+      "change_24h": 3.08,
+      "ratio": 0.7,
+      "odd": false
+     },
+     {
+      "id": "avalanche-2",
+      "symbol": "AVAX",
+      "name": "Avalanche",
+      "price": 5.63,
+      "volume": 163208286,
+      "mcap": 2516671804,
+      "change_24h": -0.03,
+      "ratio": 1.49,
+      "odd": false
+     },
+     {
+      "id": "stellar",
+      "symbol": "XLM",
+      "name": "Stellar",
+      "price": 0.108948,
+      "volume": 111402256,
+      "mcap": 3894890783,
+      "change_24h": -1.02,
+      "ratio": 0.88,
+      "odd": false
+     },
+     {
+      "id": "bitcoin-cash",
+      "symbol": "BCH",
+      "name": "Bitcoin Cash",
+      "price": 188.3,
+      "volume": 92972006,
+      "mcap": 3791979592,
+      "change_24h": 1.39,
+      "ratio": 0.73,
+      "odd": false
+     },
+     {
+      "id": "mina-protocol",
+      "symbol": "MINA",
+      "name": "Mina Protocol",
+      "price": 0.04406466,
+      "volume": 92114013,
+      "mcap": 56880076,
+      "change_24h": 22.06,
+      "ratio": 32.2,
+      "odd": false
+     },
+     {
+      "id": "polkadot",
+      "symbol": "DOT",
+      "name": "Polkadot",
+      "price": 0.540422,
+      "volume": 64146691,
+      "mcap": 928699934,
+      "change_24h": 0.26,
+      "ratio": 0.81,
+      "odd": false
+     },
+     {
+      "id": "unit-bitcoin",
+      "symbol": "UBTC",
+      "name": "Unit Bitcoin",
+      "price": 50981,
+      "volume": 62663912,
+      "mcap": 28614958,
+      "change_24h": 4.25,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "hedera-hashgraph",
+      "symbol": "HBAR",
+      "name": "Hedera",
+      "price": 0.04482409,
+      "volume": 62474399,
+      "mcap": 1987869314,
+      "change_24h": -1.36,
+      "ratio": 1.02,
+      "odd": false
+     },
+     {
+      "id": "the-open-network",
+      "symbol": "GRAM",
+      "name": "Gram (prev. Toncoin)",
+      "price": 0.688902,
+      "volume": 37071140,
+      "mcap": 2027023134,
+      "change_24h": -0.26,
+      "ratio": 0.88,
+      "odd": false
+     },
+     {
+      "id": "internet-computer",
+      "symbol": "ICP",
+      "name": "Internet Computer",
+      "price": 1.45,
+      "volume": 32610047,
+      "mcap": 810566636,
+      "change_24h": 1.67,
+      "ratio": 1.1,
+      "odd": false
+     },
+     {
+      "id": "atlantis-coin-2",
+      "symbol": "ATC",
+      "name": "Atlantis Coin",
+      "price": 4363.18,
+      "volume": 32283869,
+      "mcap": 0,
+      "change_24h": 0,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "canton-network",
+      "symbol": "CC",
+      "name": "Canton",
+      "price": 0.101314,
+      "volume": 32079677,
+      "mcap": 4084098455,
+      "change_24h": 3.91,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "plasma",
+      "symbol": "XPL",
+      "name": "Plasma",
+      "price": 0.02538986,
+      "volume": 29295336,
+      "mcap": 132365541,
+      "change_24h": -2.7,
+      "ratio": 0.7,
+      "odd": false
+     },
+     {
+      "id": "aptos",
+      "symbol": "APT",
+      "name": "Aptos",
+      "price": 0.333693,
+      "volume": 22892739,
+      "mcap": 298900561,
+      "change_24h": 0.05,
+      "ratio": 1.05,
+      "odd": false
+     },
+     {
+      "id": "monad",
+      "symbol": "MON",
+      "name": "Monad",
+      "price": 0.00890509,
+      "volume": 22314967,
+      "mcap": 241164064,
+      "change_24h": -6.05,
+      "ratio": 0.86,
+      "odd": false
+     },
+     {
+      "id": "ethereum-classic",
+      "symbol": "ETC",
+      "name": "Ethereum Classic",
+      "price": 4.89,
+      "volume": 21464386,
+      "mcap": 780022001,
+      "change_24h": 3.72,
+      "ratio": 0.8,
+      "odd": false
+     },
+     {
+      "id": "celestia",
+      "symbol": "TIA",
+      "name": "Celestia",
+      "price": 0.253652,
+      "volume": 19303890,
+      "mcap": 254499394,
+      "change_24h": 2.29,
+      "ratio": 0.6,
+      "odd": false
+     },
+     {
+      "id": "sonic-3",
+      "symbol": "S",
+      "name": "Sonic",
+      "price": 0.02587909,
+      "volume": 18689171,
+      "mcap": 113402009,
+      "change_24h": 1.13,
+      "ratio": 1.69,
+      "odd": false
+     },
+     {
+      "id": "midnight-3",
+      "symbol": "NIGHT",
+      "name": "Midnight",
+      "price": 0.04292842,
+      "volume": 15393640,
+      "mcap": 712726150,
+      "change_24h": 0.22,
+      "ratio": 0.8,
+      "odd": false
+     }
+    ]
+   },
+   {
+    "name": "DeFi",
+    "volume": 1875103126,
+    "ratio": 1.39,
+    "change_24h": 1.47,
+    "up": 17,
+    "n": 26,
+    "top_share": 17,
+    "top": "ENA",
+    "ratio_cover": 84,
+    "coins": [
+     {
+      "id": "ethena",
+      "symbol": "ENA",
+      "name": "Ethena",
+      "price": 0.129048,
+      "volume": 326845285,
+      "mcap": 1754247956,
+      "change_24h": 3.17,
+      "ratio": 1.24,
+      "odd": false
+     },
+     {
+      "id": "uniswap",
+      "symbol": "UNI",
+      "name": "Uniswap",
+      "price": 4.97,
+      "volume": 320124940,
+      "mcap": 3004607857,
+      "change_24h": 3.42,
+      "ratio": 1.08,
+      "odd": false
+     },
+     {
+      "id": "magma-finance",
+      "symbol": "MAGMA",
+      "name": "Magma Finance",
+      "price": 4.24,
+      "volume": 247198042,
+      "mcap": 797917735,
+      "change_24h": -2.26,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "pump-fun",
+      "symbol": "PUMP",
+      "name": "Pump.fun",
+      "price": 0.00368536,
+      "volume": 181130330,
+      "mcap": 1276439710,
+      "change_24h": 5.37,
+      "ratio": 1.76,
+      "odd": false
+     },
+     {
+      "id": "aave",
+      "symbol": "AAVE",
+      "name": "Aave",
+      "price": 96.94,
+      "volume": 146659130,
+      "mcap": 1497933474,
+      "change_24h": 1.5,
+      "ratio": 0.88,
+      "odd": false
+     },
+     {
+      "id": "thorchain",
+      "symbol": "RUNE",
+      "name": "THORChain",
+      "price": 0.481578,
+      "volume": 108294074,
+      "mcap": 158120904,
+      "change_24h": -3.57,
+      "ratio": 3.28,
+      "odd": false
+     },
+     {
+      "id": "ondo-finance",
+      "symbol": "ONDO",
+      "name": "Ondo",
+      "price": 0.139668,
+      "volume": 67201000,
+      "mcap": 680400497,
+      "change_24h": -5.46,
+      "ratio": 0.7,
+      "odd": false
+     },
+     {
+      "id": "aero",
+      "symbol": "AERO",
+      "name": "Aero",
+      "price": 0.436485,
+      "volume": 60734157,
+      "mcap": 347830584,
+      "change_24h": 7.37,
+      "ratio": 1.63,
+      "odd": false
+     },
+     {
+      "id": "injective-protocol",
+      "symbol": "INJ",
+      "name": "Injective",
+      "price": 5.21,
+      "volume": 57288414,
+      "mcap": 520750268,
+      "change_24h": 2.59,
+      "ratio": 0.71,
+      "odd": false
+     },
+     {
+      "id": "home",
+      "symbol": "HOME",
+      "name": "HOME",
+      "price": 0.00767626,
+      "volume": 47473854,
+      "mcap": 33817506,
+      "change_24h": -47.92,
+      "ratio": 2.81,
+      "odd": false
+     },
+     {
+      "id": "cow-protocol",
+      "symbol": "COW",
+      "name": "CoW Protocol",
+      "price": 0.142679,
+      "volume": 31064142,
+      "mcap": 81967216,
+      "change_24h": 12.12,
+      "ratio": 14.73,
+      "odd": false
+     },
+     {
+      "id": "instadapp",
+      "symbol": "FLUID",
+      "name": "Fluid",
+      "price": 1.4,
+      "volume": 28526629,
+      "mcap": 117132970,
+      "change_24h": 24.98,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "curve-dao-token",
+      "symbol": "CRV",
+      "name": "Curve DAO",
+      "price": 0.132119,
+      "volume": 27216685,
+      "mcap": 211359529,
+      "change_24h": -3.37,
+      "ratio": 0.66,
+      "odd": false
+     },
+     {
+      "id": "sei-network",
+      "symbol": "SEI",
+      "name": "Sei",
+      "price": 0.03055017,
+      "volume": 22393870,
+      "mcap": 205881975,
+      "change_24h": 1.86,
+      "ratio": 1.14,
+      "odd": false
+     },
+     {
+      "id": "just",
+      "symbol": "JST",
+      "name": "JUST",
+      "price": 0.174889,
+      "volume": 22119056,
+      "mcap": 1166686996,
+      "change_24h": -8.03,
+      "ratio": 1.24,
+      "odd": false
+     },
+     {
+      "id": "ether-fi",
+      "symbol": "ETHFI",
+      "name": "Ether.fi",
+      "price": 0.332284,
+      "volume": 21278852,
+      "mcap": 331797534,
+      "change_24h": -0.42,
+      "ratio": 1.1,
+      "odd": false
+     },
+     {
+      "id": "lido-dao",
+      "symbol": "LDO",
+      "name": "Lido DAO",
+      "price": 0.223593,
+      "volume": 20399342,
+      "mcap": 183999991,
+      "change_24h": -1.42,
+      "ratio": 1.28,
+      "odd": false
+     },
+     {
+      "id": "meteora",
+      "symbol": "MET",
+      "name": "Meteora",
+      "price": 0.1834,
+      "volume": 20170266,
+      "mcap": 106110069,
+      "change_24h": 7.85,
+      "ratio": 2.26,
+      "odd": false
+     },
+     {
+      "id": "kamino",
+      "symbol": "KMNO",
+      "name": "Kamino",
+      "price": 0.02064377,
+      "volume": 18960927,
+      "mcap": 131003127,
+      "change_24h": 14.6,
+      "ratio": 2.68,
+      "odd": false
+     },
+     {
+      "id": "o1-exchange",
+      "symbol": "O",
+      "name": "o1.exchange",
+      "price": 0.150003,
+      "volume": 16527329,
+      "mcap": 23996264,
+      "change_24h": 0.06,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "amp-token",
+      "symbol": "AMP",
+      "name": "Amp",
+      "price": 0.00047565,
+      "volume": 14869131,
+      "mcap": 42704693,
+      "change_24h": 8.85,
+      "ratio": 6.54,
+      "odd": false
+     },
+     {
+      "id": "sky",
+      "symbol": "SKY",
+      "name": "Sky",
+      "price": 0.04386444,
+      "volume": 14827434,
+      "mcap": 1012239199,
+      "change_24h": -0.52,
+      "ratio": 0.87,
+      "odd": false
+     },
+     {
+      "id": "ark-3",
+      "symbol": "ARK",
+      "name": "ARK",
+      "price": 6.39,
+      "volume": 14485796,
+      "mcap": 0,
+      "change_24h": 0.29,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "morpho",
+      "symbol": "MORPHO",
+      "name": "Morpho",
+      "price": 1.55,
+      "volume": 14029940,
+      "mcap": 1097304533,
+      "change_24h": 3.59,
+      "ratio": 0.92,
+      "odd": false
+     },
+     {
+      "id": "1inch",
+      "symbol": "1INCH",
+      "name": "1INCH",
+      "price": 0.051431,
+      "volume": 13315782,
+      "mcap": 73221013,
+      "change_24h": 1.68,
+      "ratio": 0.5,
+      "odd": false
+     }
+    ]
+   },
+   {
+    "name": "RWA",
+    "volume": 1276895128,
+    "ratio": 0.86,
+    "change_24h": -0.63,
+    "up": 6,
+    "n": 25,
+    "top_share": 50,
+    "top": "FIGR_HELOC",
+    "ratio_cover": 32,
+    "coins": [
+     {
+      "id": "figure-heloc",
+      "symbol": "FIGR_HELOC",
+      "name": "Figure Heloc",
+      "price": 1.027,
+      "volume": 637349199,
+      "mcap": 29759733393,
+      "change_24h": -0.7,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "algorand",
+      "symbol": "ALGO",
+      "name": "Algorand",
+      "price": 0.113703,
+      "volume": 96395050,
+      "mcap": 1033353887,
+      "change_24h": -4.46,
+      "ratio": 0.96,
+      "odd": false
+     },
+     {
+      "id": "pax-gold",
+      "symbol": "PAXG",
+      "name": "PAX Gold",
+      "price": 3562.57,
+      "volume": 88677373,
+      "mcap": 1540228570,
+      "change_24h": 0.87,
+      "ratio": 0.99,
+      "odd": false
+     },
+     {
+      "id": "quant-network",
+      "symbol": "QNT",
+      "name": "Quant",
+      "price": 116.58,
+      "volume": 44495396,
+      "mcap": 1696457090,
+      "change_24h": 2.16,
+      "ratio": 0.92,
+      "odd": false
+     },
+     {
+      "id": "maya-preferred-223",
+      "symbol": "MPRA",
+      "name": "Maya Preferred PRA",
+      "price": 6473242003,
+      "volume": 44137801,
+      "mcap": 0,
+      "change_24h": 0.19,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "direxion-daily-semiconductor-bull-3x-shares-etf-rstock",
+      "symbol": "RSOXL",
+      "name": "Direxion Daily Semi Bull 3X ETF Tokenized Stock (Reality)",
+      "price": 34.06,
+      "volume": 41805377,
+      "mcap": 21790007,
+      "change_24h": -8.11,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "nvidia-bstocks",
+      "symbol": "NVDAB",
+      "name": "NVIDIA (bStocks Tokenized Stock)",
+      "price": 136.01,
+      "volume": 40299184,
+      "mcap": 160770702,
+      "change_24h": -1.51,
+      "ratio": 0.77,
+      "odd": false
+     },
+     {
+      "id": "semicon-bull-3x-etf-bstocks-tokenized-stock",
+      "symbol": "SOXLB",
+      "name": "Semicon Bull 3X ETF (bStocks Tokenized ETF)",
+      "price": 34.46,
+      "volume": 37801824,
+      "mcap": 40324692,
+      "change_24h": -8.11,
+      "ratio": 0.74,
+      "odd": false
+     },
+     {
+      "id": "collect-on-fanable",
+      "symbol": "COLLECT",
+      "name": "Collect on Fanable",
+      "price": 0.03828126,
+      "volume": 30015873,
+      "mcap": 20557036,
+      "change_24h": -4.75,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "nvidia-coinbase-tokenized-stock",
+      "symbol": "NVDAC",
+      "name": "NVIDIA (Coinbase Tokenized Stock)",
+      "price": 135.9,
+      "volume": 25456922,
+      "mcap": 16219980,
+      "change_24h": -1.51,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "south-korea-bull-3x-etf-bstocks-tokenized-stock",
+      "symbol": "KORUB",
+      "name": "South Korea Bull 3X ETF (bStocks Tokenized ETF)",
+      "price": 5.87,
+      "volume": 21514528,
+      "mcap": 8248645,
+      "change_24h": -3.24,
+      "ratio": 0.98,
+      "odd": false
+     },
+     {
+      "id": "sandisk-bstocks-tokenized-stock",
+      "symbol": "SNDKB",
+      "name": "SanDisk (bStocks Tokenized Stock)",
+      "price": 85.99,
+      "volume": 20035955,
+      "mcap": 50812075,
+      "change_24h": -1.91,
+      "ratio": 1.23,
+      "odd": false
+     },
+     {
+      "id": "direxion-semiconductor-bear-3x-etf-bstocks-tokenized-stock",
+      "symbol": "SOXSB",
+      "name": "Direxion Semiconductor Bear 3X ETF (bStocks Tokenized ETF)",
+      "price": 41.47,
+      "volume": 19009450,
+      "mcap": 4852232,
+      "change_24h": 8.67,
+      "ratio": 0.64,
+      "odd": true
+     },
+     {
+      "id": "anthropic-pbc-coinbase-tokenized-stock",
+      "symbol": "ANTC",
+      "name": "Anthropic, PBC (Coinbase Tokenized Stock)",
+      "price": 147.17,
+      "volume": 18560473,
+      "mcap": 2517651,
+      "change_24h": -4.07,
+      "ratio": null,
+      "odd": true
+     },
+     {
+      "id": "microstrategy-coinbase-tokenized-stock",
+      "symbol": "MSTRC",
+      "name": "MicroStrategy (Coinbase Tokenized Stock)",
+      "price": 67.14,
+      "volume": 17333320,
+      "mcap": 2239337,
+      "change_24h": 3.97,
+      "ratio": null,
+      "odd": true
+     },
+     {
+      "id": "sandisk-coinbase-tokenized-stock",
+      "symbol": "SNDKC",
+      "name": "SanDisk (Coinbase Tokenized Stock)",
+      "price": 686.06,
+      "volume": 17314791,
+      "mcap": 2066949,
+      "change_24h": -1.86,
+      "ratio": null,
+      "odd": true
+     },
+     {
+      "id": "graniteshares-2x-short-nvda-daily-etf-rstock",
+      "symbol": "RNVD",
+      "name": "GraniteShares ETF Trust GraniteShares 2x Short NVDA Daily ETF Tokenized Stock (Reality)",
+      "price": 4.49,
+      "volume": 15548470,
+      "mcap": 45906,
+      "change_24h": 2.99,
+      "ratio": null,
+      "odd": true
+     },
+     {
+      "id": "roundhill-t-rex-2x-long-dram-daily-target-etf-rstock",
+      "symbol": "RRAM",
+      "name": "Roundhill T-REX 2X Long DRAM Daily Target ETF Tokenized Stock (Reality)",
+      "price": 4.2,
+      "volume": 14281211,
+      "mcap": 154702,
+      "change_24h": -4.34,
+      "ratio": null,
+      "odd": true
+     },
+     {
+      "id": "anthropic-bstocks-tokenized-stock",
+      "symbol": "ANTB",
+      "name": "Anthropic (bStocks Tokenized Stock)",
+      "price": 147.15,
+      "volume": 13844662,
+      "mcap": 28588842,
+      "change_24h": -4.33,
+      "ratio": 0.82,
+      "odd": false
+     },
+     {
+      "id": "nvidia-robinhood-tokenized-stock",
+      "symbol": "NVDA",
+      "name": "NVIDIA \u2022 Robinhood Token",
+      "price": 135.83,
+      "volume": 13837333,
+      "mcap": 21148893,
+      "change_24h": -1.51,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "spdr-s-p-500-etf-trust-robinhood-tokenized-stock",
+      "symbol": "SPY",
+      "name": "SPDR S&P 500 ETF Trust \u2022 Robinhood Token",
+      "price": 725.95,
+      "volume": 13264467,
+      "mcap": 19339476,
+      "change_24h": -1.5,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "nvidia-xstock",
+      "symbol": "NVDAX",
+      "name": "NVIDIA xStock",
+      "price": 135.9,
+      "volume": 13206769,
+      "mcap": 151404634,
+      "change_24h": -1.64,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "spacex-bstocks-tokenized-stock",
+      "symbol": "SPCXB",
+      "name": "SpaceX (bStocks Tokenized Stock)",
+      "price": 151.69,
+      "volume": 12844058,
+      "mcap": 120300223,
+      "change_24h": -1.88,
+      "ratio": 0.75,
+      "odd": false
+     },
+     {
+      "id": "strategy-tokenized-bstocks",
+      "symbol": "MSTRB",
+      "name": "Strategy (bStocks Tokenized Stock)",
+      "price": 67.58,
+      "volume": 12724791,
+      "mcap": 24595627,
+      "change_24h": 5.03,
+      "ratio": 0.85,
+      "odd": false
+     },
+     {
+      "id": "invesco-qqq-rstock",
+      "symbol": "RQQQ",
+      "name": "Invesco QQQ ETF Tokenized Stock (Reality)",
+      "price": 663.98,
+      "volume": 11269369,
+      "mcap": 12280123,
+      "change_24h": -1.76,
+      "ratio": null,
+      "odd": false
+     }
+    ]
+   },
+   {
+    "name": "Privacy",
+    "volume": 1228545671,
+    "ratio": 1.47,
+    "change_24h": 6.6,
+    "up": 2,
+    "n": 3,
+    "top_share": 96,
+    "top": "ZEC",
+    "ratio_cover": 96,
+    "coins": [
+     {
+      "id": "zcash",
+      "symbol": "ZEC",
+      "name": "Zcash",
+      "price": 1043.26,
+      "volume": 1178809579,
+      "mcap": 17804589292,
+      "change_24h": 8.51,
+      "ratio": 1.47,
+      "odd": false
+     },
+     {
+      "id": "monero",
+      "symbol": "XMR",
+      "name": "Monero",
+      "price": 401.75,
+      "volume": 46334690,
+      "mcap": 7574058415,
+      "change_24h": 2.16,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "verge",
+      "symbol": "XVG",
+      "name": "Verge",
+      "price": 0.00135404,
+      "volume": 3401402,
+      "mcap": 22352770,
+      "change_24h": -11.68,
+      "ratio": 1.73,
+      "odd": false
+     }
+    ]
+   },
+   {
+    "name": "DEX perpetual",
+    "volume": 1146930999,
+    "ratio": 1.39,
+    "change_24h": 7.32,
+    "up": 15,
+    "n": 23,
+    "top_share": 79,
+    "top": "HYPE",
+    "ratio_cover": 92,
+    "coins": [
+     {
+      "id": "hyperliquid",
+      "symbol": "HYPE",
+      "name": "Hyperliquid",
+      "price": 70.92,
+      "volume": 901503010,
+      "mcap": 16654677348,
+      "change_24h": 8.33,
+      "ratio": 1.56,
+      "odd": false
+     },
+     {
+      "id": "lighter",
+      "symbol": "LIT",
+      "name": "Lighter",
+      "price": 2.46,
+      "volume": 61977526,
+      "mcap": 616323189,
+      "change_24h": 8.49,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "aster-2",
+      "symbol": "ASTER",
+      "name": "Aster",
+      "price": 0.399744,
+      "volume": 43777372,
+      "mcap": 1011422200,
+      "change_24h": 1.81,
+      "ratio": 0.48,
+      "odd": false
+     },
+     {
+      "id": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "name": "Jupiter",
+      "price": 0.199146,
+      "volume": 32798103,
+      "mcap": 677458049,
+      "change_24h": 1.42,
+      "ratio": 0.71,
+      "odd": false
+     },
+     {
+      "id": "pancakeswap-token",
+      "symbol": "CAKE",
+      "name": "PancakeSwap",
+      "price": 1.52,
+      "volume": 29148482,
+      "mcap": 480315567,
+      "change_24h": 1.13,
+      "ratio": 0.82,
+      "odd": false
+     },
+     {
+      "id": "raydium",
+      "symbol": "RAY",
+      "name": "Raydium",
+      "price": 1.32,
+      "volume": 17837491,
+      "mcap": 356047965,
+      "change_24h": 3.21,
+      "ratio": 1.03,
+      "odd": false
+     },
+     {
+      "id": "bullbit",
+      "symbol": "BUBI",
+      "name": "Bullbit",
+      "price": 0.00857226,
+      "volume": 10793569,
+      "mcap": 4419908,
+      "change_24h": 0.12,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "avantis",
+      "symbol": "AVNT",
+      "name": "Veranta",
+      "price": 0.04320624,
+      "volume": 9260695,
+      "mcap": 17633628,
+      "change_24h": -12.86,
+      "ratio": 6.42,
+      "odd": false
+     },
+     {
+      "id": "based-one",
+      "symbol": "BASED",
+      "name": "Based",
+      "price": 0.056214,
+      "volume": 8940353,
+      "mcap": 13210371,
+      "change_24h": -9.81,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "genius-3",
+      "symbol": "GENIUS",
+      "name": "Genius",
+      "price": 0.206761,
+      "volume": 5062620,
+      "mcap": 69342953,
+      "change_24h": -9.65,
+      "ratio": 1.76,
+      "odd": false
+     },
+     {
+      "id": "thena",
+      "symbol": "THE",
+      "name": "Thena",
+      "price": 0.02033485,
+      "volume": 3112885,
+      "mcap": 3635953,
+      "change_24h": 0.64,
+      "ratio": 0.48,
+      "odd": false
+     },
+     {
+      "id": "grvt",
+      "symbol": "GRVT",
+      "name": "GRVT Token",
+      "price": 0.127826,
+      "volume": 2929712,
+      "mcap": 14612067,
+      "change_24h": 6.89,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "dydx",
+      "symbol": "ETHDYDX",
+      "name": "dYdX",
+      "price": 0.054932,
+      "volume": 2607471,
+      "mcap": 2671795,
+      "change_24h": 0.83,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "myx-finance",
+      "symbol": "MYX",
+      "name": "MYX Finance",
+      "price": 0.02916985,
+      "volume": 2580708,
+      "mcap": 6854629,
+      "change_24h": -3.5,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "nomina",
+      "symbol": "NOM",
+      "name": "Nomina",
+      "price": 0.00094711,
+      "volume": 2334948,
+      "mcap": 6133655,
+      "change_24h": -0.95,
+      "ratio": 0.35,
+      "odd": false
+     },
+     {
+      "id": "gmx",
+      "symbol": "GMX",
+      "name": "GMX",
+      "price": 6.9,
+      "volume": 1730444,
+      "mcap": 74224812,
+      "change_24h": 2.67,
+      "ratio": 0.46,
+      "odd": false
+     },
+     {
+      "id": "apex-token-2",
+      "symbol": "APEX",
+      "name": "APEX",
+      "price": 0.133871,
+      "volume": 1705529,
+      "mcap": 22155882,
+      "change_24h": -3.14,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "dydx-chain",
+      "symbol": "DYDX",
+      "name": "dYdX",
+      "price": 0.055037,
+      "volume": 1663067,
+      "mcap": 46566377,
+      "change_24h": 0.86,
+      "ratio": 0.81,
+      "odd": false
+     },
+     {
+      "id": "synfutures",
+      "symbol": "F",
+      "name": "SynFutures",
+      "price": 0.00188343,
+      "volume": 1590424,
+      "mcap": 10292115,
+      "change_24h": 3.32,
+      "ratio": 0.82,
+      "odd": false
+     },
+     {
+      "id": "coin98",
+      "symbol": "C98",
+      "name": "Coin98",
+      "price": 0.00710773,
+      "volume": 1556726,
+      "mcap": 7107724,
+      "change_24h": 1.29,
+      "ratio": 0.71,
+      "odd": false
+     },
+     {
+      "id": "drift-protocol",
+      "symbol": "DRIFT",
+      "name": "Drift Protocol",
+      "price": 0.006035,
+      "volume": 1514465,
+      "mcap": 4430259,
+      "change_24h": -1.43,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "tradoor",
+      "symbol": "TRADOOR",
+      "name": "Tradoor",
+      "price": 0.646513,
+      "volume": 1342841,
+      "mcap": 9276827,
+      "change_24h": 2.15,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "extended-2",
+      "symbol": "XTEN",
+      "name": "Extended",
+      "price": 0.162268,
+      "volume": 1162558,
+      "mcap": 48680523,
+      "change_24h": -5.33,
+      "ratio": null,
+      "odd": false
+     }
+    ]
+   },
+   {
+    "name": "Meme",
+    "volume": 1096717008,
+    "ratio": 0.82,
+    "change_24h": -0.7,
+    "up": 26,
+    "n": 40,
+    "top_share": 36,
+    "top": "DOGE",
+    "ratio_cover": 89,
+    "coins": [
+     {
+      "id": "dogecoin",
+      "symbol": "DOGE",
+      "name": "Dogecoin",
+      "price": 0.04776717,
+      "volume": 393731565,
+      "mcap": 7509218058,
+      "change_24h": 1.96,
+      "ratio": 0.78,
+      "odd": false
+     },
+     {
+      "id": "pepe",
+      "symbol": "PEPE",
+      "name": "Pepe",
+      "price": 3.88e-06,
+      "volume": 261796826,
+      "mcap": 1631700558,
+      "change_24h": -0.46,
+      "ratio": 0.76,
+      "odd": false
+     },
+     {
+      "id": "shiba-inu",
+      "symbol": "SHIB",
+      "name": "Shiba Inu",
+      "price": 3.02e-06,
+      "volume": 63968663,
+      "mcap": 1778332500,
+      "change_24h": -1.74,
+      "ratio": 2.08,
+      "odd": false
+     },
+     {
+      "id": "official-trump",
+      "symbol": "TRUMP",
+      "name": "Official Trump",
+      "price": 0.759223,
+      "volume": 49380806,
+      "mcap": 279839013,
+      "change_24h": -1.4,
+      "ratio": 0.43,
+      "odd": false
+     },
+     {
+      "id": "turbo",
+      "symbol": "TURBO",
+      "name": "Turbo",
+      "price": 0.00051153,
+      "volume": 46618227,
+      "mcap": 35377178,
+      "change_24h": 13.38,
+      "ratio": 38.77,
+      "odd": false
+     },
+     {
+      "id": "pudgy-penguins",
+      "symbol": "PENGU",
+      "name": "Pudgy Penguins",
+      "price": 0.00359999,
+      "volume": 41241959,
+      "mcap": 210152599,
+      "change_24h": 1.46,
+      "ratio": 1.4,
+      "odd": false
+     },
+     {
+      "id": "dogwifcoin",
+      "symbol": "WIF",
+      "name": "dogwifhat",
+      "price": 0.119022,
+      "volume": 26858632,
+      "mcap": 118893755,
+      "change_24h": -0.4,
+      "ratio": 0.5,
+      "odd": false
+     },
+     {
+      "id": "popcat",
+      "symbol": "POPCAT",
+      "name": "Popcat",
+      "price": 0.02560419,
+      "volume": 19979017,
+      "mcap": 25089470,
+      "change_24h": 4.53,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "bonk",
+      "symbol": "BONK",
+      "name": "Bonk",
+      "price": 1.96e-06,
+      "volume": 17604346,
+      "mcap": 172189062,
+      "change_24h": -1.5,
+      "ratio": 0.63,
+      "odd": false
+     },
+     {
+      "id": "useless-3",
+      "symbol": "USELESS",
+      "name": "Useless Coin",
+      "price": 0.117207,
+      "volume": 10576114,
+      "mcap": 117185083,
+      "change_24h": 3.22,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "comedian",
+      "symbol": "BAN",
+      "name": "Comedian",
+      "price": 0.097039,
+      "volume": 10047988,
+      "mcap": 97034832,
+      "change_24h": -2.84,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "fartcoin",
+      "symbol": "FARTCOIN",
+      "name": "Fartcoin",
+      "price": 0.062387,
+      "volume": 9407678,
+      "mcap": 62382039,
+      "change_24h": -7.98,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "memecoin-2",
+      "symbol": "MEME",
+      "name": "Memecoin",
+      "price": 0.00039422,
+      "volume": 9048580,
+      "mcap": 25980682,
+      "change_24h": 0.27,
+      "ratio": 0.27,
+      "odd": false
+     },
+     {
+      "id": "cash-cat",
+      "symbol": "CASHCAT",
+      "name": "Cash Cat",
+      "price": 0.04790808,
+      "volume": 8797666,
+      "mcap": 47300007,
+      "change_24h": 5.36,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "floki",
+      "symbol": "FLOKI",
+      "name": "FLOKI",
+      "price": 1.486e-05,
+      "volume": 7714985,
+      "mcap": 143291271,
+      "change_24h": 0.66,
+      "ratio": 0.35,
+      "odd": false
+     },
+     {
+      "id": "ordinals",
+      "symbol": "ORDI",
+      "name": "ORDI",
+      "price": 2.25,
+      "volume": 7318241,
+      "mcap": 47186621,
+      "change_24h": 0.7,
+      "ratio": 0.59,
+      "odd": false
+     },
+     {
+      "id": "ahatoken",
+      "symbol": "AHT",
+      "name": "AhaToken",
+      "price": 0.00049904,
+      "volume": 7298895,
+      "mcap": 3637870,
+      "change_24h": 1.08,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "banana-for-scale-2",
+      "symbol": "BANANAS31",
+      "name": "Banana For Scale",
+      "price": 0.0058783,
+      "volume": 6814207,
+      "mcap": 58782965,
+      "change_24h": 14.69,
+      "ratio": 3.06,
+      "odd": false
+     },
+     {
+      "id": "ape-and-pepe",
+      "symbol": "APEPE",
+      "name": "Ape and Pepe",
+      "price": 1.42e-06,
+      "volume": 5967880,
+      "mcap": 298305515,
+      "change_24h": -4.01,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "spx6900",
+      "symbol": "SPX",
+      "name": "SPX6900",
+      "price": 0.280756,
+      "volume": 5894218,
+      "mcap": 261329680,
+      "change_24h": 4.85,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "act-i-the-ai-prophecy",
+      "symbol": "ACT",
+      "name": "Act I The AI Prophecy",
+      "price": 0.007299,
+      "volume": 5834309,
+      "mcap": 6921077,
+      "change_24h": 2.83,
+      "ratio": 0.88,
+      "odd": false
+     },
+     {
+      "id": "constitutiondao",
+      "symbol": "PEOPLE",
+      "name": "ConstitutionDAO",
+      "price": 0.00448004,
+      "volume": 5818716,
+      "mcap": 22698036,
+      "change_24h": 5.43,
+      "ratio": 1.95,
+      "odd": false
+     },
+     {
+      "id": "moonbirds",
+      "symbol": "BIRB",
+      "name": "Moonbirds",
+      "price": 0.084171,
+      "volume": 5591052,
+      "mcap": 23987584,
+      "change_24h": 3.55,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "mubarak",
+      "symbol": "MUBARAK",
+      "name": "Mubarak",
+      "price": 0.02736791,
+      "volume": 5572647,
+      "mcap": 27366678,
+      "change_24h": 5.6,
+      "ratio": 1.02,
+      "odd": false
+     },
+     {
+      "id": "giggle-fund",
+      "symbol": "GIGGLE",
+      "name": "Giggle Fund",
+      "price": 18.28,
+      "volume": 5192623,
+      "mcap": 18275724,
+      "change_24h": 0.36,
+      "ratio": 0.67,
+      "odd": false
+     }
+    ]
+   },
+   {
+    "name": "Token bursa",
+    "volume": 925604555,
+    "ratio": 0.95,
+    "change_24h": 2.45,
+    "up": 15,
+    "n": 17,
+    "top_share": 71,
+    "top": "BNB",
+    "ratio_cover": 74,
+    "coins": [
+     {
+      "id": "binancecoin",
+      "symbol": "BNB",
+      "name": "BNB",
+      "price": 471.91,
+      "volume": 654141855,
+      "mcap": 62059388618,
+      "change_24h": 2.61,
+      "ratio": 0.91,
+      "odd": false
+     },
+     {
+      "id": "whitebit",
+      "symbol": "WBT",
+      "name": "WhiteBIT Coin",
+      "price": 51.86,
+      "volume": 140525347,
+      "mcap": 6135583898,
+      "change_24h": 3.57,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "okb",
+      "symbol": "OKB",
+      "name": "OKB",
+      "price": 91.74,
+      "volume": 30836168,
+      "mcap": 1926384765,
+      "change_24h": 5.05,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "htx-dao",
+      "symbol": "HTX",
+      "name": "HTX DAO",
+      "price": 1.31e-06,
+      "volume": 28974403,
+      "mcap": 1165935961,
+      "change_24h": 0.23,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "arkham",
+      "symbol": "ARKM",
+      "name": "Arkham",
+      "price": 0.06293,
+      "volume": 25191084,
+      "mcap": 46015182,
+      "change_24h": 3.43,
+      "ratio": 15.32,
+      "odd": false
+     },
+     {
+      "id": "xtcom-token",
+      "symbol": "XT",
+      "name": "XT.com",
+      "price": 3.2,
+      "volume": 6733317,
+      "mcap": 19304755,
+      "change_24h": 3.76,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "gatechain-token",
+      "symbol": "GT",
+      "name": "Gate",
+      "price": 6.34,
+      "volume": 6291193,
+      "mcap": 741370655,
+      "change_24h": 1.58,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "weex-token",
+      "symbol": "WXT",
+      "name": "WEEX Token",
+      "price": 0.01004974,
+      "volume": 5953830,
+      "mcap": 0,
+      "change_24h": 1.22,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "bitget-token",
+      "symbol": "BGB",
+      "name": "Bitget Token",
+      "price": 1.22,
+      "volume": 5531547,
+      "mcap": 853257076,
+      "change_24h": 1.04,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "crypto-com-chain",
+      "symbol": "CRO",
+      "name": "Cronos",
+      "price": 0.0314895,
+      "volume": 4849108,
+      "mcap": 1674890100,
+      "change_24h": 0.19,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "nexo",
+      "symbol": "NEXO",
+      "name": "NEXO",
+      "price": 0.499819,
+      "volume": 4289874,
+      "mcap": 498575010,
+      "change_24h": 0.54,
+      "ratio": 0.85,
+      "odd": false
+     },
+     {
+      "id": "mx-token",
+      "symbol": "MX",
+      "name": "MX",
+      "price": 1.41,
+      "volume": 4286719,
+      "mcap": 129201978,
+      "change_24h": -0.16,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "backpack",
+      "symbol": "BP",
+      "name": "Backpack",
+      "price": 0.664429,
+      "volume": 2787451,
+      "mcap": 166106135,
+      "change_24h": 1.4,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "woo-network",
+      "symbol": "WOO",
+      "name": "WOO",
+      "price": 0.00934032,
+      "volume": 1522565,
+      "mcap": 17325191,
+      "change_24h": -0.58,
+      "ratio": 0.12,
+      "odd": false
+     },
+     {
+      "id": "kucoin-shares",
+      "symbol": "KCS",
+      "name": "KuCoin",
+      "price": 2.95,
+      "volume": 1485159,
+      "mcap": 412487016,
+      "change_24h": 4.93,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "leo-token",
+      "symbol": "LEO",
+      "name": "LEO Token",
+      "price": 9.06,
+      "volume": 1190303,
+      "mcap": 8338228628,
+      "change_24h": 0.92,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "biconomy-exchange-token",
+      "symbol": "BIT",
+      "name": "Biconomy Exchange Token",
+      "price": 2.28e-06,
+      "volume": 1014632,
+      "mcap": 615956,
+      "change_24h": 3.45,
+      "ratio": null,
+      "odd": false
+     }
+    ]
+   },
+   {
+    "name": "Layer 2",
+    "volume": 803116924,
+    "ratio": 1.54,
+    "change_24h": 3.41,
+    "up": 23,
+    "n": 39,
+    "top_share": 49,
+    "top": "STRK",
+    "ratio_cover": 88,
+    "coins": [
+     {
+      "id": "starknet",
+      "symbol": "STRK",
+      "name": "Starknet",
+      "price": 0.08063,
+      "volume": 394978424,
+      "mcap": 652265237,
+      "change_24h": 15.29,
+      "ratio": 1.93,
+      "odd": false
+     },
+     {
+      "id": "arbitrum",
+      "symbol": "ARB",
+      "name": "Arbitrum",
+      "price": 0.097919,
+      "volume": 96726391,
+      "mcap": 705523309,
+      "change_24h": 0.26,
+      "ratio": 1.13,
+      "odd": false
+     },
+     {
+      "id": "polygon-ecosystem-token",
+      "symbol": "POL",
+      "name": "POL (ex-MATIC)",
+      "price": 0.056843,
+      "volume": 34505786,
+      "mcap": 601691580,
+      "change_24h": 1.03,
+      "ratio": 0.99,
+      "odd": false
+     },
+     {
+      "id": "nervos-network",
+      "symbol": "CKB",
+      "name": "Nervos Network",
+      "price": 0.00123998,
+      "volume": 32703385,
+      "mcap": 62202266,
+      "change_24h": 1.29,
+      "ratio": 1.21,
+      "odd": false
+     },
+     {
+      "id": "optimism",
+      "symbol": "OP",
+      "name": "Optimism",
+      "price": 0.064755,
+      "volume": 29773999,
+      "mcap": 148202767,
+      "change_24h": -1.62,
+      "ratio": 0.98,
+      "odd": false
+     },
+     {
+      "id": "genlayer",
+      "symbol": "GEN",
+      "name": "GenLayer",
+      "price": 0.02734906,
+      "volume": 23019882,
+      "mcap": 18412483,
+      "change_24h": -1.81,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "zksync",
+      "symbol": "ZK",
+      "name": "ZKsync",
+      "price": 0.00675425,
+      "volume": 14684145,
+      "mcap": 78490838,
+      "change_24h": 7.49,
+      "ratio": 0.87,
+      "odd": false
+     },
+     {
+      "id": "cartesi",
+      "symbol": "CTSI",
+      "name": "Cartesi",
+      "price": 0.01756625,
+      "volume": 13790050,
+      "mcap": 17177366,
+      "change_24h": 4.39,
+      "ratio": 17.85,
+      "odd": false
+     },
+     {
+      "id": "mantle",
+      "symbol": "MNT",
+      "name": "Mantle",
+      "price": 0.180196,
+      "volume": 13274288,
+      "mcap": 596428665,
+      "change_24h": -1.11,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "derive",
+      "symbol": "DRV",
+      "name": "Derive",
+      "price": 0.332659,
+      "volume": 13227274,
+      "mcap": 353707992,
+      "change_24h": 8.04,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "pha",
+      "symbol": "PHA",
+      "name": "PHALA",
+      "price": 0.02985306,
+      "volume": 13214530,
+      "mcap": 26279975,
+      "change_24h": 5.17,
+      "ratio": 1.72,
+      "odd": false
+     },
+     {
+      "id": "magic",
+      "symbol": "MAGIC",
+      "name": "Treasure",
+      "price": 0.082919,
+      "volume": 12538721,
+      "mcap": 28148678,
+      "change_24h": 3.05,
+      "ratio": 2.85,
+      "odd": false
+     },
+     {
+      "id": "blockstack",
+      "symbol": "STX",
+      "name": "Stacks",
+      "price": 0.185684,
+      "volume": 12412224,
+      "mcap": 351735316,
+      "change_24h": 4.35,
+      "ratio": 1.3,
+      "odd": false
+     },
+     {
+      "id": "linea",
+      "symbol": "LINEA",
+      "name": "Linea",
+      "price": 0.00183533,
+      "volume": 10299944,
+      "mcap": 45015215,
+      "change_24h": 5.76,
+      "ratio": 1.88,
+      "odd": false
+     },
+     {
+      "id": "zora",
+      "symbol": "ZORA",
+      "name": "Zora",
+      "price": 0.00370501,
+      "volume": 10126480,
+      "mcap": 16543042,
+      "change_24h": 0.2,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "immutable-x",
+      "symbol": "IMX",
+      "name": "Immutable",
+      "price": 0.072556,
+      "volume": 9721602,
+      "mcap": 65624651,
+      "change_24h": 5.39,
+      "ratio": 2.28,
+      "odd": false
+     },
+     {
+      "id": "coti",
+      "symbol": "COTI",
+      "name": "COTI",
+      "price": 0.00559459,
+      "volume": 8983059,
+      "mcap": 16669408,
+      "change_24h": -1.07,
+      "ratio": 1.12,
+      "odd": false
+     },
+     {
+      "id": "adi-token",
+      "symbol": "ADI",
+      "name": "ADI",
+      "price": 6.85,
+      "volume": 5369969,
+      "mcap": 299255072,
+      "change_24h": -0.49,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "soon-2",
+      "symbol": "SOON",
+      "name": "SOON",
+      "price": 0.175468,
+      "volume": 5292017,
+      "mcap": 117007945,
+      "change_24h": -1.46,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "altlayer",
+      "symbol": "ALT",
+      "name": "AltLayer",
+      "price": 0.00389611,
+      "volume": 3765046,
+      "mcap": 31517937,
+      "change_24h": 1.42,
+      "ratio": 0.73,
+      "odd": false
+     },
+     {
+      "id": "megaeth",
+      "symbol": "MEGA",
+      "name": "MegaETH",
+      "price": 0.03761035,
+      "volume": 3489685,
+      "mcap": 42490236,
+      "change_24h": -1.7,
+      "ratio": 0.72,
+      "odd": false
+     },
+     {
+      "id": "mind-network",
+      "symbol": "FHE",
+      "name": "Mind Network",
+      "price": 0.02097026,
+      "volume": 3136599,
+      "mcap": 5226551,
+      "change_24h": -3.29,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "metis-token",
+      "symbol": "METIS",
+      "name": "Metis",
+      "price": 1.73,
+      "volume": 3088878,
+      "mcap": 14277634,
+      "change_24h": -2.99,
+      "ratio": 1.8,
+      "odd": false
+     },
+     {
+      "id": "kiichain",
+      "symbol": "KII",
+      "name": "KiiChain",
+      "price": 0.086239,
+      "volume": 2745094,
+      "mcap": 30821872,
+      "change_24h": -0.43,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "orderly-network",
+      "symbol": "ORDER",
+      "name": "Orderly",
+      "price": 0.01555637,
+      "volume": 2729886,
+      "mcap": 6866373,
+      "change_24h": -5.74,
+      "ratio": null,
+      "odd": false
+     }
+    ]
+   },
+   {
+    "name": "DePIN & storage",
+    "volume": 488019111,
+    "ratio": 1.45,
+    "change_24h": 0.73,
+    "up": 24,
+    "n": 36,
+    "top_share": 42,
+    "top": "TAO",
+    "ratio_cover": 67,
+    "coins": [
+     {
+      "id": "bittensor",
+      "symbol": "TAO",
+      "name": "Bittensor",
+      "price": 157.13,
+      "volume": 205348185,
+      "mcap": 1843631722,
+      "change_24h": -0.34,
+      "ratio": 1.9,
+      "odd": false
+     },
+     {
+      "id": "filecoin",
+      "symbol": "FIL",
+      "name": "Filecoin",
+      "price": 0.453898,
+      "volume": 48072915,
+      "mcap": 392157390,
+      "change_24h": 1.22,
+      "ratio": 0.9,
+      "odd": false
+     },
+     {
+      "id": "impossible-cloud-network-token",
+      "symbol": "ICNT",
+      "name": "Impossible Cloud Network Token",
+      "price": 0.264332,
+      "volume": 30660305,
+      "mcap": 66877576,
+      "change_24h": -19.15,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "acurast",
+      "symbol": "ACU",
+      "name": "Acurast",
+      "price": 0.112224,
+      "volume": 30344088,
+      "mcap": 55531766,
+      "change_24h": 6.16,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "render-token",
+      "symbol": "RENDER",
+      "name": "Render",
+      "price": 1.027,
+      "volume": 22642994,
+      "mcap": 570818907,
+      "change_24h": 1.94,
+      "ratio": 0.85,
+      "odd": false
+     },
+     {
+      "id": "bittorrent",
+      "symbol": "BTT",
+      "name": "BitTorrent",
+      "price": 3.9131e-07,
+      "volume": 17455043,
+      "mcap": 378933119,
+      "change_24h": 0.15,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "grass",
+      "symbol": "GRASS",
+      "name": "Grass",
+      "price": 0.35333,
+      "volume": 15886080,
+      "mcap": 263542311,
+      "change_24h": 4.87,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "starpower",
+      "symbol": "STAR",
+      "name": "Starpower",
+      "price": 0.04196611,
+      "volume": 14888481,
+      "mcap": 17630317,
+      "change_24h": 27.27,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "theta-token",
+      "symbol": "THETA",
+      "name": "Theta Network",
+      "price": 0.099216,
+      "volume": 8703090,
+      "mcap": 99158459,
+      "change_24h": -4.94,
+      "ratio": 2.47,
+      "odd": false
+     },
+     {
+      "id": "bless-2",
+      "symbol": "BLESS",
+      "name": "Bless",
+      "price": 0.0112267,
+      "volume": 7730008,
+      "mcap": 20675838,
+      "change_24h": 5.43,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "zebec-network",
+      "symbol": "ZBCN",
+      "name": "Zebec Network",
+      "price": 0.00135145,
+      "volume": 7430409,
+      "mcap": 135171642,
+      "change_24h": 2.09,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "arweave",
+      "symbol": "AR",
+      "name": "Arweave",
+      "price": 2.14,
+      "volume": 6763946,
+      "mcap": 140386061,
+      "change_24h": -2.08,
+      "ratio": 1.1,
+      "odd": false
+     },
+     {
+      "id": "beldex",
+      "symbol": "BDX",
+      "name": "Beldex",
+      "price": 0.068226,
+      "volume": 6530142,
+      "mcap": 537133284,
+      "change_24h": 3.14,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "aethir",
+      "symbol": "ATH",
+      "name": "Aethir",
+      "price": 0.00275914,
+      "volume": 4969300,
+      "mcap": 55538063,
+      "change_24h": 1.3,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "iota",
+      "symbol": "IOTA",
+      "name": "IOTA",
+      "price": 0.02232419,
+      "volume": 4922682,
+      "mcap": 107522342,
+      "change_24h": -3.17,
+      "ratio": 1.05,
+      "odd": false
+     },
+     {
+      "id": "io",
+      "symbol": "IO",
+      "name": "io.net",
+      "price": 0.067155,
+      "volume": 4279512,
+      "mcap": 29888145,
+      "change_24h": -3.16,
+      "ratio": 0.83,
+      "odd": false
+     },
+     {
+      "id": "the-graph",
+      "symbol": "GRT",
+      "name": "The Graph",
+      "price": 0.01355478,
+      "volume": 3988893,
+      "mcap": 150421386,
+      "change_24h": 0.82,
+      "ratio": 0.61,
+      "odd": false
+     },
+     {
+      "id": "jasmycoin",
+      "symbol": "JASMY",
+      "name": "JasmyCoin",
+      "price": 0.00268728,
+      "volume": 3891485,
+      "mcap": 132872671,
+      "change_24h": 1.38,
+      "ratio": 0.47,
+      "odd": false
+     },
+     {
+      "id": "celium",
+      "symbol": "SN51",
+      "name": "lium",
+      "price": 19.01,
+      "volume": 3786373,
+      "mcap": 102197675,
+      "change_24h": -3.69,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "ankr",
+      "symbol": "ANKR",
+      "name": "Ankr Network",
+      "price": 0.00252693,
+      "volume": 3733007,
+      "mcap": 25269260,
+      "change_24h": 1.36,
+      "ratio": 1.16,
+      "odd": false
+     },
+     {
+      "id": "siacoin",
+      "symbol": "SC",
+      "name": "Siacoin",
+      "price": 0.00049138,
+      "volume": 3612850,
+      "mcap": 24444832,
+      "change_24h": -1.32,
+      "ratio": 1.22,
+      "odd": false
+     },
+     {
+      "id": "livepeer",
+      "symbol": "LPT",
+      "name": "Livepeer",
+      "price": 0.668968,
+      "volume": 3512138,
+      "mcap": 40503824,
+      "change_24h": 0.71,
+      "ratio": 0.63,
+      "odd": false
+     },
+     {
+      "id": "dolphin-2",
+      "symbol": "POD",
+      "name": "Dolphin",
+      "price": 0.380675,
+      "volume": 3354752,
+      "mcap": 18265825,
+      "change_24h": 7.77,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "golem",
+      "symbol": "GLM",
+      "name": "Golem",
+      "price": 0.078156,
+      "volume": 2650108,
+      "mcap": 78155869,
+      "change_24h": 7.46,
+      "ratio": 1.83,
+      "odd": false
+     },
+     {
+      "id": "magic-hash",
+      "symbol": "MHA",
+      "name": "Magic Hash",
+      "price": 0.01051401,
+      "volume": 2632905,
+      "mcap": 1758600,
+      "change_24h": 0.21,
+      "ratio": null,
+      "odd": false
+     }
+    ]
+   },
+   {
+    "name": "AI",
+    "volume": 340701828,
+    "ratio": 0.83,
+    "change_24h": -1.79,
+    "up": 12,
+    "n": 23,
+    "top_share": 22,
+    "top": "VVV",
+    "ratio_cover": 50,
+    "coins": [
+     {
+      "id": "venice-token",
+      "symbol": "VVV",
+      "name": "Venice Token",
+      "price": 35.89,
+      "volume": 73800973,
+      "mcap": 1789047265,
+      "change_24h": 0.81,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "fetch-ai",
+      "symbol": "FET",
+      "name": "Artificial Superintelligence Alliance",
+      "price": 0.073867,
+      "volume": 55784013,
+      "mcap": 170745172,
+      "change_24h": -0.65,
+      "ratio": 0.92,
+      "odd": false
+     },
+     {
+      "id": "pieverse",
+      "symbol": "PIEVERSE",
+      "name": "Pieverse",
+      "price": 4.15,
+      "volume": 33089137,
+      "mcap": 1148227308,
+      "change_24h": -10.47,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "virtual-protocol",
+      "symbol": "VIRTUAL",
+      "name": "Virtuals Protocol",
+      "price": 0.301071,
+      "volume": 25696764,
+      "mcap": 198115152,
+      "change_24h": -3.23,
+      "ratio": 0.76,
+      "odd": false
+     },
+     {
+      "id": "elsa",
+      "symbol": "ELSA",
+      "name": "HeyElsa",
+      "price": 0.088218,
+      "volume": 20262855,
+      "mcap": 28616759,
+      "change_24h": -3.7,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "eigenlayer",
+      "symbol": "EIGEN",
+      "name": "EigenCloud (prev. EigenLayer)",
+      "price": 0.070525,
+      "volume": 17053756,
+      "mcap": 78303006,
+      "change_24h": 4.71,
+      "ratio": 1.26,
+      "odd": false
+     },
+     {
+      "id": "nillion",
+      "symbol": "NIL",
+      "name": "Nillion",
+      "price": 0.03661714,
+      "volume": 11226255,
+      "mcap": 20684155,
+      "change_24h": 7.61,
+      "ratio": 1.87,
+      "odd": false
+     },
+     {
+      "id": "kgen",
+      "symbol": "KGEN",
+      "name": "KGeN",
+      "price": 0.082455,
+      "volume": 10426938,
+      "mcap": 21905004,
+      "change_24h": 6.24,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "pearl-2",
+      "symbol": "PEARL",
+      "name": "Pearl",
+      "price": 1.46,
+      "volume": 9112091,
+      "mcap": 606015681,
+      "change_24h": 3.5,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "kaito",
+      "symbol": "KAITO",
+      "name": "KAITO",
+      "price": 0.108959,
+      "volume": 9086174,
+      "mcap": 26301465,
+      "change_24h": -1.5,
+      "ratio": 0.81,
+      "odd": false
+     },
+     {
+      "id": "neosoul",
+      "symbol": "DNA",
+      "name": "NeoSoul",
+      "price": 0.141892,
+      "volume": 8055875,
+      "mcap": 18445881,
+      "change_24h": 1.84,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "sentient",
+      "symbol": "SENT",
+      "name": "Sentient",
+      "price": 0.02766027,
+      "volume": 7920241,
+      "mcap": 200179993,
+      "change_24h": -0.8,
+      "ratio": 0.39,
+      "odd": false
+     },
+     {
+      "id": "kite-2",
+      "symbol": "KITE",
+      "name": "Kite",
+      "price": 0.065728,
+      "volume": 7813538,
+      "mcap": 196266379,
+      "change_24h": 1.81,
+      "ratio": 0.31,
+      "odd": false
+     },
+     {
+      "id": "canopy",
+      "symbol": "CNPY",
+      "name": "Canopy",
+      "price": 0.052938,
+      "volume": 6513297,
+      "mcap": 6369528,
+      "change_24h": 38.65,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "sahara-ai",
+      "symbol": "SAHARA",
+      "name": "Sahara AI",
+      "price": 0.0039085,
+      "volume": 6214411,
+      "mcap": 19495241,
+      "change_24h": 0.14,
+      "ratio": 0.42,
+      "odd": false
+     },
+     {
+      "id": "unibase",
+      "symbol": "UB",
+      "name": "Unibase",
+      "price": 0.080673,
+      "volume": 5930191,
+      "mcap": 131061234,
+      "change_24h": 1.37,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "elrond-erd-2",
+      "symbol": "EGLD",
+      "name": "MultiversX",
+      "price": 2.46,
+      "volume": 5926332,
+      "mcap": 77601322,
+      "change_24h": -3.13,
+      "ratio": 1.04,
+      "odd": false
+     },
+     {
+      "id": "chainbase",
+      "symbol": "C",
+      "name": "Chainbase",
+      "price": 0.053298,
+      "volume": 5372335,
+      "mcap": 8527673,
+      "change_24h": 1.52,
+      "ratio": 1.88,
+      "odd": false
+     },
+     {
+      "id": "robo-token-2",
+      "symbol": "ROBO",
+      "name": "Fabric Protocol",
+      "price": 0.00277495,
+      "volume": 5225528,
+      "mcap": 6195959,
+      "change_24h": -6.11,
+      "ratio": 2.34,
+      "odd": false
+     },
+     {
+      "id": "allora",
+      "symbol": "ALLO",
+      "name": "Allora",
+      "price": 0.169316,
+      "volume": 5124178,
+      "mcap": 44577570,
+      "change_24h": -2.09,
+      "ratio": 0.25,
+      "odd": false
+     },
+     {
+      "id": "zero-gravity",
+      "symbol": "0G",
+      "name": "0G",
+      "price": 0.069016,
+      "volume": 4569057,
+      "mcap": 34241735,
+      "change_24h": -5.27,
+      "ratio": 1.65,
+      "odd": false
+     },
+     {
+      "id": "saga-2",
+      "symbol": "SAGA",
+      "name": "Saga",
+      "price": 0.01105215,
+      "volume": 4403904,
+      "mcap": 4602371,
+      "change_24h": 2.91,
+      "ratio": 0.97,
+      "odd": false
+     },
+     {
+      "id": "axis-robotics",
+      "symbol": "AXIS",
+      "name": "Axis Robotics",
+      "price": 0.069745,
+      "volume": 2093985,
+      "mcap": 11507918,
+      "change_24h": -9.26,
+      "ratio": null,
+      "odd": false
+     }
+    ]
+   },
+   {
+    "name": "Oracle",
+    "volume": 332351292,
+    "ratio": 1.33,
+    "change_24h": 2.21,
+    "up": 7,
+    "n": 14,
+    "top_share": 58,
+    "top": "LINK",
+    "ratio_cover": 99,
+    "coins": [
+     {
+      "id": "chainlink",
+      "symbol": "LINK",
+      "name": "Chainlink",
+      "price": 7.73,
+      "volume": 192276904,
+      "mcap": 6011084715,
+      "change_24h": 2.36,
+      "ratio": 0.9,
+      "odd": false
+     },
+     {
+      "id": "redstone-oracles",
+      "symbol": "RED",
+      "name": "RedStone",
+      "price": 0.098543,
+      "volume": 70153855,
+      "mcap": 61517070,
+      "change_24h": -22.84,
+      "ratio": 30.18,
+      "odd": false
+     },
+     {
+      "id": "zkpass",
+      "symbol": "ZKP",
+      "name": "zkPass",
+      "price": 0.02397684,
+      "volume": 22700114,
+      "mcap": 4835189,
+      "change_24h": 4.9,
+      "ratio": 6.95,
+      "odd": true
+     },
+     {
+      "id": "wink",
+      "symbol": "WIN",
+      "name": "WINkLink",
+      "price": 8.1e-05,
+      "volume": 22245736,
+      "mcap": 75033227,
+      "change_24h": 8.37,
+      "ratio": 1.01,
+      "odd": false
+     },
+     {
+      "id": "pyth-network",
+      "symbol": "PYTH",
+      "name": "Pyth Network",
+      "price": 0.04107466,
+      "volume": 17736943,
+      "mcap": 323224876,
+      "change_24h": 4.32,
+      "ratio": 1.27,
+      "odd": false
+     },
+     {
+      "id": "tellor",
+      "symbol": "TRB",
+      "name": "Tellor Tributes",
+      "price": 12.53,
+      "volume": 7872519,
+      "mcap": 35615135,
+      "change_24h": 3.32,
+      "ratio": 1.4,
+      "odd": false
+     },
+     {
+      "id": "dia-data",
+      "symbol": "DIA",
+      "name": "DIA",
+      "price": 0.138165,
+      "volume": 4422521,
+      "mcap": 16535049,
+      "change_24h": -6.94,
+      "ratio": 0.62,
+      "odd": false
+     },
+     {
+      "id": "apro",
+      "symbol": "AT",
+      "name": "Apro",
+      "price": 0.04444335,
+      "volume": 4234924,
+      "mcap": 14814450,
+      "change_24h": -3.59,
+      "ratio": 0.2,
+      "odd": false
+     },
+     {
+      "id": "api3",
+      "symbol": "API3",
+      "name": "Api3",
+      "price": 0.152549,
+      "volume": 3114502,
+      "mcap": 25578402,
+      "change_24h": 1.16,
+      "ratio": 0.55,
+      "odd": false
+     },
+     {
+      "id": "xyo-network",
+      "symbol": "XYO",
+      "name": "XYO Network",
+      "price": 0.00184889,
+      "volume": 2453148,
+      "mcap": 25766281,
+      "change_24h": -1.43,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "uma",
+      "symbol": "UMA",
+      "name": "UMA",
+      "price": 0.217898,
+      "volume": 2151459,
+      "mcap": 20126580,
+      "change_24h": 3.3,
+      "ratio": 0.14,
+      "odd": false
+     },
+     {
+      "id": "iexec-rlc",
+      "symbol": "RLC",
+      "name": "iExec RLC",
+      "price": 0.28358,
+      "volume": 1741891,
+      "mcap": 24671435,
+      "change_24h": -0.01,
+      "ratio": 0.44,
+      "odd": false
+     },
+     {
+      "id": "band-protocol",
+      "symbol": "BAND",
+      "name": "Band",
+      "price": 0.130159,
+      "volume": 1642771,
+      "mcap": 24423543,
+      "change_24h": -1.68,
+      "ratio": 1.53,
+      "odd": false
+     },
+     {
+      "id": "orochi-network",
+      "symbol": "ON",
+      "name": "Orochi Network",
+      "price": 0.06644,
+      "volume": 1276289,
+      "mcap": 9580761,
+      "change_24h": -6.29,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "seda-2",
+      "symbol": "SEDA",
+      "name": "SEDA",
+      "price": 0.01031383,
+      "volume": 1027830,
+      "mcap": 8023274,
+      "change_24h": 2.07,
+      "ratio": null,
+      "odd": false
+     }
+    ]
+   },
+   {
+    "name": "Gaming",
+    "volume": 219948843,
+    "ratio": 0.8,
+    "change_24h": 0.46,
+    "up": 24,
+    "n": 36,
+    "top_share": 11,
+    "top": "SAND",
+    "ratio_cover": 66,
+    "coins": [
+     {
+      "id": "enjincoin",
+      "symbol": "ENJ",
+      "name": "Enjin Coin",
+      "price": 0.02133158,
+      "volume": 153248498,
+      "mcap": 43303022,
+      "change_24h": 38.24,
+      "ratio": 102.37,
+      "odd": true
+     },
+     {
+      "id": "the-sandbox",
+      "symbol": "SAND",
+      "name": "The Sandbox",
+      "price": 0.02887144,
+      "volume": 24504539,
+      "mcap": 84732527,
+      "change_24h": 2.43,
+      "ratio": 1.68,
+      "odd": false
+     },
+     {
+      "id": "aria-ai",
+      "symbol": "ARIA",
+      "name": "Aria.AI",
+      "price": 0.131032,
+      "volume": 17833651,
+      "mcap": 23978858,
+      "change_24h": 5.0,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "gmt-token",
+      "symbol": "GOMINING",
+      "name": "GoMining Token",
+      "price": 0.311615,
+      "volume": 17603915,
+      "mcap": 125326090,
+      "change_24h": 1.06,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "axie-infinity",
+      "symbol": "AXS",
+      "name": "Axie Infinity",
+      "price": 0.542853,
+      "volume": 16111462,
+      "mcap": 95633622,
+      "change_24h": 3.13,
+      "ratio": 0.64,
+      "odd": false
+     },
+     {
+      "id": "superfarm",
+      "symbol": "SUPER",
+      "name": "SuperVerse",
+      "price": 0.101729,
+      "volume": 15080157,
+      "mcap": 66909902,
+      "change_24h": 0.17,
+      "ratio": 3.31,
+      "odd": false
+     },
+     {
+      "id": "my-neighbor-alice",
+      "symbol": "ALICE",
+      "name": "My Neighbor Alice",
+      "price": 0.082013,
+      "volume": 13256667,
+      "mcap": 8179474,
+      "change_24h": 1.88,
+      "ratio": 0.6,
+      "odd": false
+     },
+     {
+      "id": "big-time",
+      "symbol": "BIGTIME",
+      "name": "Big Time",
+      "price": 0.00409825,
+      "volume": 9562559,
+      "mcap": 13146962,
+      "change_24h": -2.93,
+      "ratio": 0.36,
+      "odd": false
+     },
+     {
+      "id": "gala",
+      "symbol": "GALA",
+      "name": "GALA",
+      "price": 0.0008237,
+      "volume": 9490911,
+      "mcap": 43090435,
+      "change_24h": -0.59,
+      "ratio": 0.81,
+      "odd": false
+     },
+     {
+      "id": "decentraland",
+      "symbol": "MANA",
+      "name": "Decentraland",
+      "price": 0.04478786,
+      "volume": 9381843,
+      "mcap": 88558356,
+      "change_24h": 3.71,
+      "ratio": 2.44,
+      "odd": false
+     },
+     {
+      "id": "unifi-2",
+      "symbol": "UNIFI",
+      "name": "UNIFI",
+      "price": 14.42,
+      "volume": 8387009,
+      "mcap": 0,
+      "change_24h": 4.15,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "apecoin",
+      "symbol": "APE",
+      "name": "ApeCoin",
+      "price": 0.04791096,
+      "volume": 7331424,
+      "mcap": 47910958,
+      "change_24h": -1.0,
+      "ratio": 0.22,
+      "odd": false
+     },
+     {
+      "id": "portal-2",
+      "symbol": "PORTAL",
+      "name": "Portal",
+      "price": 0.01496564,
+      "volume": 5855415,
+      "mcap": 13333709,
+      "change_24h": -0.93,
+      "ratio": 0.62,
+      "odd": false
+     },
+     {
+      "id": "power-protocol",
+      "symbol": "POWER",
+      "name": "Power Protocol",
+      "price": 0.111525,
+      "volume": 5240488,
+      "mcap": 23437760,
+      "change_24h": -4.74,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "catizen",
+      "symbol": "CATI",
+      "name": "Catizen",
+      "price": 0.03921463,
+      "volume": 5202537,
+      "mcap": 25912323,
+      "change_24h": -10.22,
+      "ratio": 0.59,
+      "odd": false
+     },
+     {
+      "id": "beam-2",
+      "symbol": "BEAM",
+      "name": "Beam",
+      "price": 0.00324888,
+      "volume": 4792667,
+      "mcap": 186764769,
+      "change_24h": -3.27,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "audiera",
+      "symbol": "BEAT",
+      "name": "Audiera",
+      "price": 0.051639,
+      "volume": 4083849,
+      "mcap": 19391395,
+      "change_24h": 0.16,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "pixels",
+      "symbol": "PIXEL",
+      "name": "Pixels",
+      "price": 0.00249026,
+      "volume": 3929774,
+      "mcap": 1920512,
+      "change_24h": 0.66,
+      "ratio": 0.49,
+      "odd": false
+     },
+     {
+      "id": "gunz",
+      "symbol": "GUN",
+      "name": "Gunz",
+      "price": 0.00111821,
+      "volume": 3733247,
+      "mcap": 5017530,
+      "change_24h": 2.02,
+      "ratio": 1.69,
+      "odd": false
+     },
+     {
+      "id": "yield-guild-games",
+      "symbol": "YGG",
+      "name": "Yield Guild Games",
+      "price": 0.01948728,
+      "volume": 3426656,
+      "mcap": 17534589,
+      "change_24h": 7.39,
+      "ratio": 1.8,
+      "odd": false
+     },
+     {
+      "id": "bora",
+      "symbol": "BORA",
+      "name": "BORA",
+      "price": 0.01767812,
+      "volume": 3307305,
+      "mcap": 20378456,
+      "change_24h": 2.62,
+      "ratio": null,
+      "odd": false
+     },
+     {
+      "id": "stepn",
+      "symbol": "GMT",
+      "name": "GMT",
+      "price": 0.0043467,
+      "volume": 3251041,
+      "mcap": 13523606,
+      "change_24h": 1.94,
+      "ratio": 0.45,
+      "odd": false
+     },
+     {
+      "id": "xai-blockchain",
+      "symbol": "XAI",
+      "name": "Xai",
+      "price": 0.00443711,
+      "volume": 3162699,
+      "mcap": 9476008,
+      "change_24h": 1.61,
+      "ratio": 1.11,
+      "odd": false
+     },
+     {
+      "id": "alien-worlds",
+      "symbol": "TLM",
+      "name": "Alien Worlds",
+      "price": 0.00071797,
+      "volume": 2702023,
+      "mcap": 5110061,
+      "change_24h": -0.36,
+      "ratio": 0.32,
+      "odd": false
+     },
+     {
+      "id": "cross-2",
+      "symbol": "ONE",
+      "name": "ONEchain",
+      "price": 0.101603,
+      "volume": 2651374,
+      "mcap": 60889647,
+      "change_24h": 3.31,
+      "ratio": null,
+      "odd": false
+     }
+    ]
+   }
+  ]
+ },
+ "fear_greed": {
+  "value": 19,
+  "label": "Extreme Fear",
+  "week_ago": 13
+ },
+ "status": {
+  "next_update": "2027-01-01T00:10+00:00",
+  "failed": []
+ },
+ "backtest": {
+  "from": "2022-08-01",
+  "tested": [
+   "technical",
+   "funding"
+  ],
+  "coins": {
+   "BTC": {
+    "n": 3367,
+    "hit_rate": 50.0,
+    "hit_2025": 48.9,
+    "avg_ret": 0.056,
+    "range_rate": 82.1,
+    "range_n": 2103
+   },
+   "ETH": {
+    "n": 3252,
+    "hit_rate": 47.6,
+    "hit_2025": 47.2,
+    "avg_ret": 0.035,
+    "range_rate": 80.4,
+    "range_n": 2103
+   }
+  },
+  "to": "2026-12-02"
+ }
+}
