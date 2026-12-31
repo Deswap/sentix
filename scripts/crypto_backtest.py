@@ -1,4 +1,4 @@
-"""Uji historis bagian skor yang datanya tersedia (teknikal + funding) dan kisaran 24 jam.
+"""Uji historis bagian skor yang datanya tersedia (teknikal + funding) dan kisaran & besar gerak 24 jam.
 
 Memakai fungsi yang sama dengan versi live. Arus ETF, berita, Nasdaq dan DXY TIDAK ikut diuji.
 Jalankan: python scripts/crypto_backtest.py FOLDER   (FOLDER berisi zip klines 1h & fundingRate dari data.binance.vision)
@@ -48,10 +48,11 @@ def run(args):
             d1 = pd.concat([d1, pd.DataFrame({"open": today.open.iloc[0], "high": today.high.max(), "low": today.low.min(),
                                               "close": today.close.iloc[-1]}, index=[t.normalize()])])
         f = {"technical": xau.f_technical(d1, h1), "funding": crypto.f_funding(list(rates))}
-        r = crypto.expected_range(h1, 1.0)
-        p = k.open[t]
-        rows.append((t, crypto.combine(f, crypto.WEIGHTS)["bias"], k.open[nxt] / p - 1, abs(k.open[day] / p - 1) * 100 / r["pct"]))
-    return coin, pd.DataFrame(rows, columns=["t", "bias", "ret", "z"])
+        move = crypto.expected_move(h1, t.to_pydatetime())
+        p, nx = k.open[t], k.iloc[i: i + 24]
+        rows.append((t, crypto.combine(f, crypto.WEIGHTS)["bias"], k.open[nxt] / p - 1, abs(k.open[day] / p - 1) / move,
+                     crypto.activity(d1, move, t.to_pydatetime())["label"], (nx.high.max() - nx.low.min()) / p * 100))
+    return coin, pd.DataFrame(rows, columns=["t", "bias", "ret", "z", "act", "hl"])
 
 
 if __name__ == "__main__":
@@ -67,7 +68,15 @@ if __name__ == "__main__":
         out["to"] = str(d.t.max().date())
         out["coins"][c] = {"n": len(s), "hit_rate": round(float(ok.mean()) * 100, 1), "hit_2025": round(ok[s.t >= SPLIT].mean() * 100, 1),
                            "avg_ret": round((s.ret * s.bias.map({"BULLISH": 1, "BEARISH": -1})).mean() * 100, 3),
-                           "range_rate": round((test.z <= crypto.RANGE_K).mean() * 100, 1), "range_n": len(test)}
+                           "range_rate": round((test.z <= crypto.RANGE_K).mean() * 100, 1), "range_n": len(test),
+                           # jarak high-low sebenarnya (median, %) menurut label perkiraan, data 2025 ke atas
+                           "activity": {a: {"n": len(g), "hl": round(g.hl.median(), 2)} for a, g in test.groupby("act")}}
         print(c, out["coins"][c], "selalu bullish benar:", round((d.ret > 0).mean() * 100, 1))
-    with open(os.path.join(crypto.DATA, "backtest.json"), "w") as f:
+        wk = test.t.dt.dayofweek.isin([5, 6])
+        print("   kisaran akhir pekan / hari kerja:", [round((x.z <= crypto.RANGE_K).mean() * 100, 1) for x in (test[wk], test[~wk])])
+    path = os.path.join(crypto.DATA, "backtest.json")
+    if os.path.exists(path):
+        with open(path) as f:
+            out["indicators"] = json.load(f).get("indicators")  # hasil uji indikator luar, diisi terpisah
+    with open(path, "w") as f:
         json.dump(out, f, indent=1)

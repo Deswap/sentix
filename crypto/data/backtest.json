@@ -6,21 +6,65 @@
  ],
  "coins": {
   "BTC": {
-   "n": 3367,
+   "n": 3369,
    "hit_rate": 50.0,
    "hit_2025": 48.9,
-   "avg_ret": 0.056,
-   "range_rate": 80.8,
-   "range_n": 2103
+   "avg_ret": 0.057,
+   "range_rate": 82.2,
+   "range_n": 2103,
+   "activity": {
+    "Normal": {
+     "n": 1119,
+     "hl": 2.87
+    },
+    "Ramai": {
+     "n": 555,
+     "hl": 3.89
+    },
+    "Tenang": {
+     "n": 429,
+     "hl": 1.83
+    }
+   }
   },
   "ETH": {
-   "n": 3252,
+   "n": 3253,
    "hit_rate": 47.6,
    "hit_2025": 47.2,
    "avg_ret": 0.035,
-   "range_rate": 79.6,
-   "range_n": 2103
+   "range_rate": 79.0,
+   "range_n": 2103,
+   "activity": {
+    "Normal": {
+     "n": 1151,
+     "hl": 4.63
+    },
+    "Ramai": {
+     "n": 437,
+     "hl": 5.73
+    },
+    "Tenang": {
+     "n": 515,
+     "hl": 3.03
+    }
+   }
   }
  },
- "to": "2026-12-02"
+ "to": "2026-12-02",
+ "indicators": {
+  "source": "Quentrade (MIT)",
+  "n": 70,
+  "timeframes": [
+   "1h",
+   "4h",
+   "1D"
+  ],
+  "train": "2020-08..2024-12",
+  "test": "2025-01..2026-12",
+  "median_test": 49.1,
+  "best_train_name": "VWAP + RSI mean reversion 1h",
+  "best_train": 58.0,
+  "best_train_in_test": 51.2,
+  "passed": 0
+ }
 }

@@ -102,7 +102,7 @@ footer{border-top:1px solid var(--line)}
       <h1 id="verdict">Memuat bias…</h1>
       <p class="sum" id="sum"></p>
       <div class="meta"><span>Harga <b id="price">–</b> <span class="chg" id="chg"></span></span><span id="since"></span><span>Faktor <b id="agree">–</b></span><span>Cakupan <b id="cov">–</b></span><span id="fng"></span></div>
-      <div class="rng">Kisaran wajar 24 jam ke depan<br><b id="rng">–</b><br><small id="rngn"></small></div>
+      <div class="rng">Kisaran wajar 24 jam ke depan<br><b id="rng">–</b><br><small id="rngn"></small><div id="act" style="margin-top:10px" hidden></div></div>
     </div>
     <div class="gwrap">
       <div class="score" id="score">–</div>
@@ -156,6 +156,7 @@ footer{border-top:1px solid var(--line)}
     <div class="stat" id="hit">–</div>
     <p class="note" id="hitnote"></p>
     <p class="note" id="btnote"></p>
+    <p class="note" id="indnote"></p>
   </div>
   <div>
     <h2>Jurnal sinyal <span class="cn"></span></h2>
@@ -223,6 +224,8 @@ function render(){
   const B=D.backtest?.coins?.[coin],R=d.range_24h;
   $('rng').textContent=`$${px(R.low)} – $${px(R.high)} (±${n(R.pct,1)}%)`;
   $('rngn').textContent=B?`Di data 2025–2026, harga berakhir di dalam kisaran seperti ini ${n(B.range_rate,0)}% dari waktu.`:'';
+  const V=d.activity,H=B?.activity;$('act').hidden=!V;
+  if(V)$('act').innerHTML=`Potensi gerak 24 jam: <b>${esc(V.label)}</b><br><small>Jarak high-low sekitar ${n(V.pct,1)}% (${px(p*V.pct/100)} dolar), lebih besar dari ${n(V.percentile,0)}% hari dalam 90 hari terakhir. Ini besar gerak, bukan arah.${H?.Tenang&&H?.Ramai?` Di data 2025–2026, label Tenang biasanya bergerak ${n(H.Tenang.hl,1)}% dan Ramai ${n(H.Ramai.hl,1)}%.`:''}</small>`;
   $('score').textContent=pct(d.score).replace('%','');
   const nd=$('needle');nd.dataset.v=ID[d.bias];requestAnimationFrame(()=>nd.style.left=(d.score+100)/2+'%');
   $('sess').innerHTML=[['Asia','07:10'],['London','14:10'],['New York','20:10']].map(([s,t])=>`<div class="${s===D.session?'on':''}"><b>${s}</b>± ${t} WIB</div>`).join('');
@@ -242,6 +245,8 @@ function render(){
   $('hit').textContent=A.n>=20?n(A.hit_rate,0)+'%':'Belum cukup data';
   $('hitnote').textContent=`${A.n} sinyal berarah sudah selesai di versi live${A.n&&A.n<20?` (${n(A.hit_rate,0)}% benar, terlalu sedikit untuk disimpulkan)`:''}. Pembandingnya lempar koin: 50%.${A.range_n?` Kisaran 24 jam benar ${n(A.range_rate,0)}% dari ${A.range_n}.`:''}`;
   $('btnote').innerHTML=B?`<b>Uji historis ${esc(D.backtest.from.slice(0,4))}–${esc(D.backtest.to.slice(0,4))}:</b> teknikal + funding saja menebak arah dengan benar ${n(B.hit_rate,1)}% dari ${n(B.n,0)} sinyal, setara lempar koin. Arus ETF, berita, Nasdaq dan dolar belum diuji. Pakai skor ini untuk membaca konteks, jangan untuk entry.`:'';
+  const I=D.backtest?.indicators;
+  $('indnote').innerHTML=I?`<b>Indikator tambahan yang sudah diuji:</b> ${n(I.n,0)} indikator dan strategi dari ${esc(I.source)}, masing-masing di ${n(I.timeframes.length,0)} timeframe. Nilai tengahnya: arah benar ${n(I.median_test,0)}% di data 2025–2026. Yang terbaik di 2020–2024 (${n(I.best_train,0)}%) turun jadi ${n(I.best_train_in_test,0)}%. Tidak ada yang lolos, jadi tidak ada yang masuk skor.`:'';
   $('hist').innerHTML=A.recent.length?'<thead><tr><th>Waktu</th><th>Bias</th><th class="n">Skor</th><th class="n">Setelahnya</th></tr></thead><tbody>'+[...A.recent].reverse().map(r=>`<tr><td>${esc(wib(r.ts))}</td><td style="color:${COL[r.bias]}">${esc(ID[r.bias])}</td><td class="n">${n(r.score,0)}</td><td class="n">${r.next_price?pct((r.next_price/r.price-1)*100,2):'menunggu…'}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="muted">Jurnal terisi mulai sesi berikutnya.</td></tr></tbody>';
 }
 

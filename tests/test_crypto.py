@@ -37,6 +37,21 @@ def test_settle():
     assert late["next_price"] == 148 and "price_24h" not in late  # 24 jamnya belum lewat
 
 
+def test_expected_move():
+    ix = pd.date_range("2026-11-01", periods=1000, freq="1h", tz="UTC")
+    h1 = pd.DataFrame({"close": [100 + i % 2 for i in range(1000)]}, index=ix)
+    sat, wed = datetime(2026, 12, 5, tzinfo=timezone.utc), datetime(2026, 12, 9, tzinfo=timezone.utc)
+    m_sat, m_wed = c.expected_move(h1, sat), c.expected_move(h1, wed)
+    assert 0 < m_sat < m_wed  # akhir pekan lebih sepi
+    spike = h1.copy()
+    spike.loc[pd.Timestamp(wed), "close"] = 500  # candle yang belum tutup tidak boleh ikut
+    assert c.expected_move(spike, wed) == m_wed
+    d1 = pd.DataFrame({"open": 100.0, "high": 104.0, "low": 100.0}, index=pd.date_range("2026-08-01", "2026-12-09", tz="UTC"))
+    assert [c.activity(d1, m, wed)["label"] for m in (0.03, 0.05)] == ["Tenang", "Ramai"]
+    r = c.expected_range(100, 0.05, 0.8)
+    assert (r["low"], r["high"], r["pct"]) == (96.0, 104.0, 4.0)
+
+
 def coin(i, sym, vol, cap, chg, name=None):
     return {"id": i, "symbol": sym, "name": name or i, "current_price": 5.0, "total_volume": vol, "market_cap": cap,
             "price_change_percentage_24h": chg, "price_change_percentage_7d_in_currency": 0}
