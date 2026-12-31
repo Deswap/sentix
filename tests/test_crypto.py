@@ -126,6 +126,31 @@ def test_sectors():
     assert not s.is_real(coin("x", "wsteth", 1e8, 1e9, 1, "Wrapped stETH"))
 
 
+def test_rotation(tmp="/tmp/rot_test.csv"):
+    import datetime as dt
+    import os
+    end = dt.date(2026, 12, 30)
+    where = {"bitcoin": s.MAJORS, **{f"a{i}": "A" for i in range(3)}, **{f"b{i}": "B" for i in range(3)}, "new": "B"}
+    mk = lambda up, vol, n=70: {end - dt.timedelta(i): (100 * (1 + up * max(0, 7 - i) / 7), vol if i < 7 else 10) for i in range(n)}
+    days = {"bitcoin": mk(0.01, 10), **{f"a{i}": mk(0.1, 30) for i in range(3)}, **{f"b{i}": mk(-0.1, 5) for i in range(3)}, "new": mk(0.5, 9999, 10)}
+    r = s.rotation(days, where)
+    now = r["weeks"][-1]["sectors"]
+    assert len(r["weeks"]) == s.WEEKS and r["weeks"][-1]["to"] == "2026-12-30"
+    assert now["A"]["state"] == "masuk" and now["B"]["state"] == "keluar" and now["B"]["n"] == 3  # koin baru tidak ikut
+    assert abs(sum(x["shift"] for x in now.values())) < 0.05  # yang keluar = yang masuk
+    assert r["weeks"][0]["sectors"]["A"]["state"] is None
+    assert s.flow_state(1.2, -1) == "jual" and s.rotation({}, where) is None
+    if os.path.exists(tmp):
+        os.remove(tmp)
+    start, s.FORWARD_FROM = s.FORWARD_FROM, "2026-12-24"
+    rows = s.log_rotation(tmp, days, where)
+    assert len(rows) == 7 * 3 and s.log_rotation(tmp, days, where)[0]["date"] == "2026-12-24" and len(open(tmp).readlines()) == 22
+    s.FORWARD_FROM = start
+    f = s.forward(rows, [{"a": "A", "b": "A", "h": 1}, {"a": "A", "b": "B", "h": 3}, {"a": "B", "b": "A", "h": 1}])["pairs"]
+    assert f[0]["n"] == f[0]["hit"] > 0 and f[1]["n"] == f[0]["n"] - 2 and f[1]["hit"] == 0 and f[2]["n"] == 0  # yang belum selesai tidak dihitung
+    os.remove(tmp)
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):
