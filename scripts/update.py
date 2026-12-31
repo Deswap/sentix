@@ -37,6 +37,10 @@ WEIGHTS = {
     "rrp": 6,
 }
 SIDEWAYS_BAND = 15  # |skor| < 15 => sideways
+RANGE_K = 0.88  # kisaran 24 jam trading = harga ± 0,88 x ATR D1. Disetel agar memuat 80% di Sep 2024-Okt 2025
+# Hasil uji pada data yang tidak dipakai menyetel (Nov 2025-Des 2026), tanpa faktor berita
+BACKTEST = {"from": "2025-11", "to": "2026-12", "range_n": 865, "range_rate": 83.2, "stay_rate": 68.7,
+            "dir_from": "2024-09", "dir_n": 1220, "dir_rate": 54.0}
 
 SESSIONS = [  # jam UTC mulai sesi
     ("Asia", 0),
@@ -58,6 +62,32 @@ def current_session(now: datetime) -> str:
 
 
 # ---------------------------------------------------------------- data fetch
+def clean_bars(df: pd.DataFrame, max_dev: float = 0.25) -> pd.DataFrame:
+    """Perbaiki candle rusak (mis. low = 0) yang membuat ATR melonjak.
+
+    Acuan = median close 5 candle. Close yang meleset > 25% dari acuan: candle dibuang.
+    Open/high/low yang meleset: diganti dengan close candle itu.
+    """
+    ref = df["close"].rolling(5, center=True, min_periods=1).median()
+    ok = (df["close"] - ref).abs() <= max_dev * ref
+    df, ref = df[ok].copy(), ref[ok]
+    fixed = int((~ok).sum())
+    for c in ("open", "high", "low"):
+        bad = (df[c] - ref).abs() > max_dev * ref
+        df.loc[bad, c] = df.loc[bad, "close"]
+        fixed += int(bad.sum())
+    if fixed:
+        print(f"[candle] {fixed} nilai rusak diperbaiki", file=sys.stderr)
+        df["high"] = df[["open", "high", "low", "close"]].max(axis=1)
+        df["low"] = df[["open", "high", "low", "close"]].min(axis=1)
+    return df
+
+
+def market_closed(h1: pd.DataFrame, now: datetime, max_age_h: float = 3) -> bool:
+    """True bila candle H1 terakhir sudah > 3 jam: hari libur, harga diam."""
+    return (now - h1.index[-1]).total_seconds() > max_age_h * 3600
+
+
 def yahoo(symbol: str, interval: str, rng: str) -> pd.DataFrame:
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
     r = requests.get(url, params={"interval": interval, "range": rng}, headers=UA, timeout=30)
@@ -68,7 +98,7 @@ def yahoo(symbol: str, interval: str, rng: str) -> pd.DataFrame:
         {"open": q["open"], "high": q["high"], "low": q["low"], "close": q["close"]},
         index=pd.to_datetime(res["timestamp"], unit="s", utc=True),
     ).dropna()
-    return df
+    return clean_bars(df)
 
 
 def spot_price() -> tuple[float, str]:
@@ -662,8 +692,58 @@ def safe(name, fn, *a):
 # ---------------------------------------------------------------- history / accuracy
 FACTOR_KEYS = ["technical", "real_yield", "news", "usd", "etf", "rrp"]
 HIST_COLS = ["ts", "session", "price", "score", "bias", "next_price", "hit", "realized", "news_fb", "news_kw",
-             "atr_d1"] + [f"f_{k}" for k in FACTOR_KEYS]  # skor tiap faktor disimpan untuk kalibrasi bobot nanti
+             "atr_d1"] + [f"f_{k}" for k in FACTOR_KEYS] + ["range_low", "range_high", "price_24h", "in_range"]  # skor tiap faktor disimpan untuk kalibrasi bobot nanti
 MANUAL = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"  # run manual = uji, jangan masuk statistik
+
+
+def valid_atr(r: dict) -> float | None:
+    """ATR baris ini, atau None bila kosong/rusak (> 5% harga tidak wajar untuk emas)."""
+    try:
+        a = float(r.get("atr_d1") or 0)
+    except ValueError:
+        return None
+    return a if 0 < a <= 0.05 * float(r["price"]) else None
+
+
+def settle(r: dict, next_price: float, atr_d1: float | None) -> None:
+    """Isi hasil satu sinyal. Ambang "Sideways" ikut volatilitas: 25% ATR harian (min 0,15%)."""
+    price = float(r["price"])
+    move = (next_price - price) / price * 100
+    band = max(0.15, 0.25 * (atr_d1 or 0) / price * 100)
+    r["realized"] = "BULLISH" if move > band else "BEARISH" if move < -band else "SIDEWAYS"
+    r["next_price"] = next_price
+    r["hit"] = int(r["realized"] == r["bias"])
+
+
+def expected_range(price: float, atr_d1: float) -> dict:
+    """Kisaran wajar harga setelah 24 jam trading (3 sesi, akhir pekan dan libur dilompati)."""
+    m = RANGE_K * atr_d1
+    return {"low": round(price - m, 2), "high": round(price + m, 2), "pct": round(m / price * 100, 2)}
+
+
+def volatility(d1: pd.DataFrame, price: float) -> dict:
+    """ATR sekarang dibanding 90 hari terakhir."""
+    a = atr(d1).tail(90)
+    last = float(a.iloc[-1])
+    pc = round(float((a < last).mean()) * 100)
+    return {"label": "Tenang" if pc < 25 else "Ramai" if pc >= 75 else "Normal", "atr": round(last, 2),
+            "pct": round(last / price * 100, 2), "percentile": pc}
+
+
+def settle_ranges(rows: list[dict]) -> None:
+    """Isi harga 24 jam trading kemudian. Dilewati bila ada sesi yang bolong sehingga jaraknya bukan 24 jam."""
+    live = [r for i, r in enumerate(rows) if not is_frozen(rows, i)]
+    for r, later in zip(live, live[3:]):
+        if r.get("range_low") and not r.get("price_24h") and later["session"] == r["session"]:
+            x = float(later["price"])
+            r["price_24h"], r["in_range"] = x, int(float(r["range_low"]) <= x <= float(r["range_high"]))
+
+
+def is_frozen(rows: list[dict], i: int) -> bool:
+    """Sinyal saat pasar libur: harga sama persis dengan sinyal sebelum atau sesudahnya."""
+    p = float(rows[i]["price"])
+    nxt = rows[i].get("next_price")
+    return (nxt not in ("", None) and float(nxt) == p) or (i > 0 and float(rows[i - 1]["price"]) == p)
 
 
 def update_history(row: dict) -> dict:
@@ -675,25 +755,27 @@ def update_history(row: dict) -> dict:
     if MANUAL:  # baca saja
         pass
     elif rows and not rows[-1].get("next_price"):
-        prev = rows[-1]
-        move = (row["price"] - float(prev["price"])) / float(prev["price"]) * 100
-        # ambang "Sideways" ikut volatilitas: 25% ATR harian (min 0,15%)
-        try:
-            band = max(0.15, 0.25 * float(prev.get("atr_d1") or 0) / float(prev["price"]) * 100)
-        except ValueError:
-            band = 0.15
-        realized = "BULLISH" if move > band else "BEARISH" if move < -band else "SIDEWAYS"
-        prev["next_price"] = row["price"]
-        prev["hit"] = int(realized == prev["bias"])
-        prev["realized"] = realized
+        settle(rows[-1], row["price"], valid_atr(rows[-1]) or next(filter(None, map(valid_atr, reversed(rows))), None))
+    # nilai ulang sinyal lama yang ATR-nya rusak, pakai ATR wajar terakhir sebelumnya
+    last_atr = None
+    for r in rows:
+        a = valid_atr(r)
+        if a is None and last_atr and r.get("atr_d1") and r.get("next_price"):
+            settle(r, float(r["next_price"]), last_atr)
+        last_atr = a or last_atr
     if not MANUAL:
         rows.append({k: row.get(k, "") for k in HIST_COLS})
+        settle_ranges(rows)
         with open(path, "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=HIST_COLS, restval="")
             w.writeheader()
             w.writerows(rows)
-    done = [r for r in rows if r.get("hit") not in ("", None)][-60:]
+    done = [r for i, r in enumerate(rows) if r.get("hit") not in ("", None) and not is_frozen(rows, i)][-60:]
     hits = sum(int(r["hit"]) for r in done)
+    rng = [r for r in rows if r.get("in_range") not in ("", None)][-100:]
+    dirs = [r for r in done if r["bias"] != "SIDEWAYS"]
+    right = sum((float(r["next_price"]) > float(r["price"])) == (r["bias"] == "BULLISH") for r in dirs)
+    pc = lambda a, b: round(a / b * 100, 1) if b else None
     # bandingkan arah skor berita (FinBERT vs kata kunci) dengan arah harga sesudahnya
     def news_hit(col):
         xs = [(float(r[col]), r["realized"]) for r in done if r.get(col) not in ("", None) and r.get("realized") in ("BULLISH", "BEARISH")]
@@ -701,9 +783,13 @@ def update_history(row: dict) -> dict:
         if not xs:
             return None
         return {"n": len(xs), "hit_rate": round(sum((v > 0) == (re == "BULLISH") for v, re in xs) / len(xs) * 100, 1)}
-    return {"n": len(done), "hit_rate": round(hits / len(done) * 100, 1) if done else None,
+    return {"n": len(done), "hit_rate": pc(hits, len(done)),
+            "side_rate": pc(sum(r["realized"] == "SIDEWAYS" for r in done), len(done)),
+            "dir_n": len(dirs), "dir_rate": pc(right, len(dirs)),
+            "range_n": len(rng), "range_rate": pc(sum(int(r["in_range"]) for r in rng), len(rng)),
             "news_finbert": news_hit("news_fb"), "news_keyword": news_hit("news_kw"),
-            "recent": [{k: r.get(k, "") for k in ("ts", "session", "price", "score", "bias", "next_price", "hit", "realized")}
+            "recent": [{k: r.get(k, "") for k in ("ts", "session", "price", "score", "bias", "next_price", "hit", "realized",
+                                                "range_low", "range_high", "price_24h", "in_range")}
                        for r in rows[-300:]]}
 
 
@@ -721,23 +807,17 @@ def _h(t) -> str:
 
 
 def telegram_text(out: dict, prev_bias: str | None) -> str:
-    """Pesan Telegram (HTML) yang ringkas dan mudah dipindai."""
-    icon = {"BULLISH": "🟢", "BEARISH": "🔴", "SIDEWAYS": "⚪"}[out["bias"]]
-    L = []
-    if prev_bias and prev_bias != out["bias"]:
-        L += [f"🔄 <b>BIAS BERUBAH: {LABEL.get(prev_bias, prev_bias)} → {LABEL[out['bias']]}</b>", ""]
-    L.append(f"{icon} <b>XAUUSD · Sesi {_h(out['session'])}</b>")
-    L.append(f"<b>{_h(out.get('strength', LABEL[out['bias']]).upper())}</b> · skor {out['score']:+.0f}/100 · keyakinan {_h(out['confidence'])}")
-    try:
-        since = datetime.fromisoformat(out["bias_since"]).astimezone(timezone(timedelta(hours=7)))
-        L.append(f"<i>Bias ini sejak {since:%d/%m %H:%M} WIB</i>")
-    except Exception:  # noqa: BLE001
-        pass
-    L.append("")
-    chg = out.get("change_pct")
-    L.append(f"💰 Harga <b>{_id(out['price'])}</b>" + (f" ({'+' if chg > 0 else ''}{_id(chg)}% vs close kemarin)" if chg is not None else ""))
-    if out.get("summary"):
-        L += ["", f"📝 {_h(out['summary'])}"]
+    """Pesan Telegram (HTML). Urutannya sama dengan halaman web: kisaran dulu, arah sebagai konteks."""
+    head = {"Tenang": "lebih tenang dari biasanya", "Normal": "normal", "Ramai": "lebih ramai dari biasanya"}
+    word = {"BULLISH": "condong bullish", "BEARISH": "condong bearish", "SIDEWAYS": "belum ada arah"}
+    r, v, chg = out["range_24h"], out["volatility"], out.get("change_pct")
+    L = [f"<b>XAUUSD · Sesi {_h(out['session'])}</b>",
+         f"💰 Harga <b>{_id(out['price'])}</b>" + (f" ({'+' if chg > 0 else ''}{_id(chg)}% vs close kemarin)" if chg is not None else ""),
+         "", "📏 <b>Kisaran wajar 24 jam trading</b>",
+         f"<b>{_id(r['low'], 0)} – {_id(r['high'], 0)}</b> (±{_id(r['pct'], 1)}%)",
+         f"Gerak harian {head[v['label']]}, rata-rata high-low {_id(v['atr'], 0)}"]
+    flip = f" 🔄 berubah, tadinya {word.get(prev_bias, prev_bias)}" if prev_bias and prev_bias != out["bias"] else ""
+    L += ["", f"🧭 Konteks arah: {word[out['bias']]}, skor {out['score']:+.0f}.{flip}"]
 
     tr = [t for t in out.get("trends") or [] if t.get("dir") not in (None, "n/a")]
     if tr:
@@ -774,10 +854,10 @@ def telegram_text(out: dict, prev_bias: str | None) -> str:
             L.append(f"<i>Tidak tersedia: {', '.join(na)}</i>")
 
     acc = out.get("accuracy", {})
-    if acc.get("hit_rate") is not None:
-        L += ["", f"🎯 Akurasi {acc['n']} sesi terakhir: <b>{_id(acc['hit_rate'], 0)}%</b>"]
+    if acc.get("range_n", 0) >= 20:
+        L += ["", f"Kisaran tepat {_id(acc['range_rate'], 0)}% dari {acc['range_n']} kisaran terakhir"]
     url = os.environ.get("SITE_URL")
-    L += [""] + ([f"🔗 <a href=\"{_h(url)}\">Lihat detail di web</a>"] if url else []) + ["<i>Bukan saran keuangan.</i>"]
+    L += [""] + ([f"🔗 <a href=\"{_h(url)}\">Lihat detail di web</a>"] if url else []) + ["<i>Skor arah belum terbukti akurat. Bukan saran keuangan.</i>"]
     return "\n".join(L)
 
 
@@ -817,6 +897,10 @@ def main():
     if isinstance(d1, dict) or isinstance(h1, dict):
         print("Data harga gagal, batal update.", file=sys.stderr)
         sys.exit(1)
+
+    if not MANUAL and market_closed(h1, now):
+        print(f"Pasar tutup (candle terakhir {h1.index[-1]}). Lewati.", file=sys.stderr)
+        return
 
     m30 = safe("m30", yahoo, "GC=F", "30m", "10d")
     m30 = None if isinstance(m30, dict) else m30
@@ -876,6 +960,7 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("[trend] gagal:", e, file=sys.stderr)
         trends = []
+    rng24, vol = expected_range(price, atr_d1), volatility(d1, price)
     status = {
         "next_update": next_update(now),
         "price_source": price_src,
@@ -896,7 +981,8 @@ def main():
                           "news_kw": news.get("score_kw", ""),
                           "atr_d1": tech.get("levels", {}).get("atr_d1", ""),
                           **{f"f_{k}": ("" if factors[k].get("score") is None else round(factors[k]["score"], 3))
-                             for k in FACTOR_KEYS}})
+                             for k in FACTOR_KEYS},
+                          "range_low": rng24["low"], "range_high": rng24["high"]})
 
     out = {
         "generated_at": now.isoformat(timespec="minutes"),
@@ -904,6 +990,9 @@ def main():
         "symbol": "XAUUSD",
         "price_source": price_src,
         "price": round(price, 2),
+        "range_24h": rng24,
+        "volatility": vol,
+        "backtest": BACKTEST,
         **result,
         "prev_close": round(prev_close, 2),
         "change_pct": round((price / prev_close - 1) * 100, 2),
