@@ -57,6 +57,20 @@ def test_history():
         u.DATA, u.MANUAL = old
 
 
+def test_range():
+    r = u.expected_range(3500, 100)
+    assert (r["low"], r["high"]) == (3412, 3588)
+    assert u.volatility(bars(), 3500)["label"] in ("Tenang", "Normal", "Ramai")
+    s3 = ["Asia", "London", "New York"]
+    mk = lambda i, p: {"session": s3[i % 3], "price": p, "next_price": "", "range_low": p - 88, "range_high": p + 88}
+    rows = [mk(i, p) for i, p in enumerate([3500, 3510, 3520, 3560, 3700, 3530])]
+    u.settle_ranges(rows)
+    assert [r.get("in_range") for r in rows] == [1, 0, 1, None, None, None]
+    gap = [mk(i, 3500 + i) for i in (0, 1, 3, 4)]  # sesi New York bolong
+    u.settle_ranges(gap)
+    assert "price_24h" not in gap[0]
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):

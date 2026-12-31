@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SentiX XAUUSD</title>
-<meta name="claude:search" content="Halaman bias harian emas XAUUSD per sesi Asia, London dan New York. Menampilkan skor bullish, bearish atau sideways dari gabungan teknikal, real yield, berita, dolar, aliran ETF dan RRP, lengkap dengan kontribusi tiap faktor, level kunci, headline dan akurasi. Mirip catatan pagi meja trading.">
+<meta name="claude:search" content="Halaman bias harian emas XAUUSD per sesi Asia, London dan New York. Menampilkan kisaran wajar harga 24 jam, ditambah konteks arah bullish, bearish atau sideways dari teknikal, real yield, berita, dolar, aliran ETF dan RRP, lengkap dengan kontribusi tiap faktor, level kunci, headline dan akurasi. Mirip catatan pagi meja trading.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -37,6 +37,13 @@ h2{font-size:24px;margin:0 0 14px}
 .zone .zt{font-family:Archivo,sans-serif;font-weight:800;font-size:22px}.zone .zr{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin:6px 0}
 @media(max-width:600px){.gauge div{font-size:11px}}
+.top{text-align:right;margin-bottom:14px}.hero a{color:inherit}.rl{font-weight:600}.rv{font-size:clamp(30px,4vw,48px);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}.rv span{white-space:nowrap}
+.rbar{position:relative;height:40px;margin:34px 0 8px;border-radius:8px;background:rgba(21,19,15,.12)}.rbar i{position:absolute;top:0;bottom:0}
+.rbar .in{background:rgba(21,19,15,.28)}.rbar .su,.rbar .re{top:auto;height:10px;min-width:4px;border-radius:2px}.rbar .su,.rk .su{background:#0d7a52}.rbar .re,.rk .re{background:#b3261e}.rbar .re{top:0;bottom:auto}
+.rbar .now{top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:var(--goldink);border-radius:2px}.rbar .now::after{content:attr(data-v);position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-style:normal;font-weight:700;font-size:14px;white-space:nowrap}
+.rk{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}.rk[hidden]{display:none}.rk i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}.rk .in{background:rgba(21,19,15,.4)}
+.dir{border-top:2px solid var(--goldink);margin-top:24px;padding-top:14px;font-size:15px}
+#arah .gauge{border-color:var(--line)}#arah .needle{background:var(--ink)}
 .needle{position:absolute;top:-6px;bottom:-6px;width:6px;background:var(--goldink);border-radius:3px;transform:translateX(-50%);transition:left .8s}
 .needle::after{content:attr(data-v);position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-weight:700;font-size:14px;white-space:nowrap}
 .ticks{display:flex;justify-content:space-between;font-size:13px;margin-top:6px}
@@ -86,25 +93,41 @@ footer{border-top:1px solid var(--line)}
 <div class="stbar" id="stbar"><span class="sdot" id="sdot"></span><span id="stxt">Memuat status…</span></div>
 <div class="demo" id="demo" hidden>Data contoh (bukan live). Versi live diperbarui otomatis tiap awal sesi.</div>
 <header class="band hero">
-  <div class="wrap grid">
+  <div class="wrap">
+  <div class="top"><a href="crypto/">Lihat versi crypto (BTC, ETH)</a></div>
+  <div class="grid">
     <div>
       <div class="meta"><span>XAUUSD</span><span id="sessName">Memuat…</span><span id="upd"></span></div>
-      <h1 id="verdict">Memuat bias…</h1>
-      <p class="sum" id="sum"></p>
-      <div class="meta"><span>Harga <b id="price">–</b> <span class="chg" id="chg"></span></span><span>Kekuatan <b id="str">–</b></span><span id="since"></span><span>Keyakinan <b id="conf">–</b></span><span>Cakupan <b id="cov">–</b></span></div>
+      <h1 id="verdict">Memuat data…</h1>
+      <p class="sum" id="move"></p>
+      <div class="meta"><span>Harga <b id="price">–</b> <span class="chg" id="chg"></span></span></div>
+    </div>
+    <div>
+      <div class="rl">Kisaran wajar harga setelah 24 jam trading</div>
+      <div class="rv big" id="rng">–</div>
+      <div class="rbar" id="rbar" hidden></div>
+      <div class="rk" id="rk" hidden><span><i class="in"></i>kisaran wajar</span><span id="ksu"><i class="su"></i>support</span><span id="kre"><i class="re"></i>resisten</span></div>
+      <p style="font-size:14px;margin:10px 0 0" id="rngn"></p>
       <div class="sess" id="sess"></div>
     </div>
-    <div class="gwrap">
-      <div class="score" id="score">–</div>
-      <div class="muted" style="color:inherit;opacity:.8;margin-bottom:34px">skor gabungan, −100 s/d +100</div>
-      <div class="gauge" id="gauge"><div class="gz1" style="width:25%">Bearish kuat</div><div class="gz1b" style="width:17.5%">lemah</div><div class="gz2" style="width:15%">Netral</div><div class="gz3b" style="width:17.5%">lemah</div><div class="gz3" style="width:25%">Bullish kuat</div><span class="needle" id="needle" style="left:50%"></span></div>
-      <div class="ticks"><span>−100</span><span>−50</span><span>−15</span><span>+15</span><span>+50</span><span>+100</span></div>
-    </div>
+  </div>
+  <div class="dir" id="dir" hidden></div>
   </div>
 </header>
 
 <main>
-<section class="band"><div class="wrap">
+<section class="band" id="arah"><div class="wrap">
+  <h2>Konteks arah</h2>
+  <p class="sum" id="sum" style="max-width:70ch"></p>
+  <p class="note" id="dirnote"></p>
+  <div class="grid" style="margin-bottom:36px">
+    <div><div class="score" id="score">–</div><div class="muted">skor gabungan, −100 s/d +100</div>
+      <div class="meta" style="margin-top:10px"><span id="since"></span><span>Cakupan <b id="cov">–</b></span></div></div>
+    <div class="gwrap">
+      <div class="gauge" id="gauge"><div class="gz1" style="width:25%">Bearish kuat</div><div class="gz1b" style="width:17.5%">lemah</div><div class="gz2" style="width:15%">Netral</div><div class="gz3b" style="width:17.5%">lemah</div><div class="gz3" style="width:25%">Bullish kuat</div><span class="needle" id="needle" style="left:50%"></span></div>
+      <div class="ticks"><span>−100</span><span>−50</span><span>−15</span><span>+15</span><span>+50</span><span>+100</span></div>
+    </div>
+  </div>
   <h2>Apa yang mendorong skor</h2>
   <p class="note">Tiap faktor dinilai −1 (bearish emas) sampai +1 (bullish), dikali bobotnya. Batang ke kanan = menambah bullish, ke kiri = menambah bearish.</p>
   <div id="factors"></div>
@@ -134,7 +157,10 @@ footer{border-top:1px solid var(--line)}
 
 <section class="band"><div class="wrap cols">
   <div>
-    <h2>Seberapa sering bias ini benar?</h2>
+    <h2>Seberapa sering kisarannya benar?</h2>
+    <div class="stat" id="rhit">–</div>
+    <p class="note" id="rhitnote"></p>
+    <h2 style="margin-top:28px">Seberapa sering arahnya benar?</h2>
     <div class="stat" id="hit">–</div>
     <p class="note" id="hitnote"></p>
   </div>
@@ -147,7 +173,7 @@ footer{border-top:1px solid var(--line)}
 
 <section class="band" style="background:var(--card)"><div class="wrap">
   <h2>Cara kerja</h2>
-  <p class="note">Skor ≥ +15 = Bullish (≥ +50 kuat), ≤ −15 = Bearish (≤ −50 kuat), di antaranya Netral/Sideways (ambang dilebarkan 1,5× saat volatilitas menyempit). Keyakinan naik bila faktor-faktor searah. Real yield naik, dolar menguat, outflow ETF dan RRP naik dihitung bearish untuk emas. Sentimen headline emas dinilai FinBERT (model AI berita keuangan), dengan cadangan kata kunci. Headline makro (Fed, CPI, yield, dolar) dinilai dari sudut emas dan dibobot setengah: headline sering menggambarkan harga yang sudah bergerak.</p>
+  <p class="note">Kisaran = harga saat update ± 0,88 × ATR harian, disetel dari data September 2024–Oktober 2025 lalu diuji pada data setelahnya. Akhir pekan dan hari libur dilompati. Skor ≥ +15 = Bullish (≥ +50 kuat), ≤ −15 = Bearish (≤ −50 kuat), di antaranya Netral/Sideways (ambang dilebarkan 1,5× saat volatilitas menyempit). Real yield naik, dolar menguat, outflow ETF dan RRP naik dihitung bearish untuk emas. Sentimen headline emas dinilai FinBERT (model AI berita keuangan), dengan cadangan kata kunci. Headline makro (Fed, CPI, yield, dolar) dinilai dari sudut emas dan dibobot setengah: headline sering menggambarkan harga yang sudah bergerak.</p>
 </div></section>
 </main>
 
@@ -169,12 +195,25 @@ function render(d){
   $('demo').hidden=!d.demo;
   $('sessName').textContent='Sesi '+d.session;
   $('upd').textContent='Update '+wib(d.generated_at);
-  $('verdict').textContent='Condong '+ID[d.bias]+' untuk sesi '+d.session;
+  const n1=(v,k=0)=>Number(v).toLocaleString('id-ID',{minimumFractionDigits:k,maximumFractionDigits:k});
+  const V=d.volatility,Rg=d.range_24h,B=d.backtest,Zo=d.zones||{};
+  $('verdict').textContent='Gerak emas '+({Tenang:'lebih tenang dari biasanya',Normal:'sedang normal',Ramai:'lebih ramai dari biasanya'}[V?.label]||'menunggu update berikutnya');
+  $('move').textContent=V?`Rata-rata high-low harian $${n1(V.atr)} (${n1(V.pct,1)}%), lebih besar dari ${n1(V.percentile)}% hari dalam 90 hari terakhir.`:'';
+  if(Rg){
+    const p=Number(d.price),pad=(Rg.high-Rg.low)*.15,lo=Rg.low-pad,X=v=>Math.max(0,Math.min(100,(v-lo)/(Rg.high-Rg.low+2*pad)*100));
+    const seg=(c,a,b)=>X(b)<=0||X(a)>=100?'':`<i class="${c}" style="left:${X(a)}%;width:${X(b)-X(a)}%"></i>`;
+    $('rng').innerHTML=`<span>$${n1(Rg.low)}</span> – <span>$${n1(Rg.high)}</span>`;
+    $('rbar').innerHTML=seg('in',Rg.low,Rg.high)+['support','resistance'].map(k=>Zo[k]?seg(k.slice(0,2),Zo[k].low,Zo[k].high):'').join('')+`<i class="now" data-v="$${n1(p)}" style="left:${X(p)}%"></i>`;
+    $('rbar').hidden=$('rk').hidden=false;['su','re'].forEach(k=>$('k'+k).hidden=!$('rbar').querySelector('.'+k));
+    $('rngn').textContent=`±${n1(Rg.pct,1)}% dari harga saat update.`+(B?` Di uji November 2025–Desember 2026, ${n1(B.range_rate)}% harga berakhir di dalam kisaran seperti ini, tapi hanya ${n1(B.stay_rate)}% yang tidak sempat keluar di tengah jalan.`:'');
+  }else $('rngn').textContent='Kisaran muncul mulai update berikutnya.';
+  $('dir').hidden=false;
+  $('dir').innerHTML=`Konteks arah: <b>${d.bias==='SIDEWAYS'?'belum ada arah':'condong '+ID[d.bias].toLowerCase()}</b> (skor ${(d.score>0?'+':'')+n1(d.score,1)}). Belum terbukti bisa menebak arah. <a href="#arah">Lihat rinciannya</a>`;
+  $('dirnote').textContent='Skor merangkum kondisi sekarang, bukan ramalan.'+(B?` Di uji September 2024–Desember 2026 tanpa berita, arahnya benar ${n1(B.dir_rate)}% dalam 24 jam, belum terbukti lebih baik dari tebakan acak.`:'');
   $('price').textContent='$'+num(d.price);
-  $('conf').textContent=d.confidence;$('cov').textContent=d.coverage;
+  $('cov').textContent=d.coverage;
   $('sum').textContent=d.summary||'';
   if(d.change_pct!=null){const c=Number(d.change_pct);$('chg').textContent=(c>0?'+':'')+c.toLocaleString('id-ID',{minimumFractionDigits:2})+'% vs close kemarin'}
-  $('str').textContent=d.strength?`${d.strength} (${Math.round(Math.abs(Number(d.score)))} dari 100)`:'–';
   if(d.bias_since)$('since').textContent='Bias ini sejak '+wib(d.bias_since);
   const Z=d.zones||{};
   $('zones').innerHTML=['resistance','support'].filter(k=>Z[k]).map(k=>{const z=Z[k];return `<div class="zone"><div class="zt" style="color:${k==='support'?'var(--bull)':'var(--bear)'}">${esc(z.type)}</div><div class="zr">${num(z.low)} – ${num(z.high)}</div><span class="chip">${esc(z.strength)}</span><div class="note">${esc(z.source)} · harga ${Number(z.pips).toLocaleString('id-ID')} pip ${k==='support'?'di atas':'di bawah'} zona ini${z.flipped?(k==='support'?'. Dulu resisten, sudah ditembus lalu bertahan, jadi bisa menahan kalau harga turun ke sini.':'. Dulu support, sudah jebol, jadi bisa menahan kalau harga naik ke sini.'):''}</div></div>`}).join('')||'<p class="muted">Belum ada zona.</p>';
@@ -231,13 +270,16 @@ function render(d){
   draw();
 
   const A=d.accuracy||{};
-  $('hit').textContent=A.hit_rate==null?'Belum ada data':A.hit_rate.toLocaleString('id-ID')+'%';
-  $('hitnote').textContent=A.n?`Dari ${A.n} sesi terakhir yang sudah selesai. Bias dianggap benar bila harga sampai update berikutnya bergerak searah (> 0,15%), atau tetap dalam ±0,15% untuk Sideways.`:'Akurasi mulai terisi setelah beberapa sesi berjalan. Jangan percaya skor ini sebelum ada minimal ~60 sesi.';
+  const live=A.range_n>=20,rr=live?A.range_rate:B?.range_rate;
+  $('rhit').textContent=rr==null?'Belum cukup data':n1(rr)+'%';
+  $('rhitnote').textContent=(live?`Dari ${A.range_n} kisaran live terakhir.`:`${B?`Dari uji historis (${n1(B.range_n)} kisaran). `:''}Versi live baru ${A.range_n||0} kisaran selesai, terlalu sedikit untuk dinilai.`)+' Targetnya sekitar 80%.';
+  $('hit').textContent=A.dir_rate==null?'Belum ada data':n1(A.dir_rate)+'%';
+  $('hitnote').textContent=A.dir_n?`${A.dir_n} sinyal Bullish atau Bearish, dinilai dari arah harga sampai update berikutnya. Pembandingnya lempar koin: 50%. Bila Sideways ikut dihitung: ${n1(A.hit_rate)}% dari ${A.n} sesi, sedangkan selalu menebak Sideways ${n1(A.side_rate)}%.`:'Akurasi arah muncul mulai update berikutnya.';
   const nf=A.news_finbert,nk=A.news_keyword;
   $('hitnote').textContent+=` Uji penilai berita: FinBERT ${nf?nf.hit_rate.toLocaleString('id-ID')+'% ('+nf.n+' sesi)':'belum ada data'} vs kata kunci ${nk?nk.hit_rate.toLocaleString('id-ID')+'% ('+nk.n+' sesi)':'belum ada data'}.`;
   const R=(A.recent||[]).slice().reverse();
   const RES={BULLISH:'naik',BEARISH:'turun',SIDEWAYS:'datar'};
-  $('hist').innerHTML=R.length?'<thead><tr><th>Waktu</th><th>Sesi</th><th>Bias</th><th class="n">Skor</th><th class="n">Hasil</th></tr></thead><tbody>'+R.map(r=>`<tr><td>${esc(wib(r.ts))}</td><td>${esc(r.session)}</td><td style="color:${COL[r.bias]||'inherit'}">${esc(ID[r.bias]||r.bias)}</td><td class="n">${esc(r.score)}</td><td class="n">${r.hit===''||r.hit==null?'menunggu…':(r.hit==1?'✓ Benar':'✗ Salah')+(r.realized?' ('+(RES[r.realized]||'')+')':'')}</td></tr>`).join('')+'</tbody>':'<tr><td class="muted">Riwayat kosong.</td></tr>';
+  $('hist').innerHTML=R.length?'<thead><tr><th>Waktu</th><th>Sesi</th><th>Kisaran 24 jam</th><th>Harga 24 jam</th><th>Arah</th><th class="n">Skor</th><th class="n">Hasil arah</th></tr></thead><tbody>'+R.map(r=>`<tr><td>${esc(wib(r.ts))}</td><td>${esc(r.session)}</td><td>${r.range_low?n1(r.range_low)+' – '+n1(r.range_high):'–'}</td><td>${!r.range_low?'–':r.price_24h?(r.in_range==1?'✓ ':'✗ ')+n1(r.price_24h):'menunggu…'}</td><td style="color:${COL[r.bias]||'inherit'}">${esc(ID[r.bias]||r.bias)}</td><td class="n">${esc(r.score)}</td><td class="n">${r.hit===''||r.hit==null?'menunggu…':(r.hit==1?'✓ Benar':'✗ Salah')+(r.realized?' ('+(RES[r.realized]||'')+')':'')}</td></tr>`).join('')+'</tbody>':'<tr><td class="muted">Riwayat kosong.</td></tr>';
   {const box=$('jbox'),rows=box.querySelectorAll('tbody tr'),th=box.querySelector('thead');
    if(rows.length>4&&th){let h=th.offsetHeight;for(let i=0;i<4;i++)h+=rows[i].offsetHeight;box.style.maxHeight=(h+2)+'px'}
    $('jnote').textContent=rows.length>4?`Menampilkan 4 sinyal terbaru. Scroll di dalam kotak untuk ${rows.length-4} sinyal sebelumnya.`:''}
