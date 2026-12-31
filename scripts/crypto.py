@@ -455,12 +455,11 @@ def main():
             w.writerows(rows)
     print(json.dumps({k: [c["price"], c["score"], c["bias"], c["coverage"]] for k, c in coins.items()}), "gagal:", failed)
 
-    # Emas sudah kirim 3x sehari. Crypto: sekali sehari (sesi Asia) + setiap kali bias berubah.
-    flipped = any(prev.get(k) and prev[k] != c["bias"] for k, c in coins.items())
+    # Telegram: tiap sesi (3x sehari, 7 hari). Kalau bias berubah, pesan diawali BIAS BERUBAH.
     text = telegram_text(out, prev)
     if MANUAL:
         print("Run uji, Telegram tidak dikirim. Isi pesan:\n" + text, file=sys.stderr)
-    elif session == "Asia" or flipped:
+    else:
         xau.send_telegram(text)
 
 

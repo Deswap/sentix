@@ -46,4 +46,4 @@ Uji historis 2022-2026: teknikal + funding menebak arah setara lempar koin; kisa
 Potensi gerak 24 jam (Tenang/Normal/Ramai) dan kisaran memakai volatilitas 1, 7, 30 hari + efek akhir pekan (`expected_move`). Hanya besar gerak, bukan arah.
 Indikator Quentrade (65 indikator + 5 strategi, 3 timeframe) sudah diuji Desember 2026: tidak ada yang mengalahkan kebetulan di data 2025-2026, jadi tidak masuk skor.
 
-Jadwal: setelah workflow emas selesai, plus cron akhir pekan. Telegram: tiap sesi Asia dan saat bias berubah.
+Jadwal: setelah workflow emas selesai, plus cron akhir pekan. Telegram: tiap sesi (3x sehari, termasuk akhir pekan).
