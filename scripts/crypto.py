@@ -365,6 +365,25 @@ def build_coin(coin: str, shared: dict, now: datetime, weights: dict) -> tuple[d
 
 
 # ---------------------------------------------------------------- Telegram
+def sector_lines(sectors: list[dict]) -> list[str]:
+    """Sektor yang volumenya di atas biasanya (relatif ke pasar) dan yang berpeluang tetap ramai besok.
+
+    Uji 2025-2026: sektor >= 1,5x masih ramai besok di ~8 dari 10 kasus (biasanya 3 dari 10). Sektor sepi yang
+    akan mendadak ramai tidak bisa ditebak, dan ramai tidak berarti harganya naik, jadi keduanya tidak diklaim.
+    """
+    word = {"masuk": "uang masuk", "tinggal": "naik tapi tertinggal", "jual": "tekanan jual", "tahan": "turun tapi lebih tahan"}
+    busy = sorted((s for s in sectors if s.get("state") in word and (s.get("rel_ratio") or 0) >= 1.1), key=lambda s: -s["rel_ratio"])
+    if not busy:
+        return ["", "📦 Belum ada sektor yang lebih ramai dari biasanya."]
+    L = ["", "📦 <b>Sektor yang sedang ramai</b>"]
+    L += [f"{_h(s['name'])}: volume {_id(s['rel_ratio'], 1)}x, {word[s['state']]} ({s['vs_btc']:+.1f}% vs BTC)"
+          + (f", karena {_h(s['driver'])} saja" if s.get("driver") else "") for s in busy[:5]]
+    stay = [_h(s["name"]) for s in busy if s["rel_ratio"] >= 1.5]
+    if stay:
+        L += [f"🔥 <b>Berpeluang tetap ramai besok:</b> {', '.join(stay)}"]
+    return L + ["<i>Volume dibanding kebiasaannya dan kondisi pasar. Ramai belum tentu naik.</i>"]
+
+
 def telegram_text(out: dict, prev: dict) -> str:
     """Urutannya sama dengan halaman web: potensi gerak, kisaran, lalu arah sebagai konteks."""
     head = {"Tenang": "cenderung tenang", "Normal": "bergerak normal", "Ramai": "berpotensi ramai"}
@@ -377,10 +396,7 @@ def telegram_text(out: dict, prev: dict) -> str:
               f"<b>{head[v['label']].capitalize()}</b> 24 jam ke depan, high-low sekitar {_id(v['pct'], 1)}%",
               f"<code>Kisaran wajar 24 jam lagi: {_id(r['low'], 0)} – {_id(r['high'], 0)}</code>",
               f"Konteks arah: {word[c['bias']]}, skor {c['score']:+.0f}.{flip}"]
-    hot = sorted((s for s in (out.get("sectors") or {}).get("list", []) if s.get("state") == "masuk"), key=lambda s: -s["vs_btc"])[:3]
-    if hot:
-        L += ["", "📦 <b>Sektor dengan uang masuk</b>"]
-        L += [f"{_h(s['name'])}: {s['vs_btc']:+.1f}% vs BTC, volume {_id(s['ratio'], 1)}x biasanya" + (f" (karena {_h(s['driver'])} saja)" if s.get("driver") else "") for s in hot]
+    L += sector_lines((out.get("sectors") or {}).get("list", []))
     url = os.environ.get("SITE_URL")
     return "\n".join(L + [""] + ([f"🔗 <a href=\"{_h(url)}\">Lihat detail</a>"] if url else []) + ["<i>Skor arah belum terbukti akurat. Bukan saran keuangan.</i>"])
 

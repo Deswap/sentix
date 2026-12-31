@@ -65,6 +65,15 @@ def test_telegram_order():
     assert "tadinya" not in c.telegram_text({"session": "Asia", "coins": {"BTC": coin}}, {"BTC": "BEARISH"})
 
 
+def test_sector_lines():
+    mk = lambda name, state, rel, driver=None: {"name": name, "state": state, "rel_ratio": rel, "vs_btc": 1.0, "driver": driver}
+    t = "\n".join(c.sector_lines([mk("A", "jual", 1.2), mk("B", "masuk", 1.6, "XYZ"), mk("C", "sepi", 0.9), mk("D", None, None)]))
+    assert t.index("B: volume") < t.index("A: volume") and "karena XYZ saja" in t and "C: volume" not in t
+    assert "besok:</b> B\n" in t + "\n"
+    assert "Belum ada sektor" in "\n".join(c.sector_lines([mk("C", "sepi", 0.9)]))
+    assert "Belum ada sektor" in "\n".join(c.sector_lines([]))
+
+
 def test_sectors():
     where = s.assign({"Meme": ["doge"], "AI": ["near", "tao"], "Layer 1 (altcoin)": ["near", "doge"]})
     assert where["doge"] == "Meme" and where["near"] == "Layer 1 (altcoin)" and where["tao"] == "AI"
