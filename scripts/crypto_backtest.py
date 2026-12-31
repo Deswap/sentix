@@ -77,6 +77,7 @@ if __name__ == "__main__":
     path = os.path.join(crypto.DATA, "backtest.json")
     if os.path.exists(path):
         with open(path) as f:
-            out["indicators"] = json.load(f).get("indicators")  # hasil uji indikator luar, diisi terpisah
+            old = json.load(f)
+        out.update({k: old[k] for k in ("indicators", "etf") if k in old})  # hasil uji lain, diisi terpisah
     with open(path, "w") as f:
         json.dump(out, f, indent=1)

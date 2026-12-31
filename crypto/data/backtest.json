@@ -66,5 +66,23 @@
   "best_train": 58.0,
   "best_train_in_test": 51.2,
   "passed": 0
+ },
+ "etf": {
+  "from": "2024-01-18",
+  "to": "2026-12-30",
+  "source": "Farside Investors",
+  "rule": "arus hari D baru dipakai D+1 07:00 UTC",
+  "coins": {
+   "BTC": {
+    "alone": 51.4,
+    "combined": 51.5,
+    "always_up": 51.9
+   },
+   "ETH": {
+    "alone": 51.6,
+    "combined": 50.1,
+    "always_up": 50.6
+   }
+  }
  }
 }

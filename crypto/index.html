@@ -23,7 +23,7 @@ h2{font-size:24px;margin:0 0 14px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .tag{display:inline-block;padding:2px 12px;border-radius:999px;font-weight:700;color:#fff;font-family:Archivo,sans-serif}
 .score{font-size:clamp(56px,9vw,96px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.gauge{position:relative;height:64px;border-radius:12px;overflow:hidden;display:flex;border:2px solid var(--goldink)}
+.gauge{position:relative;height:44px;display:flex}.gauge div:first-child{border-radius:11px 0 0 11px}.gauge .gz3{border-radius:0 11px 11px 0}
 .gauge div{display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
 .gz1{background:#b3261e;color:#fff}.gz1b{background:#d9776f;color:#fff}.gz2{background:#eaf0fb;color:#0e1524}.gz3b{background:#5aa886;color:#fff}.gz3{background:#0d7a52;color:#fff}
 .sum{font-size:18px;font-weight:500;max-width:36ch;margin:6px 0 14px}.chg{font-weight:700}
@@ -31,7 +31,7 @@ h2{font-size:24px;margin:0 0 14px}
 .zone .zt{font-family:Archivo,sans-serif;font-weight:800;font-size:22px}.zone .zr{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin:6px 0}
 @media(max-width:600px){.gauge div{font-size:11px}}
-.needle{position:absolute;top:-6px;bottom:-6px;width:6px;background:var(--goldink);border-radius:3px;transform:translateX(-50%);transition:left .8s}
+.needle{position:absolute;top:-6px;bottom:-6px;width:6px;background:var(--ink);border-radius:3px;transform:translateX(-50%);transition:left .8s}
 .needle::after{content:attr(data-v);position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-weight:700;font-size:14px;white-space:nowrap}
 .ticks{display:flex;justify-content:space-between;font-size:13px;margin-top:6px}
 .gwrap{padding-top:30px}
@@ -83,7 +83,14 @@ footer{border-top:1px solid var(--line)}
 .seg{display:inline-flex;border:2px solid var(--goldink);border-radius:999px;overflow:hidden}
 .seg button{font:inherit;font-weight:700;min-height:44px;padding:0 20px;border:0;background:transparent;color:inherit;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--goldink);color:var(--gold)}.seg button:focus-visible{outline:3px solid var(--goldink);outline-offset:-5px}
-.hero a{color:inherit}.rng{border-top:2px solid var(--goldink);margin-top:18px;padding-top:12px}.rng b{font-size:20px;font-variant-numeric:tabular-nums}
+.hero a{color:inherit}.rl{font-weight:600}.rv{font-size:clamp(26px,3.6vw,42px);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}.rv span{white-space:nowrap}
+.rbar{position:relative;height:40px;margin:34px 0 8px;border-radius:8px;background:rgba(14,21,36,.12)}.rbar i{position:absolute;top:0;bottom:0}
+.rbar .in{background:rgba(14,21,36,.28)}.rbar .su,.rbar .re{top:auto;height:10px;min-width:4px;border-radius:2px}.rbar .su,.rk .su{background:#0d7a52}.rbar .re,.rk .re{background:#b3261e}.rbar .re{top:0;bottom:auto}
+.rbar .now{top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:var(--goldink);border-radius:2px}.rbar .now::after{content:attr(data-v);position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-style:normal;font-weight:700;font-size:14px;white-space:nowrap}
+.rk{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}.rk[hidden]{display:none}.rk i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}.rk .in{background:rgba(14,21,36,.4)}
+.dir{border-top:2px solid var(--goldink);margin-top:18px;padding-top:12px;font-size:15px}
+#arah{scroll-margin-top:12px}.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px clamp(24px,4vw,56px);align-items:center;margin-bottom:22px}
+.dgrid .score{font-size:40px}.dgrid .sum{margin:4px 0 8px}@media(max-width:760px){.dgrid{grid-template-columns:minmax(0,1fr)}}
 .sec{border-bottom:1px solid var(--line)}.sec summary,.sh{display:grid;grid-template-columns:minmax(0,1.5fr) 11.5em 6em 6em 8em 1.2em;gap:12px;align-items:center;padding:12px 4px}
 .sec summary{cursor:pointer;list-style:none;min-height:44px}.sec summary::-webkit-details-marker{display:none}.sec summary:hover{background:var(--card)}
 .sec summary:focus-visible{outline:3px solid var(--gold)}.sec summary::after{content:"+";font-weight:700;text-align:right;color:var(--mut)}.sec[open] summary::after{content:"−"}
@@ -103,19 +110,20 @@ footer{border-top:1px solid var(--line)}
   <div class="grid">
     <div>
       <div class="meta"><span id="sessName">Memuat…</span><span id="upd"></span></div>
-      <h1 id="verdict">Memuat bias…</h1>
-      <p class="sum" id="sum"></p>
-      <div class="meta"><span>Harga <b id="price">–</b> <span class="chg" id="chg"></span></span><span id="since"></span><span>Faktor <b id="agree">–</b></span><span>Cakupan <b id="cov">–</b></span><span id="fng"></span></div>
-      <div class="rng">Kisaran wajar 24 jam ke depan<br><b id="rng">–</b><br><small id="rngn"></small><div id="act" style="margin-top:10px" hidden></div></div>
+      <h1 id="verdict">Memuat data…</h1>
+      <p class="sum" id="move"></p>
+      <div class="meta"><span>Harga <b id="price">–</b> <span class="chg" id="chg"></span></span><span id="fng"></span></div>
     </div>
-    <div class="gwrap">
-      <div class="score" id="score">–</div>
-      <div style="opacity:.8;margin-bottom:34px">skor gabungan, −100 s/d +100</div>
-      <div class="gauge"><div class="gz1" style="width:25%">Bearish kuat</div><div class="gz1b" style="width:17.5%">lemah</div><div class="gz2" style="width:15%">Netral</div><div class="gz3b" style="width:17.5%">lemah</div><div class="gz3" style="width:25%">Bullish kuat</div><span class="needle" id="needle" style="left:50%"></span></div>
-      <div class="ticks"><span>−100</span><span>−50</span><span>−15</span><span>+15</span><span>+50</span><span>+100</span></div>
+    <div>
+      <div class="rl">Kisaran wajar harga 24 jam lagi</div>
+      <div class="rv big" id="rng">–</div>
+      <div class="rbar" id="rbar" hidden></div>
+      <div class="rk" id="rk" hidden><span><i class="in"></i>kisaran wajar</span><span id="ksu"><i class="su"></i>support</span><span id="kre"><i class="re"></i>resistance</span></div>
+      <p style="font-size:14px;margin:10px 0 0" id="rngn"></p>
       <div class="sess" id="sess"></div>
     </div>
   </div>
+  <div class="dir" id="dir" hidden></div>
 </div></header>
 
 <main>
@@ -135,7 +143,13 @@ footer{border-top:1px solid var(--line)}
 </div></section>
 
 <section class="band" style="background:var(--card)"><div class="wrap">
-  <h2>Apa yang mendorong skor <span class="cn"></span></h2>
+  <h2 id="arah">Konteks arah <span class="cn"></span></h2>
+  <div class="dgrid">
+    <div><div class="score" id="score">–</div><p class="sum" id="sum"></p>
+      <div class="meta"><span id="since"></span><span>Faktor <b id="agree">–</b></span><span>Cakupan <b id="cov">–</b></span></div></div>
+    <div class="gwrap"><div class="gauge"><div class="gz1" style="width:25%">Bearish kuat</div><div class="gz1b" style="width:17.5%">lemah</div><div class="gz2" style="width:15%">Netral</div><div class="gz3b" style="width:17.5%">lemah</div><div class="gz3" style="width:25%">Bullish kuat</div><span class="needle" id="needle" style="left:50%"></span></div>
+      <p class="note" id="dirnote"></p></div>
+  </div>
   <p class="note">Tiap faktor dinilai −1 (bearish) sampai +1 (bullish), dikali bobotnya. Batang ke kanan menambah bullish, ke kiri menambah bearish. <span id="wk"></span></p>
   <div id="factors"></div>
 </div></section>
@@ -163,7 +177,10 @@ footer{border-top:1px solid var(--line)}
 
 <section class="band"><div class="wrap cols">
   <div>
-    <h2>Seberapa sering arahnya benar?</h2>
+    <h2>Seberapa sering kisarannya benar?</h2>
+    <div class="stat" id="rhit">–</div>
+    <p class="note" id="rhitnote"></p>
+    <h2 style="margin-top:28px">Seberapa sering arahnya benar?</h2>
     <div class="stat" id="hit">–</div>
     <p class="note" id="hitnote"></p>
     <p class="note" id="btnote"></p>
@@ -230,15 +247,21 @@ function render(){
   document.querySelectorAll('.cn').forEach(e=>e.textContent=coin);
   $('coins').innerHTML=Object.keys(D.coins).map(k=>`<button data-k="${esc(k)}" aria-pressed="${k===coin}">${esc(k)}</button>`).join('');
   $('sessName').textContent='Sesi '+D.session;$('upd').textContent='Update '+wib(D.generated_at);
-  $('verdict').textContent=d.bias==='SIDEWAYS'?`${d.name} belum punya arah`:`${d.name} condong ${ID[d.bias]}`;
   $('sum').textContent=d.summary;$('price').textContent='$'+px(p);$('chg').textContent=pct(d.change_24h)+' dalam 24 jam';
   $('since').textContent='Bias ini sejak '+wib(d.bias_since);$('agree').textContent=d.agreement;$('cov').textContent=d.coverage;
   $('fng').textContent=D.fear_greed?`Fear & Greed ${D.fear_greed.value} (minggu lalu ${D.fear_greed.week_ago})`:'';
-  const B=D.backtest?.coins?.[coin],R=d.range_24h;
-  $('rng').textContent=`$${px(R.low)} – $${px(R.high)} (±${n(R.pct,1)}%)`;
-  $('rngn').textContent=B?`Di data 2025–2026, harga berakhir di dalam kisaran seperti ini ${n(B.range_rate,0)}% dari waktu.`:'';
-  const V=d.activity,H=B?.activity;$('act').hidden=!V;
-  if(V)$('act').innerHTML=`Potensi gerak 24 jam: <b>${esc(V.label)}</b><br><small>Jarak high-low sekitar ${n(V.pct,1)}% (${px(p*V.pct/100)} dolar), lebih besar dari ${n(V.percentile,0)}% hari dalam 90 hari terakhir. Ini besar gerak, bukan arah.${H?.Tenang&&H?.Ramai?` Di data 2025–2026, label Tenang biasanya bergerak ${n(H.Tenang.hl,1)}% dan Ramai ${n(H.Ramai.hl,1)}%.`:''}</small>`;
+  const B=D.backtest?.coins?.[coin],E=D.backtest?.etf?.coins?.[coin],R=d.range_24h,V=d.activity;
+  $('verdict').textContent=d.name+({Tenang:' cenderung tenang',Normal:' bergerak normal',Ramai:' berpotensi ramai'}[V?.label]||'')+' 24 jam ke depan';
+  $('move').textContent=V?`Jarak high-low sekitar ${n(V.pct,1)}% ($${px(p*V.pct/100)}), lebih besar dari ${n(V.percentile,0)}% hari dalam 90 hari terakhir.`:'';
+  $('rng').innerHTML=`<span>$${px(R.low)}</span> – <span>$${px(R.high)}</span>`;
+  const pad=(R.high-R.low)*.15,lo=R.low-pad,X=v=>Math.max(0,Math.min(100,(v-lo)/(R.high-R.low+2*pad)*100));
+  const seg=(c,a,b)=>X(b)<=0||X(a)>=100?'':`<i class="${c}" style="left:${X(a)}%;width:${X(b)-X(a)}%"></i>`;
+  $('rbar').innerHTML=seg('in',R.low,R.high)+['support','resistance'].map(k=>d.zones[k]?seg(k.slice(0,2),d.zones[k].low,d.zones[k].high):'').join('')+`<i class="now" data-v="$${px(p)}" style="left:${X(p)}%"></i>`;
+  $('rbar').hidden=$('rk').hidden=false;['su','re'].forEach(k=>$('k'+k).hidden=!$('rbar').querySelector('.'+k));
+  $('rngn').textContent=`±${n(R.pct,1)}% dari harga saat update.${B?` Di data 2025–2026, ${n(B.range_rate,0)}% harga berakhir di dalam kisaran seperti ini. Di tengah jalan harga bisa keluar dulu.`:''}`;
+  const dirTxt=d.bias==='SIDEWAYS'?'belum ada arah':'condong '+ID[d.bias].toLowerCase();
+  $('dir').hidden=false;$('dir').innerHTML=`Konteks arah: <b>${dirTxt}</b> (skor ${pct(d.score).replace('%','')}). Belum terbukti bisa menebak arah. <a href="#arah">Lihat rinciannya</a>`;
+  $('dirnote').textContent='Skor −100 sampai +100 merangkum kondisi sekarang, bukan ramalan.'+(E?` Di uji ${D.backtest.etf.from.slice(0,4)}–${D.backtest.etf.to.slice(0,4)}, teknikal + funding + arus ETF benar ${n(E.combined,1)}% per sesi. Selalu menebak naik: ${n(E.always_up,1)}%.`:'');
   $('score').textContent=pct(d.score).replace('%','');
   const nd=$('needle');nd.dataset.v=ID[d.bias];requestAnimationFrame(()=>nd.style.left=(d.score+100)/2+'%');
   $('sess').innerHTML=[['Asia','07:10'],['London','14:10'],['New York','20:10']].map(([s,t])=>`<div class="${s===D.session?'on':''}"><b>${s}</b>± ${t} WIB</div>`).join('');
@@ -256,8 +279,11 @@ function render(){
   news(d.headlines);
   const A=d.accuracy;
   $('hit').textContent=A.n>=20?n(A.hit_rate,0)+'%':'Belum cukup data';
-  $('hitnote').textContent=`${A.n} sinyal berarah sudah selesai di versi live${A.n&&A.n<20?` (${n(A.hit_rate,0)}% benar, terlalu sedikit untuk disimpulkan)`:''}. Pembandingnya lempar koin: 50%.${A.range_n?` Kisaran 24 jam benar ${n(A.range_rate,0)}% dari ${A.range_n}.`:''}`;
-  $('btnote').innerHTML=B?`<b>Uji historis ${esc(D.backtest.from.slice(0,4))}–${esc(D.backtest.to.slice(0,4))}:</b> teknikal + funding saja menebak arah dengan benar ${n(B.hit_rate,1)}% dari ${n(B.n,0)} sinyal, setara lempar koin. Arus ETF, berita, Nasdaq dan dolar belum diuji. Pakai skor ini untuk membaca konteks, jangan untuk entry.`:'';
+  $('hitnote').textContent=`${A.n} sinyal berarah sudah selesai di versi live${A.n&&A.n<20?` (${n(A.hit_rate,0)}% benar, terlalu sedikit untuk disimpulkan)`:''}. Pembandingnya lempar koin: 50%.`;
+  const live=A.range_n>=20,rr=live?A.range_rate:B?.range_rate;
+  $('rhit').textContent=rr==null?'Belum cukup data':n(rr,0)+'%';
+  $('rhitnote').textContent=(live?`Dari ${A.range_n} kisaran live terakhir.`:`${B?`Dari uji historis 2025–2026 (${n(B.range_n,0)} kisaran). `:''}Versi live baru ${A.range_n} kisaran selesai, terlalu sedikit untuk dinilai.`)+' Targetnya sekitar 80%.';
+  $('btnote').innerHTML=B?`<b>Uji historis ${esc(D.backtest.from.slice(0,4))}–${esc(D.backtest.to.slice(0,4))}:</b> teknikal + funding saja menebak arah dengan benar ${n(B.hit_rate,1)}% dari ${n(B.n,0)} sinyal, setara lempar koin.${E?` Arus ETF saja ${n(E.alone,1)}%.`:''} ${E?'Berita':'Arus ETF, berita'}, Nasdaq dan dolar belum diuji. Pakai skor ini untuk membaca konteks, jangan untuk entry.`:'';
   const I=D.backtest?.indicators;
   $('indnote').innerHTML=I?`<b>Indikator tambahan yang sudah diuji:</b> ${n(I.n,0)} indikator dan strategi dari ${esc(I.source)}, masing-masing di ${n(I.timeframes.length,0)} timeframe. Nilai tengahnya: arah benar ${n(I.median_test,0)}% di data 2025–2026. Yang terbaik di 2020–2024 (${n(I.best_train,0)}%) turun jadi ${n(I.best_train_in_test,0)}%. Tidak ada yang lolos, jadi tidak ada yang masuk skor.`:'';
   $('hist').innerHTML=A.recent.length?'<thead><tr><th>Waktu</th><th>Bias</th><th class="n">Skor</th><th class="n">Setelahnya</th></tr></thead><tbody>'+[...A.recent].reverse().map(r=>`<tr><td>${esc(wib(r.ts))}</td><td style="color:${COL[r.bias]}">${esc(ID[r.bias])}</td><td class="n">${n(r.score,0)}</td><td class="n">${r.next_price?pct((r.next_price/r.price-1)*100,2):'menunggu…'}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="muted">Jurnal terisi mulai sesi berikutnya.</td></tr></tbody>';
