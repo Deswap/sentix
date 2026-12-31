@@ -1,0 +1,13 @@
+name: Probe sumber crypto (sementara)
+on:
+  push:
+    branches: [claude/project-thread-x83npd]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python scripts/_probe.py
