@@ -4,13 +4,7 @@ permissions: { contents: read }
 jobs:
   uji:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12", cache: pip }
       - run: |
-          pip install -q pandas requests lxml
-          for u in https://www.sec.gov/news/pressreleases.rss https://www.sec.gov/rss/news/press.xml https://www.federalreserve.gov/feeds/press_monetary.xml; do echo "$u $(curl -s -A 'SentiX/1.0 (RSS reader)' -m 20 -o /tmp/x -w '%{http_code} %{size_download}' $u)"; grep -oi '<pubDate>[^<]*' /tmp/x | head -2; done
-          GITHUB_EVENT_NAME=workflow_dispatch python scripts/crypto.py
-          echo "DATA:$(gzip -c crypto/data/latest.json | base64 -w0)"
+          curl -s -m 20 https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm | sed 's/<[^>]*>/ /g' | tr -s ' \r\n' ' ' | grep -o '2027 FOMC Meetings.\{0,900\}' | sed 's/^/FED:/'
