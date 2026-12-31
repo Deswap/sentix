@@ -80,10 +80,10 @@ footer{border-top:1px solid var(--line)}
 .seg button{font:inherit;font-weight:700;min-height:44px;padding:0 20px;border:0;background:transparent;color:inherit;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--goldink);color:var(--gold)}.seg button:focus-visible{outline:3px solid var(--goldink);outline-offset:-5px}
 .hero a{color:inherit}.rng{border-top:2px solid var(--goldink);margin-top:18px;padding-top:12px}.rng b{font-size:20px;font-variant-numeric:tabular-nums}
-.sec{border-bottom:1px solid var(--line)}.sec summary,.sh{display:grid;grid-template-columns:minmax(0,1.5fr) 10.5em 6em 6em 8em 1.2em;gap:12px;align-items:center;padding:12px 4px}
+.sec{border-bottom:1px solid var(--line)}.sec summary,.sh{display:grid;grid-template-columns:minmax(0,1.5fr) 11.5em 6em 6em 8em 1.2em;gap:12px;align-items:center;padding:12px 4px}
 .sec summary{cursor:pointer;list-style:none;min-height:44px}.sec summary::-webkit-details-marker{display:none}.sec summary:hover{background:var(--card)}
 .sec summary:focus-visible{outline:3px solid var(--gold)}.sec summary::after{content:"+";font-weight:700;text-align:right;color:var(--mut)}.sec[open] summary::after{content:"−"}
-.sh{font-size:13px;color:var(--mut);border-bottom:1px solid var(--line)}
+.sh span{font-size:13px}.sh{color:var(--mut);border-bottom:1px solid var(--line)}
 .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.sn b{font-size:17px}.sn small{display:block;color:var(--mut)}
 .st{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
 .coins{padding:0 4px 16px;overflow-x:auto}.coins th.r,.coins td.r{text-align:right}.coins td{white-space:nowrap}
@@ -181,7 +181,7 @@ const pct=(v,d=1)=>v==null?'–':(v>0?'+':v<0?'−':'')+n(Math.abs(v),d)+'%';
 const usd=v=>v>=1e9?'$'+n(v/1e9,1)+' M':'$'+n(v/1e6,v<1e7?1:0)+' jt';
 const cc=v=>v>0?'var(--bull)':v<0?'var(--bear)':'var(--side)';
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const ST={masuk:['Uang masuk','var(--bull)'],rapuh:['Naik tanpa tenaga','light-dark(#8a6100,#e0b04a)'],jual:['Tekanan jual','var(--bear)'],sepi:['Sepi','var(--side)']};
+const ST={masuk:['Uang masuk','var(--bull)'],rapuh:['Naik tanpa tenaga','light-dark(#8a6100,#e0b04a)'],tahan:['Lebih tahan dari BTC','light-dark(#8a6100,#e0b04a)'],tinggal:['Ramai, tertinggal','light-dark(#8a6100,#e0b04a)'],jual:['Tekanan jual','var(--bear)'],sepi:['Sepi','var(--side)']};
 const ORD=Object.keys(ST);
 let D,coin,sort=get('sxc_sort')||'rotasi',tab=get('sxc_tab');
 
@@ -201,7 +201,7 @@ function sectors(){
 <span class="r" style="color:${cc(s.change_24h)}"><span class="k">Harga 24 jam</span>${pct(s.change_24h)}</span><span class="r" style="color:${cc(s.vs_btc)}"><span class="k">vs BTC</span>${pct(s.vs_btc)}</span>
 <span class="r"><span class="k">Volume</span>${usd(s.volume)}<br><small class="muted">${s.ratio==null?'–':n(s.ratio,1)+'x biasanya'}</small></span></summary>
 <div class="coins"><table><thead><tr><th>Koin</th><th class="r">Harga</th><th class="r">24 jam</th><th class="r">7 hari</th><th class="r">Volume</th><th class="r">vs biasanya</th></tr></thead><tbody>${s.coins.map(c=>`<tr><td><a style="color:inherit" href="https://www.coingecko.com/en/coins/${encodeURIComponent(c.id)}" target="_blank" rel="noopener"><b>${esc(c.symbol)}</b></a>${c.odd?' <small class="muted">volume tak wajar, tidak dihitung</small>':''}</td><td class="r">$${px(c.price)}</td><td class="r" style="color:${cc(c.change_24h)}">${pct(c.change_24h)}</td><td class="r" style="color:${cc(c.change_7d)}">${pct(c.change_7d)}</td><td class="r">${usd(c.volume)}</td><td class="r">${c.ratio==null?'–':n(c.ratio,1)+'x'}</td></tr>`).join('')}</tbody></table></div></details>`}).join('');
-  $('secnote').textContent=`Data sektor ${wib(S.updated)}. M = miliar, jt = juta dolar. Satu koin hanya masuk satu sektor. "Biasanya" = rata-rata 30 hari di Binance; status memakai volume sektor dibanding kondisi seluruh pasar. Stablecoin dan token bungkusan tidak dihitung. Status menjelaskan yang sedang terjadi, bukan ramalan.`;
+  $('secnote').textContent=`Data sektor ${wib(S.updated)}. M = miliar, jt = juta dolar. Satu koin hanya masuk satu sektor. "Biasanya" = rata-rata 30 hari di Binance; status memakai volume sektor dibanding kondisi seluruh pasar. Stablecoin dan token bungkusan tidak dihitung. Uang masuk = naik, lebih kuat dari BTC, volume di atas biasanya. Naik tanpa tenaga = sama, tapi volumenya biasa. Status menjelaskan yang sedang terjadi, bukan ramalan.`;
 }
 
 function news(H){
@@ -216,7 +216,7 @@ function render(){
   document.querySelectorAll('.cn').forEach(e=>e.textContent=coin);
   $('coins').innerHTML=Object.keys(D.coins).map(k=>`<button data-k="${esc(k)}" aria-pressed="${k===coin}">${esc(k)}</button>`).join('');
   $('sessName').textContent='Sesi '+D.session;$('upd').textContent='Update '+wib(D.generated_at);
-  $('verdict').textContent=`${d.name} condong ${ID[d.bias]}`;
+  $('verdict').textContent=d.bias==='SIDEWAYS'?`${d.name} belum punya arah`:`${d.name} condong ${ID[d.bias]}`;
   $('sum').textContent=d.summary;$('price').textContent='$'+px(p);$('chg').textContent=pct(d.change_24h)+' dalam 24 jam';
   $('since').textContent='Bias ini sejak '+wib(d.bias_since);$('agree').textContent=d.agreement;$('cov').textContent=d.coverage;
   $('fng').textContent=D.fear_greed?`Fear & Greed ${D.fear_greed.value} (minggu lalu ${D.fear_greed.week_ago})`:'';

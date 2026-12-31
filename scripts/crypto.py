@@ -196,11 +196,15 @@ def f_news(items: list[dict], coin: str, now: datetime) -> dict:
 
 
 # ---------------------------------------------------------------- faktor
+def usd(v: float) -> str:
+    return f"{'-' if v < 0 else '+'}${abs(v):,.0f} juta"
+
+
 def f_etf(flows: list[tuple[str, float]], full: float) -> dict:
     last5 = flows[-5:]
     s = sum(v for _, v in last5)
     return {"score": clip(s / full), "value": round(s, 1), "flows": flows[-10:],
-            "reason": f"Arus bersih 5 hari bursa ${s:+,.0f} juta, terakhir {last5[-1][0]}: ${last5[-1][1]:+,.0f} juta"}
+            "reason": f"Arus bersih 5 hari bursa {usd(s)}, terakhir ({last5[-1][0]}) {usd(last5[-1][1])}"}
 
 
 def f_funding(rates: list[float]) -> dict:

@@ -122,9 +122,6 @@ def binance_volumes(coins: list[dict]) -> dict[str, tuple[float, float]]:
         return dict(x for x in ex.map(one, coins) if x)
 
 
-STATES = ["masuk", "rapuh", "jual", "sepi"]  # urutan tampil
-
-
 def weighted(cs: list[dict], key: str) -> float | None:
     """Rata-rata perubahan harga, dibobot kapitalisasi."""
     cap = sum(c["mcap"] for c in cs)
@@ -144,7 +141,11 @@ def label(sectors: list[dict], btc_24h: float, market_ratio: float | None) -> li
             # kalau tanpa satu koin sektor ini tidak ramai lagi, sebut koinnya: itu bukan rotasi sektor
             ex = s["ratio_ex"]
             s["driver"] = s["spike"] if busy and (ex is None or ex / market_ratio < 1.1) else None
-            s["state"] = ("masuk" if busy else "rapuh") if s["vs_btc"] > 0 else ("jual" if busy else "sepi")
+            up = s["change_24h"] > 0
+            if s["vs_btc"] > 0:
+                s["state"] = "tahan" if not up else "masuk" if busy else "rapuh"
+            else:
+                s["state"] = "sepi" if not busy else "tinggal" if up else "jual"
     return sectors
 
 

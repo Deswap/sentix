@@ -51,6 +51,9 @@ def test_sectors():
     out = {x["name"]: x for x in s.label(s.aggregate(coins, where, {"doge": (3e8, 1e8), "tao": (3e8, 1e8), "near": (1e8, 1e8)}), 2.0, 1.5)}
     assert out["Meme"]["state"] == "masuk" and out["AI"]["state"] == "jual" and out["Layer 1 (altcoin)"]["state"] == "sepi"
     assert out["AI"]["volume"] == 2e8  # volume tak wajar tidak dihitung
+    rows = [{"name": "x", "change_24h": c, "ratio": r, "ratio_ex": r, "spike": "X"} for c, r in ((-1, 2), (1, 2), (5, 1))]
+    assert [x["state"] for x in s.label(rows[:1], -3, 1)] == ["tahan"]  # turun, tapi tidak sedalam BTC
+    assert [x["state"] for x in s.label(rows[1:], 3, 1)] == ["tinggal", "rapuh"]
     assert out["Meme"]["driver"] == "DOGE"  # hanya satu koin yang ramai
     assert out[s.MAJORS]["state"] is None
     assert not s.is_real(coin("x", "wsteth", 1e8, 1e9, 1, "Wrapped stETH"))
