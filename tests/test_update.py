@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+import econ_calendar as cal  # noqa: E402
 import update as u  # noqa: E402
 
 
@@ -69,6 +70,14 @@ def test_range():
     gap = [mk(i, 3500 + i) for i in (0, 1, 3, 4)]  # sesi New York bolong
     u.settle_ranges(gap)
     assert "price_24h" not in gap[0]
+
+
+def test_calendar():
+    ev = cal.upcoming(datetime(2026, 12, 31, tzinfo=timezone.utc))
+    assert [e["name"] for e in ev[:3]] == ["NFP", "CPI", "FOMC"]
+    assert ev[0]["ts"] == "2027-01-08T13:30+00:00"  # 08.30 New York, musim dingin
+    assert cal.upcoming(datetime(2027, 7, 10, tzinfo=timezone.utc))[0]["ts"] == "2027-07-14T12:30+00:00"  # musim panas
+    assert cal.upcoming(datetime(2028, 1, 1, tzinfo=timezone.utc)) == []
 
 
 if __name__ == "__main__":

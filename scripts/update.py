@@ -23,6 +23,8 @@ from xml.etree import ElementTree as ET
 import pandas as pd
 import requests
 
+import econ_calendar
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 UA = {"User-Agent": "Mozilla/5.0 (SentiX bias bot)"}
@@ -984,6 +986,9 @@ def main():
                              for k in FACTOR_KEYS},
                           "range_low": rng24["low"], "range_high": rng24["high"]})
 
+    events = econ_calendar.upcoming(now)
+    if len(events) < 3:
+        status["failed"].append("Kalender (isi jadwal tahun baru)")
     out = {
         "generated_at": now.isoformat(timespec="minutes"),
         "session": session,
@@ -1002,6 +1007,7 @@ def main():
         "zones": zones,
         "trends": trends,
         "status": status,
+        "events": events,
         "weights": WEIGHTS,
         "factors": {k: {kk: (round(vv, 2) if kk == "score" and vv is not None else vv) for kk, vv in v.items()
                         if kk not in ("headlines", "levels", "range_compressed")} for k, v in factors.items()},

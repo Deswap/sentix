@@ -27,6 +27,8 @@ Repo → Settings → Secrets and variables → Actions:
 
 Tiap sesi bot kirim ringkasan; kalau bias berubah arah, pesan diawali "BIAS BERUBAH".
 
+Jadwal CPI, NFP, FOMC di halaman emas ada di `scripts/econ_calendar.py`. **Isi ulang tiap Desember.**
+
 Bukan saran keuangan.
 
 # SentiX Crypto (`/crypto/`)
@@ -37,7 +39,6 @@ Bias BTC & ETH per sesi (7 hari seminggu) + peringkat sektor. Terpisah dari data
 |---|---|
 | `scripts/crypto.py` | Skor, kisaran 24 jam, Telegram. Koin di `COINS`, bobot di `WEIGHTS` |
 | `scripts/crypto_sectors.py` | Sektor: performa vs BTC x volume vs rata-rata 30 hari. Daftar di `SECTORS` |
-| `scripts/crypto_calendar.py` | Jadwal CPI, NFP, FOMC. **Isi ulang tiap Desember** |
 | `scripts/crypto_backtest.py` | Uji historis teknikal + funding + kisaran |
 | `tests/test_crypto.py` | `python tests/test_crypto.py` |
 
