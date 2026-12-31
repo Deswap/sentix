@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SentiX Crypto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#18181c);--ink:light-dark(#15130f,#f1ede4);--mut:light-dark(#5f5a50,#a9a397);
+--gold:light-dark(#a9c4f5,#8fb0ea);--goldink:#0e1524;--line:light-dark(#e6e1d6,#2d2c33);--card:light-dark(#faf8f3,#202026);
+--bull:light-dark(#0d7a52,#3fbf8a);--bear:light-dark(#b3261e,#f0675d);--side:light-dark(#6b6b6b,#9a9a9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Archivo,Inter,sans-serif;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:.2em 0 .25em;text-wrap:balance;font-weight:800}
+h2{font-size:24px;margin:0 0 14px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--gold);color:var(--goldink)}
+.demo{background:var(--ink);color:var(--bg);font-size:14px;padding:8px max(5vw,16px);text-align:center}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}.meta b{font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.tag{display:inline-block;padding:2px 12px;border-radius:999px;font-weight:700;color:#fff;font-family:Archivo,sans-serif}
+.score{font-size:clamp(56px,9vw,96px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.gauge{position:relative;height:64px;border-radius:12px;overflow:hidden;display:flex;border:2px solid var(--goldink)}
+.gauge div{display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.gz1{background:#b3261e;color:#fff}.gz1b{background:#d9776f;color:#fff}.gz2{background:#eaf0fb;color:#0e1524}.gz3b{background:#5aa886;color:#fff}.gz3{background:#0d7a52;color:#fff}
+.sum{font-size:18px;font-weight:500;max-width:36ch;margin:6px 0 14px}.chg{font-weight:700}
+.zones{display:grid;gap:12px;margin-bottom:22px}.zone{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.zone .zt{font-family:Archivo,sans-serif;font-weight:800;font-size:22px}.zone .zr{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin:6px 0}
+@media(max-width:600px){.gauge div{font-size:11px}}
+.needle{position:absolute;top:-6px;bottom:-6px;width:6px;background:var(--goldink);border-radius:3px;transform:translateX(-50%);transition:left .8s}
+.needle::after{content:attr(data-v);position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-weight:700;font-size:14px;white-space:nowrap}
+.ticks{display:flex;justify-content:space-between;font-size:13px;margin-top:6px}
+.gwrap{padding-top:30px}
+.row{display:grid;grid-template-columns:10em minmax(0,1fr) 4.5em;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .nm{font-weight:600}.row .nm small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.track{position:relative;height:22px;background:var(--card);border-radius:4px}
+.track::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--mut)}
+.bar{position:absolute;top:0;bottom:0;border-radius:3px}
+.why{grid-column:2/4;font-size:14px;color:var(--mut);margin-top:-6px}
+.pts{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.lv{display:grid;grid-template-columns:3.6em minmax(0,1fr) 6.5em;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.lv span:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.tf{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:4px;text-align:center;padding:1px 0;color:var(--mut)}.tf-Sesi{background:var(--gold);color:#15130f;border-color:transparent}.tf-D1{background:var(--ink);color:var(--bg);border-color:transparent}.lv.now{background:var(--card);font-weight:700;padding-inline:8px;border-radius:6px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+ul.news{list-style:none;padding:0;margin:0}ul.news li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.news a{color:var(--ink)}ul.news small{color:var(--mut)}
+.dot{font-weight:800;text-align:center}
+.muted{color:var(--mut)}.note{font-size:14px;color:var(--mut);max-width:70ch}
+.stat{font-size:40px;font-weight:800;font-family:Archivo,sans-serif;line-height:1.1}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.sess div{border:2px solid var(--goldink);border-radius:10px;padding:8px 12px;font-size:14px}.sess div.on{background:var(--goldink);color:var(--gold)}
+.sess b{display:block;font-size:16px}
+footer{border-top:1px solid var(--line)}
+.jbox{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:10px;overscroll-behavior:contain}
+.jbox table{margin:0}.jbox thead th{position:sticky;top:0;background:var(--card);z-index:1}
+.jbox td,.jbox th{white-space:nowrap}
+.stbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px max(5vw,16px);font-size:14px;background:var(--card);border-bottom:1px solid var(--line)}
+.sdot{width:10px;height:10px;border-radius:50%;background:var(--side);flex:none}.sdot.ok{background:var(--bull)}.sdot.warn{background:#d9a12f}.sdot.bad{background:var(--bear)}
+.stbar.bad{background:var(--bear);color:#fff}.stbar.bad .sdot{background:#fff}
+.tm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tc{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+.tc .tt{font-weight:700;color:var(--mut);font-size:14px}.tc .ta{font-family:Archivo,sans-serif;font-size:40px;font-weight:800;line-height:1.1}
+.tc .td{font-weight:700}.tc small{color:var(--mut);display:block}
+@media(max-width:600px){.tm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scroll{overflow-x:auto}
+@media(max-width:760px){.grid,.cols{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:7.5em minmax(0,1fr) 3.8em}}
+@media(prefers-reduced-motion:reduce){.needle{transition:none}}
+
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.seg{display:inline-flex;border:2px solid var(--goldink);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-weight:700;min-height:44px;padding:0 20px;border:0;background:transparent;color:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--goldink);color:var(--gold)}.seg button:focus-visible{outline:3px solid var(--goldink);outline-offset:-5px}
+.hero a{color:inherit}.rng{border-top:2px solid var(--goldink);margin-top:18px;padding-top:12px}.rng b{font-size:20px;font-variant-numeric:tabular-nums}
+.sec{border-bottom:1px solid var(--line)}.sec summary,.sh{display:grid;grid-template-columns:minmax(0,1.5fr) 11.5em 6em 6em 8em 1.2em;gap:12px;align-items:center;padding:12px 4px}
+.sec summary{cursor:pointer;list-style:none;min-height:44px}.sec summary::-webkit-details-marker{display:none}.sec summary:hover{background:var(--card)}
+.sec summary:focus-visible{outline:3px solid var(--gold)}.sec summary::after{content:"+";font-weight:700;text-align:right;color:var(--mut)}.sec[open] summary::after{content:"−"}
+.sh span{font-size:13px}.sh{color:var(--mut);border-bottom:1px solid var(--line)}
+.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.sn b{font-size:17px}.sn small{display:block;color:var(--mut)}
+.st{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.coins{padding:0 4px 16px;overflow-x:auto}.coins th.r,.coins td.r{text-align:right}.coins td{white-space:nowrap}
+.k{display:none}
+@media(max-width:760px){.sh{display:none}.sec summary{grid-template-columns:repeat(3,minmax(0,1fr)) 1.2em;gap:6px 10px}.sec .sn{grid-column:1/3}.sec .sb{grid-column:3/5;text-align:right}
+.sec summary::after{grid-column:4;grid-row:2}.sec .r{text-align:left}.k{display:block;font-size:12px;color:var(--mut)}.coins{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="stbar" id="stbar"><span class="sdot" id="sdot"></span><span id="stxt">Memuat status…</span></div>
+<header class="band hero"><div class="wrap">
+  <div class="top"><div class="seg" id="coins"></div><a href="../">Lihat versi emas (XAUUSD)</a></div>
+  <div class="grid">
+    <div>
+      <div class="meta"><span id="sessName">Memuat…</span><span id="upd"></span></div>
+      <h1 id="verdict">Memuat bias…</h1>
+      <p class="sum" id="sum"></p>
+      <div class="meta"><span>Harga <b id="price">–</b> <span class="chg" id="chg"></span></span><span id="since"></span><span>Faktor <b id="agree">–</b></span><span>Cakupan <b id="cov">–</b></span><span id="fng"></span></div>
+      <div class="rng">Kisaran wajar 24 jam ke depan<br><b id="rng">–</b><br><small id="rngn"></small></div>
+    </div>
+    <div class="gwrap">
+      <div class="score" id="score">–</div>
+      <div style="opacity:.8;margin-bottom:34px">skor gabungan, −100 s/d +100</div>
+      <div class="gauge"><div class="gz1" style="width:25%">Bearish kuat</div><div class="gz1b" style="width:17.5%">lemah</div><div class="gz2" style="width:15%">Netral</div><div class="gz3b" style="width:17.5%">lemah</div><div class="gz3" style="width:25%">Bullish kuat</div><span class="needle" id="needle" style="left:50%"></span></div>
+      <div class="ticks"><span>−100</span><span>−50</span><span>−15</span><span>+15</span><span>+50</span><span>+100</span></div>
+      <div class="sess" id="sess"></div>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+  <h2>Uang sedang bergerak ke sektor mana</h2>
+  <p class="note" id="secsum"></p>
+  <div class="tabs" id="stabs"></div>
+  <div class="sh"><span>Sektor</span><span>Status</span><span class="r">Harga 24 jam</span><span class="r">vs BTC</span><span class="r">Volume 24 jam</span><span></span></div>
+  <div id="sectors"></div>
+  <p class="note" id="secnote"></p>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+  <h2>Apa yang mendorong skor <span class="cn"></span></h2>
+  <p class="note">Tiap faktor dinilai −1 (bearish) sampai +1 (bullish), dikali bobotnya. Batang ke kanan menambah bullish, ke kiri menambah bearish. <span id="wk"></span></p>
+  <div id="factors"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Tren per timeframe</h2>
+  <div class="tm" id="tm"></div>
+  <p class="note">Naik = EMA20 di atas EMA50 dan harga di atas EMA20, Turun = kebalikannya, selain itu Datar.</p>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap cols">
+  <div>
+    <h2>Level terdekat</h2>
+    <div class="zones" id="zones"></div>
+    <h2>Tangga level sesi ini</h2>
+    <div id="levels"></div>
+  </div>
+  <div>
+    <h2>Headline <span class="cn"></span></h2>
+    <div class="tabs" id="tabs"></div>
+    <ul class="news" id="news"></ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+  <div>
+    <h2>Seberapa sering arahnya benar?</h2>
+    <div class="stat" id="hit">–</div>
+    <p class="note" id="hitnote"></p>
+    <p class="note" id="btnote"></p>
+  </div>
+  <div>
+    <h2>Jurnal sinyal <span class="cn"></span></h2>
+    <div class="jbox"><table id="hist"></table></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap note">
+  Bukan saran keuangan. Alat baca konteks pasar, bukan sinyal entry. Sumber: Binance (harga, volume), CoinGecko (sektor), Farside Investors (arus ETF), OKX (funding), Yahoo Finance (Nasdaq, DXY), Alternative.me (Fear &amp; Greed, tidak masuk skor), Google News, Cointelegraph, Decrypt, CoinDesk. Faktor yang gagal ditandai “n/a” dan bobotnya dibagi ke faktor lain.
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAMES={technical:['Teknikal','EMA, RSI, MACD, struktur'],etf:['Arus ETF','ETF spot AS, 5 hari'],nasdaq:['Nasdaq','selera risiko'],news:['Berita','hari ini, kemarin, minggu ini'],funding:['Funding','keramaian posisi futures'],usd:['Dolar AS','DXY']};
+const ID={BULLISH:'Bullish',BEARISH:'Bearish',SIDEWAYS:'Sideways'},COL={BULLISH:'var(--bull)',BEARISH:'var(--bear)',SIDEWAYS:'var(--side)'};
+const wib=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('id-ID',{timeZone:'Asia/Jakarta',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' WIB'};
+const n=(v,d=2)=>v==null?'–':Number(v).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const px=v=>v==null?'–':Number(v)>=1000?n(v,0):Number(v)>=1?n(v,2):Number(v).toLocaleString('id-ID',{maximumSignificantDigits:4});
+const pct=(v,d=1)=>v==null?'–':(v>0?'+':v<0?'−':'')+n(Math.abs(v),d)+'%';
+const usd=v=>v>=1e9?'$'+n(v/1e9,1)+' M':'$'+n(v/1e6,v<1e7?1:0)+' jt';
+const cc=v=>v>0?'var(--bull)':v<0?'var(--bear)':'var(--side)';
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const ST={masuk:['Uang masuk','var(--bull)'],rapuh:['Naik tanpa tenaga','light-dark(#8a6100,#e0b04a)'],tahan:['Lebih tahan dari BTC','light-dark(#8a6100,#e0b04a)'],tinggal:['Ramai, tertinggal','light-dark(#8a6100,#e0b04a)'],jual:['Tekanan jual','var(--bear)'],sepi:['Sepi','var(--side)']};
+const ORD=Object.keys(ST);
+let D,coin,sort=get('sxc_sort')||'rotasi',tab=get('sxc_tab');
+
+function sectors(){
+  const S=D.sectors;
+  if(!S){$('secsum').textContent='Data sektor belum tersedia. Dicoba lagi di update berikutnya.';return}
+  const by={rotasi:(a,b)=>(a.state?ORD.indexOf(a.state):9)-(b.state?ORD.indexOf(b.state):9)||(b.vs_btc??-99)-(a.vs_btc??-99),
+    volume:(a,b)=>b.volume-a.volume,naik:(a,b)=>(b.ratio??-1)-(a.ratio??-1)};
+  if(!by[sort])sort='rotasi';
+  $('stabs').innerHTML=[['rotasi','Uang masuk dulu'],['volume','Volume terbesar'],['naik','Volume paling bertambah']].map(([k,l])=>`<button data-k="${k}" aria-selected="${k===sort}">${l}</button>`).join('');
+  const hot=S.list.filter(s=>s.state==='masuk').sort(by.rotasi).map(s=>s.name+(s.driver?` (karena ${s.driver} saja)`:''));
+  $('secsum').textContent=(hot.length?`Lebih kuat dari BTC dengan volume di atas biasanya: ${hot.join(', ')}.`:'Belum ada sektor yang lebih kuat dari BTC sekaligus ramai volumenya.')+` BTC ${pct(S.btc_24h)} dalam 24 jam, volume seluruh pasar ${n(S.market_ratio,1)}x rata-rata 30 hari.`;
+  const open=new Set([...document.querySelectorAll('.sec[open]')].map(e=>e.dataset.n));
+  $('sectors').innerHTML=[...S.list].sort(by[sort]).map(s=>{const st=ST[s.state];
+    return `<details class="sec" data-n="${esc(s.name)}"${open.has(s.name)?' open':''}><summary><span class="sn"><b>${esc(s.name)}</b><small>${s.up} dari ${s.n} koin naik${s.driver?` · ramai karena ${esc(s.driver)} saja`:s.state&&s.top_share>=60?` · ${s.top_share}% volume dari ${esc(s.top)}`:''}</small></span>
+<span class="sb">${st?`<span class="st" style="color:${st[1]}">${st[0]}</span>`:'<span class="muted">acuan</span>'}</span>
+<span class="r" style="color:${cc(s.change_24h)}"><span class="k">Harga 24 jam</span>${pct(s.change_24h)}</span><span class="r" style="color:${cc(s.vs_btc)}"><span class="k">vs BTC</span>${pct(s.vs_btc)}</span>
+<span class="r"><span class="k">Volume</span>${usd(s.volume)}<br><small class="muted">${s.ratio==null?'–':n(s.ratio,1)+'x biasanya'}</small></span></summary>
+<div class="coins"><table><thead><tr><th>Koin</th><th class="r">Harga</th><th class="r">24 jam</th><th class="r">7 hari</th><th class="r">Volume</th><th class="r">vs biasanya</th></tr></thead><tbody>${s.coins.map(c=>`<tr><td><a style="color:inherit" href="https://www.coingecko.com/en/coins/${encodeURIComponent(c.id)}" target="_blank" rel="noopener"><b>${esc(c.symbol)}</b></a>${c.odd?' <small class="muted">volume tak wajar, tidak dihitung</small>':''}</td><td class="r">$${px(c.price)}</td><td class="r" style="color:${cc(c.change_24h)}">${pct(c.change_24h)}</td><td class="r" style="color:${cc(c.change_7d)}">${pct(c.change_7d)}</td><td class="r">${usd(c.volume)}</td><td class="r">${c.ratio==null?'–':n(c.ratio,1)+'x'}</td></tr>`).join('')}</tbody></table></div></details>`}).join('');
+  $('secnote').textContent=`Data sektor ${wib(S.updated)}. M = miliar, jt = juta dolar. Satu koin hanya masuk satu sektor. "Biasanya" = rata-rata 30 hari di Binance; status memakai volume sektor dibanding kondisi seluruh pasar. Stablecoin dan token bungkusan tidak dihitung. Uang masuk = naik, lebih kuat dari BTC, volume di atas biasanya. Naik tanpa tenaga = sama, tapi volumenya biasa. Status menjelaskan yang sedang terjadi, bukan ramalan.`;
+}
+
+function news(H){
+  const TB=[['hari_ini','Hari ini'],['kemarin','Kemarin'],['minggu_ini','Minggu ini']];
+  let cur=TB.some(t=>t[0]===tab)?tab:(TB.find(t=>(H[t[0]]||[]).length)||TB[0])[0];
+  $('tabs').innerHTML=TB.map(([k,l])=>`<button data-k="${k}" aria-selected="${k===cur}">${l}</button>`).join('');
+  $('news').innerHTML=(H[cur]||[]).map(h=>`<li><span class="dot" style="color:${cc(h.sent)}">${h.sent>0?'▲':h.sent<0?'▼':'•'}</span><span><a href="${/^https:/.test(h.link)?esc(h.link):'#'}" target="_blank" rel="noopener">${esc(h.title)}</a><br><small><b>${esc(h.src)}</b> · ${h.cat==='makro'?'makro · ':''}${esc(wib(h.ts))}</small></span></li>`).join('')||'<li><span></span><span class="muted">Belum ada headline untuk periode ini.</span></li>';
+}
+
+function render(){
+  const d=D.coins[coin],p=d.price;
+  document.querySelectorAll('.cn').forEach(e=>e.textContent=coin);
+  $('coins').innerHTML=Object.keys(D.coins).map(k=>`<button data-k="${esc(k)}" aria-pressed="${k===coin}">${esc(k)}</button>`).join('');
+  $('sessName').textContent='Sesi '+D.session;$('upd').textContent='Update '+wib(D.generated_at);
+  $('verdict').textContent=d.bias==='SIDEWAYS'?`${d.name} belum punya arah`:`${d.name} condong ${ID[d.bias]}`;
+  $('sum').textContent=d.summary;$('price').textContent='$'+px(p);$('chg').textContent=pct(d.change_24h)+' dalam 24 jam';
+  $('since').textContent='Bias ini sejak '+wib(d.bias_since);$('agree').textContent=d.agreement;$('cov').textContent=d.coverage;
+  $('fng').textContent=D.fear_greed?`Fear & Greed ${D.fear_greed.value} (minggu lalu ${D.fear_greed.week_ago})`:'';
+  const B=D.backtest?.coins?.[coin],R=d.range_24h;
+  $('rng').textContent=`$${px(R.low)} – $${px(R.high)} (±${n(R.pct,1)}%)`;
+  $('rngn').textContent=B?`Di data 2025–2026, harga berakhir di dalam kisaran seperti ini ${n(B.range_rate,0)}% dari waktu.`:'';
+  $('score').textContent=pct(d.score).replace('%','');
+  const nd=$('needle');nd.dataset.v=ID[d.bias];requestAnimationFrame(()=>nd.style.left=(d.score+100)/2+'%');
+  $('sess').innerHTML=[['Asia','07:10'],['London','14:10'],['New York','20:10']].map(([s,t])=>`<div class="${s===D.session?'on':''}"><b>${s}</b>± ${t} WIB</div>`).join('');
+  $('wk').textContent=D.weekend?'Akhir pekan: bobot ETF, Nasdaq dan dolar dipangkas separuh karena pasarnya tutup.':'';
+  const mx=Math.max(...Object.values(D.weights));
+  $('factors').innerHTML=Object.entries(d.factors).map(([k,f])=>{const w=D.weights[k],na=f.score==null,pt=na?0:f.score*w;
+    return `<div class="row"><div class="nm">${NAMES[k]?.[0]||esc(k)}<small>bobot ${w} · ${NAMES[k]?.[1]||''}</small></div><div class="track">${na?'':`<span class="bar" style="${pt>=0?'left:50%':'right:50%'};width:${Math.abs(pt)/mx*50}%;background:${cc(pt)}"></span>`}</div><div class="pts">${na?'n/a':pct(pt).replace('%','')}</div><div class="why">${esc(f.reason)}</div></div>`}).join('');
+  const AR={Naik:['↑',1],Turun:['↓',-1],Datar:['→',0]};
+  $('tm').innerHTML=d.trends.filter(t=>AR[t.dir]).map(t=>`<div class="tc"><div class="tt">${esc(t.tf)}</div><div class="ta" style="color:${cc(AR[t.dir][1])}">${AR[t.dir][0]}</div><div class="td">${esc(t.dir)}</div><small>Struktur ${esc(t.structure)} · RSI ${esc(t.rsi)}</small></div>`).join('');
+  $('zones').innerHTML=['resistance','support'].filter(k=>d.zones[k]).map(k=>{const z=d.zones[k],s=k==='support';return `<div class="zone"><div class="zt" style="color:${s?'var(--bull)':'var(--bear)'}">${esc(z.type)}</div><div class="zr">$${px(z.low)} – $${px(z.high)}</div><span class="chip">${esc(z.strength)}</span><div class="note">${esc(z.source)} · ${z.dist_pct?`${n(z.dist_pct,1)}% ${s?'di bawah':'di atas'} harga`:'harga sudah di zona ini'}</div></div>`}).join('')||'<p class="muted">Belum ada zona.</p>';
+  const L=d.levels,lad=d.ladder.map(x=>({v:x.price,k:x.label,t:x.tf}));
+  [['R2 harian',L.r2],['R1 harian',L.r1],['Pivot harian',L.pivot],['S1 harian',L.s1],['S2 harian',L.s2]].forEach(([k,v])=>lad.push({v,k,t:'D1'}));
+  lad.push({v:p,k:'Harga sekarang',t:''});lad.sort((a,b)=>b.v-a.v);
+  $('levels').innerHTML=lad.filter(x=>Math.abs(x.v-p)<=L.atr_d1*1.5).map(x=>`<div class="lv${x.t?'':' now'}">${x.t?`<span class="tf tf-${esc(x.t)}">${esc(x.t)}</span>`:'<span></span>'}<span>${esc(x.k)}</span><span style="color:${x.t?(x.v>p?'var(--bear)':'var(--bull)'):'inherit'}">$${px(x.v)}</span></div>`).join('');
+  news(d.headlines);
+  const A=d.accuracy;
+  $('hit').textContent=A.n>=20?n(A.hit_rate,0)+'%':'Belum cukup data';
+  $('hitnote').textContent=`${A.n} sinyal berarah sudah selesai di versi live${A.n&&A.n<20?` (${n(A.hit_rate,0)}% benar, terlalu sedikit untuk disimpulkan)`:''}. Pembandingnya lempar koin: 50%.${A.range_n?` Kisaran 24 jam benar ${n(A.range_rate,0)}% dari ${A.range_n}.`:''}`;
+  $('btnote').innerHTML=B?`<b>Uji historis ${esc(D.backtest.from.slice(0,4))}–${esc(D.backtest.to.slice(0,4))}:</b> teknikal + funding saja menebak arah dengan benar ${n(B.hit_rate,1)}% dari ${n(B.n,0)} sinyal, setara lempar koin. Arus ETF, berita, Nasdaq dan dolar belum diuji. Pakai skor ini untuk membaca konteks, jangan untuk entry.`:'';
+  $('hist').innerHTML=A.recent.length?'<thead><tr><th>Waktu</th><th>Bias</th><th class="n">Skor</th><th class="n">Setelahnya</th></tr></thead><tbody>'+[...A.recent].reverse().map(r=>`<tr><td>${esc(wib(r.ts))}</td><td style="color:${COL[r.bias]}">${esc(ID[r.bias])}</td><td class="n">${n(r.score,0)}</td><td class="n">${r.next_price?pct((r.next_price/r.price-1)*100,2):'menunggu…'}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="muted">Jurnal terisi mulai sesi berikutnya.</td></tr></tbody>';
+}
+
+function status(){
+  const age=(Date.now()-new Date(D.generated_at))/36e5,F=D.status.failed||[],bad=age>14;
+  $('stbar').className='stbar'+(bad?' bad':'');$('sdot').className='sdot '+(bad?'bad':F.length?'warn':'ok');
+  $('stxt').textContent=`${bad?`Data basi (${Math.floor(age)} jam)`:'Data live'} · Update ${wib(D.generated_at)} · berikutnya sekitar ${wib(D.status.next_update)} · ${F.length?'gagal: '+F.join(', '):'semua faktor terisi'}`;
+}
+const on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(b.dataset.k)});
+on('coins',k=>{coin=k;put('sxc_coin',k);render()});
+on('stabs',k=>{sort=k;put('sxc_sort',k);sectors()});
+on('tabs',k=>{tab=k;put('sxc_tab',k);news(D.coins[coin].headlines)});
+fetch('data/latest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;coin=D.coins[get('sxc_coin')]?get('sxc_coin'):Object.keys(D.coins)[0];status();render();sectors()})
+ .catch(e=>{console.error(e);$('verdict').textContent='Data belum tersedia';$('sessName').textContent='Coba muat ulang sebentar lagi';$('stxt').textContent='Data gagal dimuat'});
+}
+</script>
+</body>
+</html>

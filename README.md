@@ -28,3 +28,19 @@ Repo → Settings → Secrets and variables → Actions:
 Tiap sesi bot kirim ringkasan; kalau bias berubah arah, pesan diawali "BIAS BERUBAH".
 
 Bukan saran keuangan.
+
+# SentiX Crypto (`/crypto/`)
+
+Bias BTC & ETH per sesi (7 hari seminggu) + peringkat sektor. Terpisah dari data emas.
+
+| File | Isi |
+|---|---|
+| `scripts/crypto.py` | Skor, kisaran 24 jam, Telegram. Koin di `COINS`, bobot di `WEIGHTS` |
+| `scripts/crypto_sectors.py` | Sektor: performa vs BTC x volume vs rata-rata 30 hari. Daftar di `SECTORS` |
+| `scripts/crypto_backtest.py` | Uji historis teknikal + funding + kisaran |
+| `tests/test_crypto.py` | `python tests/test_crypto.py` |
+
+Bobot: teknikal 30, arus ETF 20, Nasdaq 15, berita 15, funding 10, DXY 10 (masih dugaan, belum terbukti).
+Uji historis 2022-2026: teknikal + funding menebak arah setara lempar koin; kisaran 24 jam memuat ±80%.
+
+Jadwal: setelah workflow emas selesai, plus cron akhir pekan. Telegram: tiap sesi Asia dan saat bias berubah.
