@@ -52,6 +52,9 @@ h2{font-size:24px;margin:0 0 14px}
 .tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 ul.news{list-style:none;padding:0;margin:0}ul.news li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
 ul.news a{color:var(--ink)}ul.news small{color:var(--mut)}
+.cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cal div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.cal .soon{border:2px solid var(--bear)}.cal b{font-family:Archivo,sans-serif;font-size:20px}.cal small{display:block;color:var(--mut)}
+.calwarn{font-weight:600;margin:0 0 12px;color:var(--bear)}@media(max-width:760px){.cal{grid-template-columns:minmax(0,1fr);gap:8px}}
 ul.news .mv{font-weight:600;white-space:nowrap}ul.news .new{font-weight:700;color:var(--bull)}
 .dot{font-weight:800;text-align:center}
 .muted{color:var(--mut)}.note{font-size:14px;color:var(--mut);max-width:70ch}
@@ -130,6 +133,12 @@ h3{font-family:Archivo,Inter,sans-serif;font-size:18px;margin:26px 0 8px}.fl{fon
 </div></header>
 
 <main>
+<section class="band" id="cal" style="padding-block:22px;border-bottom:1px solid var(--line)" hidden><div class="wrap">
+  <h2>Jadwal yang bisa mengguncang harga</h2>
+  <p class="calwarn" id="calwarn" hidden></p>
+  <div class="cal" id="callist"></div>
+  <p class="note" style="margin-bottom:0">Yang sudah pasti hanya waktunya, bukan arahnya. Jam WIB, dari jadwal resmi BLS dan The Fed.</p>
+</div></section>
 <section class="band"><div class="wrap">
   <h2>Uang sedang bergerak ke sektor mana</h2>
   <div id="rot" hidden>
@@ -322,6 +331,15 @@ function render(){
   $('hist').innerHTML=A.recent.length?'<thead><tr><th>Waktu</th><th>Bias</th><th class="n">Skor</th><th class="n">Setelahnya</th></tr></thead><tbody>'+[...A.recent].reverse().map(r=>`<tr><td>${esc(wib(r.ts))}</td><td style="color:${COL[r.bias]}">${esc(ID[r.bias])}</td><td class="n">${n(r.score,0)}</td><td class="n">${r.next_price?pct((r.next_price/r.price-1)*100,2):'menunggu…'}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="muted">Jurnal terisi mulai sesi berikutnya.</td></tr></tbody>';
 }
 
+const EV={CPI:['CPI','inflasi AS'],NFP:['NFP','data tenaga kerja AS'],FOMC:['FOMC','keputusan suku bunga The Fed']};
+function calendar(){
+  const left=e=>(new Date(e.ts)-Date.now())/36e5,E=(D.events||[]).filter(e=>left(e)>0&&EV[e.name]).slice(0,3);
+  const inn=h=>h<1?'kurang dari 1 jam lagi':h<48?`${Math.floor(h)} jam lagi`:`${Math.floor(h/24)} hari lagi`;
+  $('cal').hidden=!E.length;if(!E.length)return;
+  const s=E.filter(e=>left(e)<=24);$('calwarn').hidden=!s.length;
+  $('calwarn').textContent=s.length?`${s.map(e=>`${EV[e.name][0]} ${inn(left(e))}`).join(', ')}. Harga bisa bergerak tajam ke dua arah, dan kisaran 24 jam di halaman ini belum memperhitungkannya.`:'';
+  $('callist').innerHTML=E.map(e=>`<div class="${left(e)<=24?'soon':''}"><b>${EV[e.name][0]}</b> ${inn(left(e))}<small>${EV[e.name][1]}</small><small>${esc(wib(e.ts))}</small></div>`).join('');
+}
 function status(){
   const age=(Date.now()-new Date(D.generated_at))/36e5,F=D.status.failed||[],bad=age>14;
   $('stbar').className='stbar'+(bad?' bad':'');$('sdot').className='sdot '+(bad?'bad':F.length?'warn':'ok');
@@ -331,7 +349,7 @@ const on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('bu
 on('coins',k=>{coin=k;put('sxc_coin',k);render()});
 on('stabs',k=>{sort=k;put('sxc_sort',k);sectors()});
 on('tabs',k=>{tab=k;put('sxc_tab',k);news(D.coins[coin].headlines)});
-fetch('data/latest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;coin=D.coins[get('sxc_coin')]?get('sxc_coin'):Object.keys(D.coins)[0];status();render();rotasi();sectors()})
+fetch('data/latest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;coin=D.coins[get('sxc_coin')]?get('sxc_coin'):Object.keys(D.coins)[0];status();calendar();render();rotasi();sectors()})
  .catch(e=>{console.error(e);$('verdict').textContent='Data belum tersedia';$('sessName').textContent='Coba muat ulang sebentar lagi';$('stxt').textContent='Data gagal dimuat'});
 }
 </script>
