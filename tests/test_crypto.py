@@ -57,6 +57,14 @@ def coin(i, sym, vol, cap, chg, name=None):
             "price_change_percentage_24h": chg, "price_change_percentage_7d_in_currency": 0}
 
 
+def test_telegram_order():
+    coin = {"price": 50000, "change_24h": 1.0, "bias": "BEARISH", "score": -20.0, "range_24h": {"low": 48000, "high": 52000},
+            "activity": {"label": "Ramai", "pct": 4.9}}
+    t = c.telegram_text({"session": "Asia", "coins": {"BTC": coin}}, {"BTC": "SIDEWAYS"})
+    assert t.index("Berpotensi ramai") < t.index("48.000") < t.index("condong bearish") < t.index("tadinya belum ada arah")
+    assert "tadinya" not in c.telegram_text({"session": "Asia", "coins": {"BTC": coin}}, {"BTC": "BEARISH"})
+
+
 def test_sectors():
     where = s.assign({"Meme": ["doge"], "AI": ["near", "tao"], "Layer 1 (altcoin)": ["near", "doge"]})
     assert where["doge"] == "Meme" and where["near"] == "Layer 1 (altcoin)" and where["tao"] == "AI"
