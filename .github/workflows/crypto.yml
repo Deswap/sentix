@@ -8,9 +8,6 @@ on:
     - cron: "10 7 * * 0,6"
     - cron: "10 13 * * 0,6"
   workflow_dispatch:
-  push:                      # SEMENTARA untuk uji di branch
-    branches: [claude/project-thread-x83npd]
-    paths: ["scripts/**", ".github/workflows/crypto.yml"]
 permissions:
   contents: write
 concurrency: update-crypto
@@ -20,7 +17,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "${{ github.event_name == 'push' && github.ref_name || 'main' }}" }
+        with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - name: Cache model FinBERT
@@ -33,8 +30,8 @@ jobs:
           pip install -r requirements.txt lxml
       - run: python scripts/crypto.py
         env:
-          TELEGRAM_BOT_TOKEN: ${{ github.event_name != 'push' && secrets.TELEGRAM_BOT_TOKEN || '' }}
-          TELEGRAM_CHAT_ID: ${{ github.event_name != 'push' && secrets.TELEGRAM_CHAT_ID || '' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SITE_URL: https://deswap.github.io/sentix/crypto/
       - name: Commit data
         run: |

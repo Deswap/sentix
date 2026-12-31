@@ -28,7 +28,7 @@ from update import _get, _h, _id, clip, current_session, safe, strength_label
 
 DATA = os.path.join(xau.ROOT, "crypto", "data")
 SIDEWAYS_BAND = xau.SIDEWAYS_BAND
-MANUAL = os.environ.get("GITHUB_EVENT_NAME") in ("workflow_dispatch", "push")  # uji: tidak masuk statistik
+MANUAL = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"  # uji: tidak masuk statistik
 
 COINS = {
     "BTC": {"name": "Bitcoin", "pair": "BTCUSDT", "okx": "BTC-USDT-SWAP", "etf": "https://farside.co.uk/btc/",
