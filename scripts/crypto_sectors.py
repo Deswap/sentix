@@ -31,14 +31,15 @@ SECTORS = [
     ("depin", "DePIN & storage"),
     ("artificial-intelligence", "AI"),
     ("decentralized-perpetuals", "DEX perpetual"),
+    ("rwa-protocol", "RWA"),  # hanya token protokol; saham/obligasi tokenisasi bukan minat ke sektor
     ("decentralized-finance-defi", "DeFi"),
-    ("real-world-assets-rwa", "RWA"),
     ("layer-1", "Layer 1 (altcoin)"),
 ]
 MAJORS = "BTC & ETH"
 PIN = {"bitcoin": MAJORS, "ethereum": MAJORS, "binancecoin": "Token bursa", "chainlink": "Oracle",
+       "bittensor": "AI", "arkham": "AI", "render-token": "AI",
        **{k: "Layer 1 (altcoin)" for k in ("solana", "ripple", "near", "cardano", "tron", "avalanche-2", "sui", "stellar",
-                                            "internet-computer", "hedera-hashgraph", "litecoin", "bitcoin-cash", "aptos", "polkadot")}}
+                                            "internet-computer", "hedera-hashgraph", "litecoin", "bitcoin-cash", "aptos", "polkadot", "algorand")}}
 SKIP = re.compile(r"\b(wrapped|staked|bridged|restaked|usd|dollar|stablecoin|liquid staking|treasury|tether|dai)\b", re.I)
 PAUSE = 13  # detik antar panggilan CoinGecko (gratis: ±5 per menit)
 
@@ -69,12 +70,18 @@ def assign(raw: dict[str, list[str]]) -> dict[str, str]:
     return out
 
 
+def fresh(old: dict, now: datetime) -> bool:
+    """Peta masih baru dan berisi persis kategori yang dipakai sekarang."""
+    return (now - datetime.fromisoformat(old["updated"]) < timedelta(days=7)
+            and old.get("cats") == [c for c, _ in SECTORS])
+
+
 def membership(path: str, now: datetime) -> dict[str, str]:
     old = {}
     if os.path.exists(path):
         with open(path) as f:
             old = json.load(f)
-        if now - datetime.fromisoformat(old["updated"]) < timedelta(days=7):
+        if fresh(old, now):
             return assign(old["raw"])
     raw = dict(old.get("raw", {}))
     fails = 0
@@ -90,7 +97,7 @@ def membership(path: str, now: datetime) -> dict[str, str]:
         raise RuntimeError(f"baru {len(raw)}/{len(SECTORS)} kategori terambil")
     if not fails:  # kalau ada yang gagal, coba lagi di run berikutnya
         with open(path, "w") as f:
-            json.dump({"updated": now.isoformat(timespec="minutes"), "raw": raw}, f, indent=1)
+            json.dump({"updated": now.isoformat(timespec="minutes"), "cats": [c for c, _ in SECTORS], "raw": raw}, f, indent=1)
     time.sleep(PAUSE)
     return assign(raw)
 
@@ -134,6 +141,9 @@ def label(sectors: list[dict], btc_24h: float, market_ratio: float | None) -> li
             s["state"] = None
         else:
             busy = s["rel_ratio"] >= 1.1
+            # kalau tanpa satu koin sektor ini tidak ramai lagi, sebut koinnya: itu bukan rotasi sektor
+            ex = s["ratio_ex"]
+            s["driver"] = s["spike"] if busy and (ex is None or ex / market_ratio < 1.1) else None
             s["state"] = ("masuk" if busy else "rapuh") if s["vs_btc"] > 0 else ("jual" if busy else "sepi")
     return sectors
 
@@ -160,11 +170,14 @@ def aggregate(coins: list[dict], where: dict[str, str], bn: dict[str, tuple[floa
         if not tot:
             continue
         avg = sum(c["_a"] for c in good)
+        spike = max(good, key=lambda c: c["_n"] - c["_a"])  # koin dengan lonjakan volume terbesar
+        rest = avg - spike["_a"]
         out.append({
             "name": name, "volume": tot, "ratio": round(sum(c["_n"] for c in good) / avg, 2) if avg else None,
             "change_24h": weighted(good, "change_24h"), "change_7d": weighted(good, "change_7d"),
             "up": sum(c["change_24h"] > 0 for c in good), "n": len(good),
             "top_share": round(good[0]["volume"] / tot * 100), "top": good[0]["symbol"],
+            "spike": spike["symbol"], "ratio_ex": round((sum(c["_n"] for c in good) - spike["_n"]) / rest, 2) if rest > 0 else None,
             "ratio_cover": round(sum(c["volume"] for c in good if c["_a"]) / tot * 100),
             "coins": [{k: v for k, v in c.items() if k[0] != "_"} for c in cs[:25]]})
     return sorted(out, key=lambda s: -s["volume"])

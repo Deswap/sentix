@@ -357,7 +357,7 @@ def telegram_text(out: dict, prev: dict) -> str:
     hot = sorted((s for s in (out.get("sectors") or {}).get("list", []) if s.get("state") == "masuk"), key=lambda s: -s["vs_btc"])[:3]
     if hot:
         L += ["", "📦 <b>Sektor dengan uang masuk</b>"]
-        L += [f"{_h(s['name'])}: {s['vs_btc']:+.1f}% vs BTC, volume {_id(s['ratio'], 1)}x biasanya" for s in hot]
+        L += [f"{_h(s['name'])}: {s['vs_btc']:+.1f}% vs BTC, volume {_id(s['ratio'], 1)}x biasanya" + (f" (karena {_h(s['driver'])} saja)" if s.get("driver") else "") for s in hot]
     url = os.environ.get("SITE_URL")
     return "\n".join(L + [""] + ([f"🔗 <a href=\"{_h(url)}\">Lihat detail</a>"] if url else []) + ["<i>Bukan saran keuangan.</i>"])
 

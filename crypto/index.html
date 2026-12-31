@@ -192,11 +192,11 @@ function sectors(){
     volume:(a,b)=>b.volume-a.volume,naik:(a,b)=>(b.ratio??-1)-(a.ratio??-1)};
   if(!by[sort])sort='rotasi';
   $('stabs').innerHTML=[['rotasi','Uang masuk dulu'],['volume','Volume terbesar'],['naik','Volume paling bertambah']].map(([k,l])=>`<button data-k="${k}" aria-selected="${k===sort}">${l}</button>`).join('');
-  const hot=S.list.filter(s=>s.state==='masuk').sort(by.rotasi).map(s=>s.name);
+  const hot=S.list.filter(s=>s.state==='masuk').sort(by.rotasi).map(s=>s.name+(s.driver?` (karena ${s.driver} saja)`:''));
   $('secsum').textContent=(hot.length?`Lebih kuat dari BTC dengan volume di atas biasanya: ${hot.join(', ')}.`:'Belum ada sektor yang lebih kuat dari BTC sekaligus ramai volumenya.')+` BTC ${pct(S.btc_24h)} dalam 24 jam, volume seluruh pasar ${n(S.market_ratio,1)}x rata-rata 30 hari.`;
   const open=new Set([...document.querySelectorAll('.sec[open]')].map(e=>e.dataset.n));
   $('sectors').innerHTML=[...S.list].sort(by[sort]).map(s=>{const st=ST[s.state];
-    return `<details class="sec" data-n="${esc(s.name)}"${open.has(s.name)?' open':''}><summary><span class="sn"><b>${esc(s.name)}</b><small>${s.up} dari ${s.n} koin naik${s.top_share>=60&&s.n>2?` · ${s.top_share}% volume dari ${esc(s.top)} saja`:''}</small></span>
+    return `<details class="sec" data-n="${esc(s.name)}"${open.has(s.name)?' open':''}><summary><span class="sn"><b>${esc(s.name)}</b><small>${s.up} dari ${s.n} koin naik${s.driver?` · ramai karena ${esc(s.driver)} saja`:s.state&&s.top_share>=60?` · ${s.top_share}% volume dari ${esc(s.top)}`:''}</small></span>
 <span class="sb">${st?`<span class="st" style="color:${st[1]}">${st[0]}</span>`:'<span class="muted">acuan</span>'}</span>
 <span class="r" style="color:${cc(s.change_24h)}"><span class="k">Harga 24 jam</span>${pct(s.change_24h)}</span><span class="r" style="color:${cc(s.vs_btc)}"><span class="k">vs BTC</span>${pct(s.vs_btc)}</span>
 <span class="r"><span class="k">Volume</span>${usd(s.volume)}<br><small class="muted">${s.ratio==null?'–':n(s.ratio,1)+'x biasanya'}</small></span></summary>
