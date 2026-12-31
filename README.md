@@ -42,6 +42,8 @@ Bias BTC & ETH per sesi (7 hari seminggu) + peringkat sektor. Terpisah dari data
 
 Bobot: teknikal 30, arus ETF 20, Nasdaq 15, berita 15, funding 10, DXY 10 (masih dugaan, belum terbukti).
 Uji historis 2022-2026: teknikal + funding menebak arah setara lempar koin; kisaran 24 jam memuat ±80%.
+Uji arus ETF 2024-2026 (diketahui D+1 07:00 UTC): 51,4% BTC dan 51,6% ETH per sesi, tidak mengalahkan "selalu naik". Bobot 20 dipertahankan karena tanpa ETF skornya sedikit lebih buruk.
+Karena itu halaman menonjolkan kisaran dan potensi gerak; arah ditampilkan sebagai konteks.
 
 Potensi gerak 24 jam (Tenang/Normal/Ramai) dan kisaran memakai volatilitas 1, 7, 30 hari + efek akhir pekan (`expected_move`). Hanya besar gerak, bukan arah.
 Indikator Quentrade (65 indikator + 5 strategi, 3 timeframe) sudah diuji Desember 2026: tidak ada yang mengalahkan kebetulan di data 2025-2026, jadi tidak masuk skor.
