@@ -37,6 +37,7 @@ Bias BTC & ETH per sesi (7 hari seminggu) + peringkat sektor. Terpisah dari data
 |---|---|
 | `scripts/crypto.py` | Skor, kisaran 24 jam, Telegram. Koin di `COINS`, bobot di `WEIGHTS` |
 | `scripts/crypto_sectors.py` | Sektor: performa vs BTC x volume vs rata-rata 30 hari. Daftar di `SECTORS` |
+| `crypto/data/rotation.csv` | Catatan harian aliran antar sektor: porsi volume, harga vs BTC, status |
 | `scripts/crypto_calendar.py` | Jadwal CPI, NFP, FOMC. **Isi ulang tiap Desember** |
 | `scripts/crypto_backtest.py` | Uji historis teknikal + funding + kisaran |
 | `tests/test_crypto.py` | `python tests/test_crypto.py` |

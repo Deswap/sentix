@@ -84,5 +84,721 @@
     "always_up": 50.6
    }
   }
+ },
+ "rotation": {
+  "from": "2022-01-01",
+  "to": "2026-11-30",
+  "coins_tested": 439,
+  "pairs": 132,
+  "pass": {
+   "1": 3,
+   "3": 1,
+   "7": 5
+  },
+  "chance": {
+   "1": 1.8,
+   "3": 5.0,
+   "7": 8.1
+  },
+  "same": [
+   74,
+   74
+  ],
+  "base": [
+   49,
+   46
+  ],
+  "after": [
+   -0.9,
+   -0.9
+  ],
+  "coins": {
+   "1INCH": [
+    "DeFi",
+    80,
+    290
+   ],
+   "AAVE": [
+    "DeFi",
+    68,
+    291
+   ],
+   "ADA": [
+    "Layer 1 (altcoin)",
+    78,
+    218
+   ],
+   "ALGO": [
+    "Layer 1 (altcoin)",
+    80,
+    220
+   ],
+   "ALICE": [
+    "Gaming",
+    81,
+    266
+   ],
+   "ALT": [
+    "Layer 2",
+    79,
+    137
+   ],
+   "AMP": [
+    "DeFi",
+    63,
+    292
+   ],
+   "ANKR": [
+    "DePIN & storage",
+    76,
+    276
+   ],
+   "APE": [
+    "Gaming",
+    67,
+    252
+   ],
+   "API3": [
+    "Oracle",
+    72,
+    230
+   ],
+   "APT": [
+    "Layer 1 (altcoin)",
+    76,
+    195
+   ],
+   "AR": [
+    "DePIN & storage",
+    72,
+    278
+   ],
+   "ARB": [
+    "Layer 2",
+    80,
+    180
+   ],
+   "ARK": [
+    "DeFi",
+    73,
+    145
+   ],
+   "ARKM": [
+    "AI",
+    79,
+    182
+   ],
+   "AVAX": [
+    "Layer 1 (altcoin)",
+    80,
+    220
+   ],
+   "AXS": [
+    "Gaming",
+    74,
+    270
+   ],
+   "BAND": [
+    "Oracle",
+    78,
+    226
+   ],
+   "BCH": [
+    "Layer 1 (altcoin)",
+    71,
+    219
+   ],
+   "BNB": [
+    "Token bursa",
+    74,
+    196
+   ],
+   "BONK": [
+    "Meme",
+    76,
+    146
+   ],
+   "C98": [
+    "DEX perpetual",
+    67,
+    245
+   ],
+   "CAKE": [
+    "DEX perpetual",
+    73,
+    253
+   ],
+   "CHR": [
+    "RWA",
+    64,
+    258
+   ],
+   "CKB": [
+    "Layer 2",
+    76,
+    244
+   ],
+   "COTI": [
+    "Layer 2",
+    76,
+    248
+   ],
+   "CRV": [
+    "DeFi",
+    68,
+    290
+   ],
+   "CTSI": [
+    "Layer 2",
+    80,
+    239
+   ],
+   "DIA": [
+    "Oracle",
+    71,
+    217
+   ],
+   "DOGE": [
+    "Meme",
+    75,
+    236
+   ],
+   "DOT": [
+    "Layer 1 (altcoin)",
+    80,
+    221
+   ],
+   "DYDX": [
+    "DEX perpetual",
+    75,
+    259
+   ],
+   "EGLD": [
+    "AI",
+    65,
+    272
+   ],
+   "ENA": [
+    "DeFi",
+    73,
+    138
+   ],
+   "ETC": [
+    "Layer 1 (altcoin)",
+    75,
+    218
+   ],
+   "ETHFI": [
+    "DeFi",
+    71,
+    141
+   ],
+   "FET": [
+    "AI",
+    78,
+    269
+   ],
+   "FIL": [
+    "DePIN & storage",
+    74,
+    284
+   ],
+   "FLOKI": [
+    "Meme",
+    84,
+    178
+   ],
+   "GALA": [
+    "Gaming",
+    77,
+    272
+   ],
+   "GLM": [
+    "DePIN & storage",
+    72,
+    173
+   ],
+   "GMT": [
+    "Gaming",
+    75,
+    254
+   ],
+   "GMX": [
+    "DEX perpetual",
+    65,
+    208
+   ],
+   "GRT": [
+    "DePIN & storage",
+    78,
+    280
+   ],
+   "HBAR": [
+    "Layer 1 (altcoin)",
+    75,
+    220
+   ],
+   "ICP": [
+    "Layer 1 (altcoin)",
+    79,
+    219
+   ],
+   "IMX": [
+    "Layer 2",
+    73,
+    244
+   ],
+   "INJ": [
+    "DeFi",
+    73,
+    291
+   ],
+   "IO": [
+    "DePIN & storage",
+    73,
+    113
+   ],
+   "IOTA": [
+    "DePIN & storage",
+    76,
+    282
+   ],
+   "JASMY": [
+    "DePIN & storage",
+    70,
+    275
+   ],
+   "JST": [
+    "DeFi",
+    67,
+    284
+   ],
+   "JUP": [
+    "DEX perpetual",
+    71,
+    137
+   ],
+   "LDO": [
+    "DeFi",
+    69,
+    271
+   ],
+   "LINK": [
+    "Oracle",
+    77,
+    238
+   ],
+   "LPT": [
+    "DePIN & storage",
+    72,
+    276
+   ],
+   "LTC": [
+    "Layer 1 (altcoin)",
+    73,
+    219
+   ],
+   "MAGIC": [
+    "Layer 2",
+    78,
+    200
+   ],
+   "MANA": [
+    "Gaming",
+    74,
+    272
+   ],
+   "MEME": [
+    "Meme",
+    78,
+    154
+   ],
+   "METIS": [
+    "Layer 2",
+    84,
+    130
+   ],
+   "MINA": [
+    "Layer 1 (altcoin)",
+    76,
+    217
+   ],
+   "NEAR": [
+    "Layer 1 (altcoin)",
+    75,
+    218
+   ],
+   "NEXO": [
+    "Token bursa",
+    55,
+    197
+   ],
+   "OP": [
+    "Layer 2",
+    74,
+    233
+   ],
+   "ORDI": [
+    "Meme",
+    78,
+    154
+   ],
+   "PENDLE": [
+    "DeFi",
+    70,
+    193
+   ],
+   "PEOPLE": [
+    "Meme",
+    75,
+    236
+   ],
+   "PEPE": [
+    "Meme",
+    80,
+    175
+   ],
+   "PHA": [
+    "Layer 2",
+    72,
+    246
+   ],
+   "PIXEL": [
+    "Gaming",
+    79,
+    144
+   ],
+   "PORTAL": [
+    "Gaming",
+    74,
+    144
+   ],
+   "PYTH": [
+    "Oracle",
+    70,
+    122
+   ],
+   "RAY": [
+    "DEX perpetual",
+    65,
+    255
+   ],
+   "RENDER": [
+    "AI",
+    79,
+    124
+   ],
+   "RLC": [
+    "Oracle",
+    71,
+    222
+   ],
+   "RUNE": [
+    "DeFi",
+    69,
+    292
+   ],
+   "SAGA": [
+    "AI",
+    71,
+    136
+   ],
+   "SAND": [
+    "Gaming",
+    74,
+    270
+   ],
+   "SC": [
+    "DePIN & storage",
+    73,
+    243
+   ],
+   "SEI": [
+    "DeFi",
+    73,
+    180
+   ],
+   "SHIB": [
+    "Meme",
+    79,
+    237
+   ],
+   "SOL": [
+    "Layer 1 (altcoin)",
+    72,
+    218
+   ],
+   "STRK": [
+    "Layer 2",
+    81,
+    137
+   ],
+   "STX": [
+    "Layer 2",
+    72,
+    247
+   ],
+   "SUI": [
+    "Layer 1 (altcoin)",
+    75,
+    156
+   ],
+   "SUPER": [
+    "Gaming",
+    66,
+    268
+   ],
+   "TAO": [
+    "AI",
+    70,
+    141
+   ],
+   "THETA": [
+    "DePIN & storage",
+    73,
+    279
+   ],
+   "TIA": [
+    "Layer 1 (altcoin)",
+    74,
+    127
+   ],
+   "TLM": [
+    "Gaming",
+    78,
+    271
+   ],
+   "TRB": [
+    "Oracle",
+    75,
+    239
+   ],
+   "TRX": [
+    "Layer 1 (altcoin)",
+    72,
+    219
+   ],
+   "UMA": [
+    "Oracle",
+    71,
+    230
+   ],
+   "UNI": [
+    "DeFi",
+    70,
+    294
+   ],
+   "WIF": [
+    "Meme",
+    82,
+    136
+   ],
+   "WIN": [
+    "Oracle",
+    66,
+    207
+   ],
+   "WOO": [
+    "Token bursa",
+    66,
+    179
+   ],
+   "XAI": [
+    "Gaming",
+    78,
+    151
+   ],
+   "XLM": [
+    "Layer 1 (altcoin)",
+    79,
+    219
+   ],
+   "XRP": [
+    "Layer 1 (altcoin)",
+    75,
+    219
+   ],
+   "XVG": [
+    "Privacy",
+    74,
+    290
+   ],
+   "YGG": [
+    "Gaming",
+    77,
+    271
+   ],
+   "ZEC": [
+    "Privacy",
+    74,
+    304
+   ],
+   "ZK": [
+    "Layer 2",
+    73,
+    128
+   ]
+  },
+  "candidates": [
+   {
+    "a": "DePIN & storage",
+    "b": "Layer 2",
+    "h": 1,
+    "rate": [
+     47,
+     51
+    ],
+    "base": [
+     41,
+     43
+    ],
+    "days": [
+     150,
+     71
+    ]
+   },
+   {
+    "a": "Oracle",
+    "b": "Token bursa",
+    "h": 1,
+    "rate": [
+     50,
+     57
+    ],
+    "base": [
+     44,
+     50
+    ],
+    "days": [
+     171,
+     69
+    ]
+   },
+   {
+    "a": "Token bursa",
+    "b": "DEX perpetual",
+    "h": 1,
+    "rate": [
+     49,
+     48
+    ],
+    "base": [
+     44,
+     43
+    ],
+    "days": [
+     106,
+     87
+    ]
+   },
+   {
+    "a": "DePIN & storage",
+    "b": "Layer 2",
+    "h": 3,
+    "rate": [
+     53,
+     52
+    ],
+    "base": [
+     42,
+     40
+    ],
+    "days": [
+     150,
+     71
+    ]
+   },
+   {
+    "a": "DEX perpetual",
+    "b": "DePIN & storage",
+    "h": 7,
+    "rate": [
+     51,
+     48
+    ],
+    "base": [
+     45,
+     40
+    ],
+    "days": [
+     178,
+     103
+    ]
+   },
+   {
+    "a": "DeFi",
+    "b": "RWA",
+    "h": 7,
+    "rate": [
+     53,
+     45
+    ],
+    "base": [
+     44,
+     40
+    ],
+    "days": [
+     156,
+     51
+    ]
+   },
+   {
+    "a": "Meme",
+    "b": "Gaming",
+    "h": 7,
+    "rate": [
+     42,
+     50
+    ],
+    "base": [
+     36,
+     40
+    ],
+    "days": [
+     171,
+     109
+    ]
+   },
+   {
+    "a": "Privacy",
+    "b": "DePIN & storage",
+    "h": 7,
+    "rate": [
+     54,
+     46
+    ],
+    "base": [
+     45,
+     40
+    ],
+    "days": [
+     166,
+     124
+    ]
+   },
+   {
+    "a": "RWA",
+    "b": "Layer 2",
+    "h": 7,
+    "rate": [
+     50,
+     46
+    ],
+    "base": [
+     40,
+     37
+    ],
+    "days": [
+     198,
+     82
+    ]
+   }
+  ],
+  "coin_pairs": {
+   "n": 21756,
+   "best": 100,
+   "hit": 44,
+   "base": 45
+  }
  }
 }
