@@ -22,6 +22,7 @@ from xml.etree import ElementTree as ET
 import pandas as pd
 import requests
 
+import crypto_calendar
 import crypto_sectors
 import update as xau  # indikator & level yang sama dengan versi emas
 from update import _get, _h, _id, clip, current_session, safe, strength_label
@@ -101,10 +102,14 @@ FEEDS = [
     (GN + "ethereum+OR+ether+when:7d", "crypto", None),
     (GN + "site:bloomberg.com+(bitcoin+OR+crypto+OR+Fed+OR+inflation)+when:7d", "macro", "Bloomberg"),
     (GN + "site:reuters.com+(bitcoin+OR+crypto+OR+Fed+OR+inflation)+when:7d", "macro", "Reuters"),
-    ("https://cointelegraph.com/rss", "crypto", "Cointelegraph"),
-    ("https://decrypt.co/feed", "crypto", "Decrypt"),
     ("https://www.coindesk.com/arc/outboundfeeds/rss/", "crypto", "CoinDesk"),
 ]
+# Rilis resmi langsung dari sumbernya: hanya bacaan, tidak masuk skor (pengaruhnya ke arah belum diuji).
+OFFICIAL = [
+    ("https://www.federalreserve.gov/feeds/press_monetary.xml", "The Fed", None),
+    ("https://www.sec.gov/news/pressreleases.rss", "SEC", re.compile(r"crypto|bitcoin|ether|digital asset|token|blockchain|stablecoin", re.I)),
+]
+OFFICIAL_DAYS = 30  # rilis resmi jarang, jadi jendelanya lebih panjang dari berita
 CRYPTO_RX = re.compile(r"\b(crypto\w*|bitcoin|btc|ethereum|ether|eth|stablecoins?|altcoins?|blockchain|defi)\b", re.I)
 MACRO_RX = re.compile(r"\b(fed|powell|fomc|inflation|cpi|pce|payrolls?|jobs|treasur\w+|yields?|dollar|rate (cut|hike)s?|recession|tariffs?|nasdaq)\b", re.I)
 JUNK_RX = re.compile(r"price prediction|how to buy|best crypto|top \d+|presale|casino|promo|giveaway", re.I)
@@ -165,6 +170,39 @@ def fetch_news(now: datetime) -> list[dict]:
         kw = lexicon(i["title"], i["cat"])
         i["sent"] = (1 if i["fb"] > 0.3 else -1 if i["fb"] < -0.3 else kw) if "fb" in i else kw
     return items
+
+
+def fetch_official(now: datetime) -> list[dict]:
+    out = []
+    for url, src, rx in OFFICIAL:
+        try:
+            res = requests.get(url, headers={"User-Agent": "SentiX/1.0 (RSS reader)"}, timeout=30)
+            res.raise_for_status()
+            root = ET.fromstring(res.content)
+        except Exception as e:  # noqa: BLE001
+            print("rilis resmi gagal:", src, type(e).__name__, str(e)[:80], file=sys.stderr)
+            continue
+        n0 = len(out)
+        for it in root.iter("item"):
+            try:
+                ts = parsedate_to_datetime((it.findtext("pubDate") or "").strip()).astimezone(timezone.utc)
+            except Exception:  # noqa: BLE001
+                continue
+            title, link = (it.findtext("title") or "").strip(), (it.findtext("link") or "").strip()
+            if (title and link.startswith("https://") and timedelta(0) <= now - ts <= timedelta(days=OFFICIAL_DAYS)
+                    and (rx is None or rx.search(title + " " + (it.findtext("description") or "")))):
+                out.append({"title": title, "link": link, "ts": ts.isoformat(), "src": src, "cat": "resmi"})
+        print("rilis resmi ok:", src, len(out) - n0, file=sys.stderr)
+    return sorted(out, key=lambda x: x["ts"], reverse=True)[:15]
+
+
+def with_moves(items: list[dict], candles: pd.DataFrame) -> list[dict]:
+    """Tambah `move`: % gerak harga dari awal candle saat berita terbit sampai update ini. None kalau di luar data."""
+    last, out = float(candles["close"].iloc[-1]), []
+    for i in items:
+        n = int(candles.index.searchsorted(pd.Timestamp(i["ts"]), side="right")) - 1
+        out.append({**i, "move": round((last / float(candles["open"].iloc[n]) - 1) * 100, 2) if n >= 0 else None})
+    return out
 
 
 def f_news(items: list[dict], coin: str, now: datetime) -> dict:
@@ -360,7 +398,7 @@ def build_coin(coin: str, shared: dict, now: datetime, weights: dict) -> tuple[d
         "range_24h": expected_range(price, move), "activity": activity(d1, move, now), "zones": zones, "ladder": ladder, "levels": tech["levels"],
         "trends": xau.trend_matrix({"M30": m30, "H1": h1, "H4": h4, "D1": d1}),
         "factors": {k: {a: (round(b, 2) if a == "score" and b is not None else b) for a, b in f.items() if a not in strip} for k, f in factors.items()},
-        "headlines": news.get("headlines", {}),
+        "headlines": {**{k: with_moves(v, m30) for k, v in news.get("headlines", {}).items()}, "resmi": with_moves(shared["official"], m30)},
     }, h1
 
 
@@ -412,6 +450,7 @@ def main():
     news = safe("news", fetch_news, now)
     shared = {
         "news": news if isinstance(news, list) else [],
+        "official": fetch_official(now),
         "nasdaq": safe("nasdaq", lambda: f_change(xau.yahoo("NQ=F", "1d", "1mo"), "Nasdaq futures", 4, 1)),
         "usd": safe("usd", lambda: f_change(xau.yahoo("DX-Y.NYB", "1d", "1mo"), "DXY", 1, -1)),
     }
@@ -455,10 +494,13 @@ def main():
         print("[sektor] gagal:", type(e).__name__, str(e)[:200], file=sys.stderr)
         sectors = old.get("sectors")  # tampilkan data terakhir, lengkap dengan jamnya
         failed.append("Sektor")
+    events = crypto_calendar.upcoming(now)
+    if len(events) < 3:
+        failed.append("Kalender (isi jadwal tahun baru)")
     bt = os.path.join(DATA, "backtest.json")
     fng = safe("fng", fear_greed)
     out = {"generated_at": ts, "session": session, "weights": weights, "weekend": now.weekday() >= 5, "coins": coins,
-           "sectors": sectors, "fear_greed": fng if "value" in fng else None,
+           "sectors": sectors, "events": events, "fear_greed": fng if "value" in fng else None,
            "status": {"next_update": next_update(now), "failed": failed}}
     if os.path.exists(bt):
         with open(bt) as f:
