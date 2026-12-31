@@ -37,10 +37,16 @@ Bias BTC & ETH per sesi (7 hari seminggu) + peringkat sektor. Terpisah dari data
 |---|---|
 | `scripts/crypto.py` | Skor, kisaran 24 jam, Telegram. Koin di `COINS`, bobot di `WEIGHTS` |
 | `scripts/crypto_sectors.py` | Sektor: performa vs BTC x volume vs rata-rata 30 hari. Daftar di `SECTORS` |
+| `scripts/crypto_calendar.py` | Jadwal CPI, NFP, FOMC. **Isi ulang tiap Desember** |
 | `scripts/crypto_backtest.py` | Uji historis teknikal + funding + kisaran |
 | `tests/test_crypto.py` | `python tests/test_crypto.py` |
 
 Bobot: teknikal 30, arus ETF 20, Nasdaq 15, berita 15, funding 10, DXY 10 (masih dugaan, belum terbukti).
 Uji historis 2022-2026: teknikal + funding menebak arah setara lempar koin; kisaran 24 jam memuat ±80%.
+
+Potensi gerak 24 jam (Tenang/Normal/Ramai) dan kisaran memakai volatilitas 1, 7, 30 hari + efek akhir pekan (`expected_move`). Hanya besar gerak, bukan arah.
+Indikator Quentrade (65 indikator + 5 strategi, 3 timeframe) sudah diuji Desember 2026: tidak ada yang mengalahkan kebetulan di data 2025-2026, jadi tidak masuk skor.
+
+Berita: tiap headline punya umur dan % gerak harga sejak terbit (dari candle 30 menit). Rilis The Fed dan SEC hanya bacaan, tidak masuk skor.
 
 Jadwal: setelah workflow emas selesai, plus cron akhir pekan. Telegram: tiap sesi (3x sehari, termasuk akhir pekan).

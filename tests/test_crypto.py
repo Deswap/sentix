@@ -7,6 +7,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import crypto as c  # noqa: E402
+import crypto_calendar as cal  # noqa: E402
 import crypto_sectors as s  # noqa: E402
 
 T = lambda d, h, m=0: datetime(2026, 12, d, h, m, tzinfo=timezone.utc)
@@ -61,6 +62,29 @@ def test_official():
     finally:
         c.requests.get, c.OFFICIAL = real, feeds
     assert [(x["title"], x["ts"]) for x in out] == [("SEC sues crypto firm", "2026-12-30T15:00:00+00:00")]
+
+
+def test_expected_move():
+    ix = pd.date_range("2026-11-01", periods=1000, freq="1h", tz="UTC")
+    h1 = pd.DataFrame({"close": [100 + i % 2 for i in range(1000)]}, index=ix)
+    sat, wed = datetime(2026, 12, 5, tzinfo=timezone.utc), datetime(2026, 12, 9, tzinfo=timezone.utc)
+    m_sat, m_wed = c.expected_move(h1, sat), c.expected_move(h1, wed)
+    assert 0 < m_sat < m_wed  # akhir pekan lebih sepi
+    spike = h1.copy()
+    spike.loc[pd.Timestamp(wed), "close"] = 500  # candle yang belum tutup tidak boleh ikut
+    assert c.expected_move(spike, wed) == m_wed
+    d1 = pd.DataFrame({"open": 100.0, "high": 104.0, "low": 100.0}, index=pd.date_range("2026-08-01", "2026-12-09", tz="UTC"))
+    assert [c.activity(d1, m, wed)["label"] for m in (0.03, 0.05)] == ["Tenang", "Ramai"]
+    r = c.expected_range(100, 0.05, 0.8)
+    assert (r["low"], r["high"], r["pct"]) == (96.0, 104.0, 4.0)
+
+
+def test_calendar():
+    ev = cal.upcoming(T(31, 0))
+    assert [e["name"] for e in ev[:3]] == ["NFP", "CPI", "FOMC"]
+    assert ev[0]["ts"] == "2027-01-08T13:30+00:00"  # 08.30 New York, musim dingin
+    assert cal.upcoming(datetime(2027, 7, 10, tzinfo=timezone.utc))[0]["ts"] == "2027-07-14T12:30+00:00"  # musim panas
+    assert cal.upcoming(datetime(2028, 1, 1, tzinfo=timezone.utc)) == []
 
 
 def coin(i, sym, vol, cap, chg, name=None):
